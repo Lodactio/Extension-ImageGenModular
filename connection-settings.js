@@ -9,8 +9,8 @@
  * - Connection profile population
  */
 
-import { extension_settings, getContext } from '../../extensions.js';
-import { saveSettingsDebounced, getRequestHeaders } from '../../../script.js';
+import { extension_settings, getContext } from '../../../extensions.js';
+import { saveSettingsDebounced, getRequestHeaders } from '../../../../script.js';
 import { setConnectionSettings, setCustomSystemPrompt } from './prompt-builder.js';
 
 const MODULE_NAME = '[ImageGen][ConnectionSettings]';

@@ -85,8 +85,12 @@ import * as zaiSource from './sources/zai.js';
 import * as openrouterSource from './sources/openrouter.js';
 
 // ─── ST Core Imports ─────────────────────────────────────────────────
-// Path: /scripts/extensions/third-party/Extension-ImageGenModular/index.js
-// To reach /scripts/ we need ../../../../
+// Extension served at: /scripts/extensions/third-party/Extension-ImageGenModular/index.js
+//
+// ../../../../  = / (server root)
+// ../../../     = /scripts/
+// ../../        = /scripts/extensions/
+// ../           = /scripts/extensions/third-party/
 
 import { Popper } from '../../../../lib.js';
 import {
@@ -127,9 +131,9 @@ import { ToolManager } from '../../../tool-calling.js';
 import { macros, MacroCategory } from '../../../macros/macro-system.js';
 import { t, translate } from '../../../i18n.js';
 import { oai_settings } from '../../../openai.js';
-import { power_user } from '/scripts/power-user.js';
-import { MacrosParser } from '/scripts/macros.js';
-import { ActionLoaderHandle, loader } from '/scripts/action-loader.js';
+import { power_user } from '../../../power-user.js';
+import { MacrosParser } from '../../../macros.js';
+import { ActionLoaderHandle, loader } from '../../../action-loader.js';
 
 // ─── Expose trigger processor globally (ST expects this) ─────────────
 // Must be at module top-level, not inside init()
