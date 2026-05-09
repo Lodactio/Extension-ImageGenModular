@@ -9,185 +9,6 @@
             </b>
             <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
         </div>
-<!-- ═══════════════════════════════════════════════════════════════════════
-     Image Prompt LLM Connection Settings
-     Controls which LLM is used to generate the text prompt for image generation.
-     This is SEPARATE from the image generation backend (SD, ComfyUI, etc.)
-     ═══════════════════════════════════════════════════════════════════════ -->
-<div class="inline-drawer">
-    <div class="inline-drawer-toggle inline-drawer-header">
-        <b>🔗 Prompt LLM Connection</b>
-        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
-    </div>
-    <div class="inline-drawer-content">
-        <div id="sd_connection_settings" class="sd-connection-section">
-            <small class="sd-connection-help-text">
-                Choose which LLM connection to use for generating image prompts.
-                By default, your main RP connection is used — which injects your preset's
-                system prompt, temperature, and formatting into what should be a simple
-                "describe this scene as tags" request. Use a separate connection to get
-                clean, focused image prompts without preset contamination.
-            </small>
-
-            <!-- System Prompt Override -->
-            <div class="sd-connection-setting-row">
-                <label for="sd_connection_system_prompt">
-                    <span>Image Prompt System Prompt</span>
-                    <small>Custom system prompt for the prompt-generating LLM. Leave empty for the built-in default (tag-focused image describer).</small>
-                </label>
-                <textarea id="sd_connection_system_prompt" class="text_pole textarea_compact" rows="4"
-                          placeholder="You are an image prompt generator. Given a description or conversation context, output ONLY a detailed comma-separated list of visual descriptive tags..."></textarea>
-                <div class="sd-connection-button-row">
-                    <div id="sd_connection_system_prompt_restore" class="menu_button menu_button_icon"
-                         title="Restore default system prompt">
-                        <span class="fa-solid fa-clock-rotate-left"></span>
-                        <span>Restore Default</span>
-                    </div>
-                </div>
-            </div>
-
-            <hr class="sysHR" />
-
-            <!-- Connection Source Selector -->
-            <div class="sd-connection-setting-row">
-                <label for="sd_connection_source">
-                    <span>Connection Source</span>
-                    <small>Which LLM endpoint to use for generating image prompts from chat context.</small>
-                </label>
-                <select id="sd_connection_source" class="text_pole">
-                    <option value="default">Default (Main API — uses your active preset)</option>
-                    <option value="profile">Connection Profile</option>
-                    <option value="ollama">Ollama (Local)</option>
-                    <option value="openai">OpenAI Compatible</option>
-                </select>
-            </div>
-
-            <!-- Response Length Override -->
-            <div class="sd-connection-setting-row">
-                <label for="sd_connection_response_length">
-                    <span>Max Response Tokens</span>
-                    <small>Override max response tokens for prompt generation. 0 = use preset default. Image prompts rarely need more than 300 tokens.</small>
-                </label>
-                <input id="sd_connection_response_length" type="number" class="text_pole"
-                       min="0" max="4096" step="50" value="300" placeholder="300" />
-            </div>
-
-            <!-- ── Connection Profile Sub-panel ── -->
-            <div id="sd_profile_settings" class="sd-connection-sub-panel" style="display: none;">
-                <div class="sd-connection-setting-row">
-                    <label for="sd_connection_profile">
-                        <span>Connection Profile</span>
-                    </label>
-                    <select id="sd_connection_profile" class="text_pole">
-                        <option value="">-- Select a Profile --</option>
-                    </select>
-                </div>
-                <div class="sd-connection-note">
-                    <span class="fa-solid fa-triangle-exclamation"></span>
-                    <small>
-                        ⚠️ Connection Profiles inject their preset formatting into requests.
-                        For clean image prompts, prefer <strong>OpenAI Compatible</strong> or <strong>Ollama</strong> instead.
-                        If you must use a profile, choose one with a minimal/empty preset.
-                    </small>
-                </div>
-            </div>
-
-            <!-- ── Ollama Sub-panel ── -->
-            <div id="sd_ollama_settings" class="sd-connection-sub-panel" style="display: none;">
-                <div class="sd-connection-setting-row">
-                    <label for="sd_connection_ollama_url">
-                        <span>Ollama URL</span>
-                    </label>
-                    <input id="sd_connection_ollama_url" type="text" class="text_pole"
-                           placeholder="http://localhost:11434" />
-                </div>
-                <div class="sd-connection-setting-row">
-                    <label for="sd_connection_ollama_model">
-                        <span>Model</span>
-                    </label>
-                    <div class="sd-connection-input-group">
-                        <select id="sd_connection_ollama_model" class="text_pole">
-                            <option value="">-- Select Model --</option>
-                        </select>
-                        <div id="sd_connection_ollama_refresh"
-                             class="menu_button menu_button_icon"
-                             title="Refresh model list from Ollama">
-                            <span class="fa-solid fa-arrows-rotate"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="sd-connection-note">
-                    <span class="fa-solid fa-info-circle"></span>
-                    <small>
-                        Connects to a local Ollama instance. Requires <code>enableCorsProxy: true</code> in
-                        your SillyTavern <code>config.yaml</code>, OR set the <code>OLLAMA_ORIGINS=*</code>
-                        environment variable on your Ollama instance.
-                        <br/><br/>
-                        💡 Recommended models: <code>llama3.1:8b</code>, <code>gemma2:9b</code>, <code>phi3:mini</code> — small, fast, perfect for tag generation.
-                    </small>
-                </div>
-            </div>
-
-            <!-- ── OpenAI Compatible Sub-panel ── -->
-            <div id="sd_openai_llm_settings" class="sd-connection-sub-panel" style="display: none;">
-                <div class="sd-connection-setting-row">
-                    <label for="sd_connection_openai_url">
-                        <span>Endpoint URL</span>
-                    </label>
-                    <input id="sd_connection_openai_url" type="text" class="text_pole"
-                           placeholder="http://localhost:1234/v1 or https://openrouter.ai/api/v1" />
-                </div>
-                <div class="sd-connection-setting-row">
-                    <label for="sd_connection_openai_key">
-                        <span>API Key</span>
-                    </label>
-                    <input id="sd_connection_openai_key" type="password" class="text_pole"
-                           placeholder="(optional, for cloud services)" autocomplete="off" />
-                </div>
-                <div class="sd-connection-setting-row">
-                    <label for="sd_connection_openai_model">
-                        <span>Model Name</span>
-                    </label>
-                    <input id="sd_connection_openai_model" type="text" class="text_pole"
-                           placeholder="e.g. gpt-4o-mini, llama-3.1-8b, gemma-2-9b" />
-                </div>
-                <div class="sd-connection-setting-row">
-                    <label for="sd_connection_openai_max_tokens">
-                        <span>Max Tokens</span>
-                        <small>0 = use provider default. 300 is usually plenty for image prompts.</small>
-                    </label>
-                    <input id="sd_connection_openai_max_tokens" type="number" class="text_pole"
-                           min="0" max="8192" step="50" value="300" placeholder="300" />
-                </div>
-                <div class="sd-connection-setting-row">
-                    <div id="sd_connection_openai_test"
-                         class="menu_button menu_button_icon"
-                         title="Test the OpenAI-compatible connection">
-                        <span class="fa-solid fa-plug-circle-check"></span>
-                        <span>Test Connection</span>
-                    </div>
-                </div>
-                <div class="sd-connection-note">
-                    <span class="fa-solid fa-info-circle"></span>
-                    <small>
-                        Works with LM Studio, KoboldCPP, vLLM, text-generation-webui, OpenRouter, or any
-                        OpenAI-compatible endpoint. Enter the base URL up to <code>/v1</code>
-                        (e.g. <code>http://localhost:1234/v1</code>).
-                        <br/><br/>
-                        Local endpoints require <code>enableCorsProxy: true</code> in <code>config.yaml</code>.
-                        Cloud APIs (OpenRouter, etc.) work without the proxy.
-                    </small>
-                </div>
-            </div>
-
-            <!-- Connection Status Indicator -->
-            <div id="sd_connection_status" class="sd-connection-status" style="display: none;">
-                <span id="sd_connection_status_icon" class="fa-solid fa-circle"></span>
-                <span id="sd_connection_status_text"></span>
-            </div>
-        </div>
-    </div>
-</div>
         <div class="inline-drawer-content">
             <label for="sd_refine_mode" class="checkbox_label" data-i18n="[title]sd_refine_mode" title="Allow to edit prompts manually before sending them to generation API">
                 <input id="sd_refine_mode" type="checkbox" />
@@ -744,6 +565,186 @@
                 </label>
                 <input id="sd_seed" type="number" class="text_pole" min="-1" max="9999999999" step="1" />
             </div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Image Prompt LLM Connection Settings
+     Controls which LLM is used to generate the text prompt for image generation.
+     This is SEPARATE from the image generation backend (SD, ComfyUI, etc.)
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+        <b>🔗 Prompt LLM Connection</b>
+        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content">
+        <div id="sd_connection_settings" class="sd-connection-section">
+            <small class="sd-connection-help-text">
+                Choose which LLM connection to use for generating image prompts.
+                By default, your main RP connection is used — which injects your preset's
+                system prompt, temperature, and formatting into what should be a simple
+                "describe this scene as tags" request. Use a separate connection to get
+                clean, focused image prompts without preset contamination.
+            </small>
+
+            <!-- System Prompt Override -->
+            <div class="sd-connection-setting-row">
+                <label for="sd_connection_system_prompt">
+                    <span>Image Prompt System Prompt</span>
+                    <small>Custom system prompt for the prompt-generating LLM. Leave empty for the built-in default (tag-focused image describer).</small>
+                </label>
+                <textarea id="sd_connection_system_prompt" class="text_pole textarea_compact" rows="4"
+                          placeholder="You are an image prompt generator. Given a description or conversation context, output ONLY a detailed comma-separated list of visual descriptive tags..."></textarea>
+                <div class="sd-connection-button-row">
+                    <div id="sd_connection_system_prompt_restore" class="menu_button menu_button_icon"
+                         title="Restore default system prompt">
+                        <span class="fa-solid fa-clock-rotate-left"></span>
+                        <span>Restore Default</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="sysHR" />
+
+            <!-- Connection Source Selector -->
+            <div class="sd-connection-setting-row">
+                <label for="sd_connection_source">
+                    <span>Connection Source</span>
+                    <small>Which LLM endpoint to use for generating image prompts from chat context.</small>
+                </label>
+                <select id="sd_connection_source" class="text_pole">
+                    <option value="default">Default (Main API — uses your active preset)</option>
+                    <option value="profile">Connection Profile</option>
+                    <option value="ollama">Ollama (Local)</option>
+                    <option value="openai">OpenAI Compatible</option>
+                </select>
+            </div>
+
+            <!-- Response Length Override -->
+            <div class="sd-connection-setting-row">
+                <label for="sd_connection_response_length">
+                    <span>Max Response Tokens</span>
+                    <small>Override max response tokens for prompt generation. 0 = use preset default. Image prompts rarely need more than 300 tokens.</small>
+                </label>
+                <input id="sd_connection_response_length" type="number" class="text_pole"
+                       min="0" max="4096" step="50" value="300" placeholder="300" />
+            </div>
+
+            <!-- ── Connection Profile Sub-panel ── -->
+            <div id="sd_profile_settings" class="sd-connection-sub-panel" style="display: none;">
+                <div class="sd-connection-setting-row">
+                    <label for="sd_connection_profile">
+                        <span>Connection Profile</span>
+                    </label>
+                    <select id="sd_connection_profile" class="text_pole">
+                        <option value="">-- Select a Profile --</option>
+                    </select>
+                </div>
+                <div class="sd-connection-note">
+                    <span class="fa-solid fa-triangle-exclamation"></span>
+                    <small>
+                        ⚠️ Connection Profiles inject their preset formatting into requests.
+                        For clean image prompts, prefer <strong>OpenAI Compatible</strong> or <strong>Ollama</strong> instead.
+                        If you must use a profile, choose one with a minimal/empty preset.
+                    </small>
+                </div>
+            </div>
+
+            <!-- ── Ollama Sub-panel ── -->
+            <div id="sd_ollama_settings" class="sd-connection-sub-panel" style="display: none;">
+                <div class="sd-connection-setting-row">
+                    <label for="sd_connection_ollama_url">
+                        <span>Ollama URL</span>
+                    </label>
+                    <input id="sd_connection_ollama_url" type="text" class="text_pole"
+                           placeholder="http://localhost:11434" />
+                </div>
+                <div class="sd-connection-setting-row">
+                    <label for="sd_connection_ollama_model">
+                        <span>Model</span>
+                    </label>
+                    <div class="sd-connection-input-group">
+                        <select id="sd_connection_ollama_model" class="text_pole">
+                            <option value="">-- Select Model --</option>
+                        </select>
+                        <div id="sd_connection_ollama_refresh"
+                             class="menu_button menu_button_icon"
+                             title="Refresh model list from Ollama">
+                            <span class="fa-solid fa-arrows-rotate"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-connection-note">
+                    <span class="fa-solid fa-info-circle"></span>
+                    <small>
+                        Connects to a local Ollama instance. Requires <code>enableCorsProxy: true</code> in
+                        your SillyTavern <code>config.yaml</code>, OR set the <code>OLLAMA_ORIGINS=*</code>
+                        environment variable on your Ollama instance.
+                        <br/><br/>
+                        💡 Recommended models: <code>llama3.1:8b</code>, <code>gemma2:9b</code>, <code>phi3:mini</code> — small, fast, perfect for tag generation.
+                    </small>
+                </div>
+            </div>
+
+            <!-- ── OpenAI Compatible Sub-panel ── -->
+            <div id="sd_openai_llm_settings" class="sd-connection-sub-panel" style="display: none;">
+                <div class="sd-connection-setting-row">
+                    <label for="sd_connection_openai_url">
+                        <span>Endpoint URL</span>
+                    </label>
+                    <input id="sd_connection_openai_url" type="text" class="text_pole"
+                           placeholder="http://localhost:1234/v1 or https://openrouter.ai/api/v1" />
+                </div>
+                <div class="sd-connection-setting-row">
+                    <label for="sd_connection_openai_key">
+                        <span>API Key</span>
+                    </label>
+                    <input id="sd_connection_openai_key" type="password" class="text_pole"
+                           placeholder="(optional, for cloud services)" autocomplete="off" />
+                </div>
+                <div class="sd-connection-setting-row">
+                    <label for="sd_connection_openai_model">
+                        <span>Model Name</span>
+                    </label>
+                    <input id="sd_connection_openai_model" type="text" class="text_pole"
+                           placeholder="e.g. gpt-4o-mini, llama-3.1-8b, gemma-2-9b" />
+                </div>
+                <div class="sd-connection-setting-row">
+                    <label for="sd_connection_openai_max_tokens">
+                        <span>Max Tokens</span>
+                        <small>0 = use provider default. 300 is usually plenty for image prompts.</small>
+                    </label>
+                    <input id="sd_connection_openai_max_tokens" type="number" class="text_pole"
+                           min="0" max="8192" step="50" value="300" placeholder="300" />
+                </div>
+                <div class="sd-connection-setting-row">
+                    <div id="sd_connection_openai_test"
+                         class="menu_button menu_button_icon"
+                         title="Test the OpenAI-compatible connection">
+                        <span class="fa-solid fa-plug-circle-check"></span>
+                        <span>Test Connection</span>
+                    </div>
+                </div>
+                <div class="sd-connection-note">
+                    <span class="fa-solid fa-info-circle"></span>
+                    <small>
+                        Works with LM Studio, KoboldCPP, vLLM, text-generation-webui, OpenRouter, or any
+                        OpenAI-compatible endpoint. Enter the base URL up to <code>/v1</code>
+                        (e.g. <code>http://localhost:1234/v1</code>).
+                        <br/><br/>
+                        Local endpoints require <code>enableCorsProxy: true</code> in <code>config.yaml</code>.
+                        Cloud APIs (OpenRouter, etc.) work without the proxy.
+                    </small>
+                </div>
+            </div>
+
+            <!-- Connection Status Indicator -->
+            <div id="sd_connection_status" class="sd-connection-status" style="display: none;">
+                <span id="sd_connection_status_icon" class="fa-solid fa-circle"></span>
+                <span id="sd_connection_status_text"></span>
+            </div>
+        </div>
+    </div>
+</div>
 
             <hr>
             <h4  data-i18n="[title]Preset for prompt prefix and negative prompt" title="Preset for prompt prefix and negative prompt">
