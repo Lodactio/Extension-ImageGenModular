@@ -491,60 +491,6 @@ function setTypeSpecificDimensions(generationType, mediaAttachment = null) {
     return { height: prevSDHeight, width: prevSDWidth };
 }
 
-function getRawLastMessage() {
-    const getLastUsableMessage = () => {
-        for (const message of context.chat.slice().reverse()) {
-            if (message.is_system) {
-                continue;
-            }
-
-            return {
-                mes: message.mes,
-                original_avatar: message.original_avatar,
-            };
-        }
-
-        toastr.warning('No usable messages found.', 'Image Generation');
-        throw new Error('No usable messages found.');
-    };
-
-    const context = getContext();
-    const lastMessage = getLastUsableMessage();
-    const character = context.groupId
-        ? context.characters.find(c => c.avatar === lastMessage.original_avatar)
-        : context.characters[context.characterId];
-
-    if (!character) {
-        console.debug('Character not found, using raw message.');
-        return processReply(lastMessage.mes);
-    }
-
-    return `((${processReply(lastMessage.mes)})), (${processReply(character.scenario)}:0.7), (${processReply(character.description)}:0.5)`;
-}
-
-function getGenerationType(prompt) {
-    let mode = generationMode.FREE;
-
-    for (const [key, values] of Object.entries(triggerWords)) {
-        for (const value of values) {
-            if (value.toLowerCase() === prompt.toLowerCase().trim()) {
-                mode = Number(key);
-                break;
-            }
-        }
-    }
-
-    if (extension_settings.sd.multimodal_captioning && multimodalMap[mode] !== undefined) {
-        mode = multimodalMap[mode];
-    }
-
-    if (mode === generationMode.FREE && extension_settings.sd.free_extend) {
-        mode = generationMode.FREE_EXTENDED;
-    }
-
-    return mode;
-}
-
 /**
  * Modifies prompt based on user inputs.
  * @param {string} prompt Prompt to refine
