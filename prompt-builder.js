@@ -8,7 +8,7 @@
  */
 
 import { sendSummarizerRequest } from './connectionutil.js';
-import { generationMode, promptTemplates } from './constants.js';
+import { generationMode, promptTemplates, triggerWords, multimodalMap } from './constants.js';
 
 // ─── Re-imports from ST core (filled by index.js at init) ───────────
 // These get set by the orchestrator so we don't have circular deps.
@@ -324,6 +324,34 @@ export function startGenerationTracking() {
 export function endGenerationTracking() {
     activeGenerations = Math.max(0, activeGenerations - 1);
     updateGenerationIndicator();
+}
+
+/**
+ * Determines the generation type based on the trigger word.
+ * @param {string} prompt The trigger word or prompt
+ * @returns {number} The generation mode
+ */
+export function getGenerationType(prompt) {
+    let mode = generationMode.FREE;
+
+    for (const [key, values] of Object.entries(triggerWords)) {
+        for (const value of values) {
+            if (value.toLowerCase() === prompt.toLowerCase().trim()) {
+                mode = Number(key);
+                break;
+            }
+        }
+    }
+
+    if (extension_settings.sd.multimodal_captioning && multimodalMap[mode] !== undefined) {
+        mode = multimodalMap[mode];
+    }
+
+    if (mode === generationMode.FREE && extension_settings.sd.free_extend) {
+        mode = generationMode.FREE_EXTENDED;
+    }
+
+    return mode;
 }
 
 /**
