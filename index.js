@@ -85,45 +85,48 @@ import * as zaiSource from './sources/zai.js';
 import * as openrouterSource from './sources/openrouter.js';
 
 // ─── ST Core Imports ─────────────────────────────────────────────────
-import { Popper } from '../../../lib.js';
+// Path: /scripts/extensions/third-party/Extension-ImageGenModular/index.js
+// To reach /scripts/ we need ../../../../
+
+import { Popper } from '../../../../lib.js';
 import {
     animation_duration, appendMediaToMessage, event_types, eventSource,
     formatCharacterAvatar, generateQuietPrompt, getCharacterAvatar,
         getCurrentChatId, getRequestHeaders, getUserAvatar,
         saveSettingsDebounced, substituteParams, substituteParamsExtended,
         systemUserName, this_chid, user_avatar,
-} from '../../../script.js';
+} from '../../../../script.js';
 import {
     doExtrasFetch, extension_settings, getApiUrl, getContext,
     modules, renderExtensionTemplateAsync, writeExtensionField,
-} from '../../extensions.js';
-import { selected_group } from '../../group-chats.js';
+} from '../../../extensions.js';
+import { selected_group } from '../../../group-chats.js';
 import {
     clamp, debounce, deepMerge, delay, getBase64Async,
     getCharaFilename, initScrollHeight, isFalseBoolean,
     isTrueBoolean, resetScrollHeight, saveBase64AsFile,
     stringFormat,
-} from '../../utils.js';
-import { getMessageTimeStamp, humanizedDateTime } from '../../RossAscends-mods.js';
-import { SECRET_KEYS, secret_state } from '../../secrets.js';
-import { getNovelAnlas, getNovelUnlimitedImageGeneration, loadNovelSubscriptionData } from '../../nai-settings.js';
-import { getMultimodalCaption } from '../shared.js';
-import { SlashCommandParser } from '../../slash-commands/SlashCommandParser.js';
-import { SlashCommand } from '../../slash-commands/SlashCommand.js';
+} from '../../../utils.js';
+import { getMessageTimeStamp, humanizedDateTime } from '../../../RossAscends-mods.js';
+import { SECRET_KEYS, secret_state } from '../../../secrets.js';
+import { getNovelAnlas, getNovelUnlimitedImageGeneration, loadNovelSubscriptionData } from '../../../nai-settings.js';
+import { getMultimodalCaption } from '../../shared.js';
+import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.js';
+import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
 import {
     ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument,
-} from '../../slash-commands/SlashCommandArgument.js';
+} from '../../../slash-commands/SlashCommandArgument.js';
 import {
     debounce_timeout, IMAGE_OVERSWIPE, MEDIA_DISPLAY, MEDIA_SOURCE,
     MEDIA_TYPE, SCROLL_BEHAVIOR, SWIPE_DIRECTION, VIDEO_EXTENSIONS,
-} from '../../constants.js';
-import { SlashCommandEnumValue } from '../../slash-commands/SlashCommandEnumValue.js';
-import { callGenericPopup, Popup, POPUP_TYPE } from '../../popup.js';
-import { commonEnumProviders } from '../../slash-commands/SlashCommandCommonEnumsProvider.js';
-import { ToolManager } from '../../tool-calling.js';
-import { macros, MacroCategory } from '../../macros/macro-system.js';
-import { t, translate } from '../../i18n.js';
-import { oai_settings } from '../../openai.js';
+} from '../../../constants.js';
+import { SlashCommandEnumValue } from '../../../slash-commands/SlashCommandEnumValue.js';
+import { callGenericPopup, Popup, POPUP_TYPE } from '../../../popup.js';
+import { commonEnumProviders } from '../../../slash-commands/SlashCommandCommonEnumsProvider.js';
+import { ToolManager } from '../../../tool-calling.js';
+import { macros, MacroCategory } from '../../../macros/macro-system.js';
+import { t, translate } from '../../../i18n.js';
+import { oai_settings } from '../../../openai.js';
 import { power_user } from '/scripts/power-user.js';
 import { MacrosParser } from '/scripts/macros.js';
 import { ActionLoaderHandle, loader } from '/scripts/action-loader.js';
