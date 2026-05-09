@@ -129,8 +129,6 @@ import { MacrosParser } from '/scripts/macros.js';
 import { ActionLoaderHandle, loader } from '/scripts/action-loader.js';
 
 // ─── Expose trigger processor globally (ST expects this) ─────────────
-import { processTriggers } from './core.js';
-
 // Must be at module top-level, not inside init()
 // ST's generator calls this before init() may have run
 globalThis.SD_ProcessTriggers = processTriggers;
@@ -447,15 +445,4 @@ export async function init() {
     }
 
     console.log('[ImageGen] Modular init complete.');
-}
-
-/**
- * Lifecycle hook called by SillyTavern when the extension is activated
- * during page load. Used for synchronous early setup.
- */
-export function onActivate() {
-    console.log('[ImageGen] Extension activated via manifest hook.');
-    // Any synchronous setup that must happen during the loading phase
-    // (e.g., registering the generate interceptor globally)
-    globalThis.SD_ProcessTriggers = processTriggers;
 }
