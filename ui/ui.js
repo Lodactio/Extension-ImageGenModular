@@ -4,8 +4,13 @@
  */
 
 export async function addSDGenButtons() {
-    const buttonHtml = await renderExtensionTemplateAsync('third-party/Extension-ImageGenModular', 'button');
-    const dropdownHtml = await renderExtensionTemplateAsync('third-party/Extension-ImageGenModular', 'dropdown');
+    // Ensure the wand container exists
+    if (!$('#sd_wand_container').length) {
+        $('#extensionsMenu').append('<div id="sd_wand_container" class="extension_container"></div>');
+    }
+
+    const buttonHtml = await (await fetch('/scripts/extensions/third-party/Extension-ImageGenModular/button.html')).text();
+    const dropdownHtml = await (await fetch('/scripts/extensions/third-party/Extension-ImageGenModular/dropdown.html')).text();
 
     $('#sd_wand_container').append(buttonHtml);
     $(document.body).append(dropdownHtml);

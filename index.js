@@ -273,21 +273,31 @@ export async function init() {
     }));
 
     // ─── Load settings template and bind all event handlers ──────────
-    const settingsHtml = await renderExtensionTemplateAsync('third-party/Extension-ImageGenModular', 'settings', defaultSettings);
+    // Manual template loading (renderExtensionTemplateAsync doesn't work reliably for third-party)
+    const settingsResponse = await fetch('/scripts/extensions/third-party/Extension-ImageGenModular/settings.html');
+    let settingsHtml = await settingsResponse.text();
+
+    // Replace {{placeholder}} values with defaults (same as what renderExtensionTemplateAsync does)
+    for (const [key, value] of Object.entries(defaultSettings)) {
+        settingsHtml = settingsHtml.replaceAll(`{{${key}}}`, value);
+    }
 
     // Create the extension settings drawer
     $('#extensions_settings2').append(`
-        <div class="extension_container" id="sd_extension_container">
+        <div class="extension_container" id="sd_modular_container">
             <div class="inline-drawer">
                 <div class="inline-drawer-toggle inline-drawer-header">
                     <b>Image Generation (Modular)</b>
                     <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
                 </div>
-                <div class="inline-drawer-content" id="sd_container">
+                <div class="inline-drawer-content">
+                    ${settingsHtml}
                 </div>
             </div>
         </div>
     `);
+
+    $('#sd_modular_container').append(settingsHtml);
 
     $('#sd_container').append(settingsHtml);
 
