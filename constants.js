@@ -6,7 +6,7 @@
 export const MODULE_NAME = 'sd';
 export const PNG_PIXEL = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
-const sources = {
+export const sources = {
     extras: 'extras',
     horde: 'horde',
     auto: 'auto',
@@ -33,14 +33,14 @@ const sources = {
 };
 
 
-const comfyTypes = {
+export const comfyTypes = {
     standard: 'standard',
     runpod_serverless: 'runpod_serverless',
 };
 
 
 
-const initiators = {
+export const initiators = {
     command: 'command',
     action: 'action',
     interactive: 'interactive',
@@ -51,7 +51,7 @@ const initiators = {
 
 
 
-const generationMode = {
+export const generationMode = {
     TOOL: -2,
     MESSAGE: -1,
     CHARACTER: 0,
@@ -70,7 +70,7 @@ const generationMode = {
 
 
 
-const multimodalMap = {
+export const multimodalMap = {
     [generationMode.CHARACTER]: generationMode.CHARACTER_MULTIMODAL,
     [generationMode.USER]: generationMode.USER_MULTIMODAL,
     [generationMode.FACE]: generationMode.FACE_MULTIMODAL,
@@ -78,7 +78,7 @@ const multimodalMap = {
 
 
 
-const modeLabels = {
+export const modeLabels = {
     [generationMode.TOOL]: 'Function Tool Prompt Description',
     [generationMode.MESSAGE]: 'Chat Message Template',
     [generationMode.CHARACTER]: 'Character ("Yourself")',
@@ -96,7 +96,7 @@ const modeLabels = {
 
 
 
-const triggerWords = {
+export const triggerWords = {
     [generationMode.CHARACTER]: ['you'],
     [generationMode.USER]: ['me'],
     [generationMode.SCENARIO]: ['scene'],
@@ -108,7 +108,7 @@ const triggerWords = {
 
 
 
-const messageTrigger = {
+export const messageTrigger = {
     activationRegex: /\b(send|mail|imagine|generate|make|create|draw|paint|render|show)\b.{0,10}\b(pic|picture|image|drawing|painting|photo|photograph)\b(?:\s+of)?(?:\s+(?:a|an|the|this|that|those|your)?\s+)?(.+)/i,
     specialCases: {
         [generationMode.CHARACTER]: ['you', 'yourself'],
@@ -122,7 +122,7 @@ const messageTrigger = {
 
 
 
-const promptTemplates = {
+export const promptTemplates = {
     // Not really a prompt template, rather an outcome message template and function tool prompt
     [generationMode.MESSAGE]: '[{{char}} sends a picture that contains: {{prompt}}].',
     [generationMode.TOOL]: [
@@ -170,10 +170,10 @@ const promptTemplates = {
 
 
 
-const defaultPrefix = 'best quality, absurdres, aesthetic,';
-const defaultNegative = 'lowres, bad anatomy, bad hands, text, error, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry';
+export const defaultPrefix = 'best quality, absurdres, aesthetic,';
+export const defaultNegative = 'lowres, bad anatomy, bad hands, text, error, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry';
 
-const defaultStyles = [
+export const defaultStyles = [
     {
         name: 'Default',
         negative: defaultNegative,
@@ -183,9 +183,9 @@ const defaultStyles = [
 
 
 
-const placeholderVae = 'Automatic';
+export const placeholderVae = 'Automatic';
 
-const defaultSettings = {
+export const defaultSettings = {
     source: sources.extras,
 
     // CFG Scale
@@ -319,7 +319,7 @@ const defaultSettings = {
 
 
 
-const resolutionOptions = {
+export const resolutionOptions = {
     sd_res_512x512: { width: 512, height: 512, name: translate('512x512 (1:1, icons, profile pictures)', 'sd_res_512x512') },
     sd_res_600x600: { width: 600, height: 600, name: translate('600x600 (1:1, icons, profile pictures)', 'sd_res_600x600') },
     sd_res_512x768: { width: 512, height: 768, name: translate('512x768 (2:3, vertical character card)', 'sd_res_512x768') },
