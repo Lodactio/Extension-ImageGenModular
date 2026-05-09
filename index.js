@@ -129,6 +129,10 @@ import { MacrosParser } from '/scripts/macros.js';
 import { ActionLoaderHandle, loader } from '/scripts/action-loader.js';
 
 // ─── Expose trigger processor globally (ST expects this) ─────────────
+import { processTriggers } from './core.js';
+
+// Must be at module top-level, not inside init()
+// ST's generator calls this before init() may have run
 globalThis.SD_ProcessTriggers = processTriggers;
 
 // ─── Init ────────────────────────────────────────────────────────────
