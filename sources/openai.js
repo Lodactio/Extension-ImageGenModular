@@ -11,7 +11,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateOpenAiImage(prompt, signal) {
+export async function generateOpenAiImage(prompt, signal) {
     const dalle2PromptLimit = 1000;
     const dalle3PromptLimit = 4000;
     const gptImgPromptLimit = 32000;
@@ -107,7 +107,7 @@ async function generateOpenAiImage(prompt, signal) {
     }
 }
 
-async function loadOpenAiModels() {
+export async function loadOpenAiModels() {
     return [
         { value: 'gpt-image-1.5', text: 'gpt-image-1.5' },
         { value: 'gpt-image-1-mini', text: 'gpt-image-1-mini' },

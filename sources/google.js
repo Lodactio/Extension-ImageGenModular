@@ -12,7 +12,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} A promise that resolves when the image generation and processing are complete.
  */
-async function generateGoogleImage(prompt, negativePrompt, signal) {
+export async function generateGoogleImage(prompt, negativePrompt, signal) {
     const isVeo = /^veo-/.test(extension_settings.sd.model);
 
     if (isVeo) {
@@ -72,7 +72,7 @@ async function generateGoogleImage(prompt, negativePrompt, signal) {
     }
 }
 
-async function loadGoogleModels() {
+export async function loadGoogleModels() {
     return [
         'imagen-4.0-generate-001',
         'imagen-4.0-ultra-generate-001',

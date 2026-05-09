@@ -3,7 +3,7 @@
  * Buttons, dropdowns, workflow editors, style management.
  */
 
-async function addSDGenButtons() {
+export async function addSDGenButtons() {
     const buttonHtml = await renderExtensionTemplateAsync('stable-diffusion', 'button');
     const dropdownHtml = await renderExtensionTemplateAsync('stable-diffusion', 'dropdown');
 
@@ -59,7 +59,7 @@ async function addSDGenButtons() {
     stopGenButton.on('click', () => eventSource.emit(CUSTOM_STOP_EVENT));
 }
 
-function addPromptTemplates() {
+export function addPromptTemplates() {
     $('#sd_prompt_templates').empty();
 
     for (const [name, prompt] of Object.entries(extension_settings.sd.prompts).sort((a, b) => Number(a[0]) - Number(b[0]))) {
@@ -96,7 +96,7 @@ function addPromptTemplates() {
     }
 }
 
-function toggleSourceControls() {
+export function toggleSourceControls() {
     $('.sd_settings [data-sd-source]').each(function () {
         const source = $(this).data('sd-source').split(',');
         $(this).toggle(source.includes(extension_settings.sd.source));
@@ -107,7 +107,7 @@ function toggleSourceControls() {
     });
 }
 
-async function adjustElementScrollHeight() {
+export async function adjustElementScrollHeight() {
     if (CSS.supports('field-sizing', 'content') || !$('.sd_settings').is(':visible')) {
         return;
     }
@@ -122,7 +122,7 @@ async function adjustElementScrollHeight() {
  * Show or hide model-specific controls based on the selected model.
  * @param {string} modelId Model ID
  */
-function switchModelSpecificControls(modelId) {
+export function switchModelSpecificControls(modelId) {
     const modelControls = $('.sd_settings [data-sd-model]');
     modelControls.hide();
 
@@ -139,7 +139,7 @@ function switchModelSpecificControls(modelId) {
 /**
  * Find a closest resolution option match for the current width and height.
  */
-function getClosestKnownResolution() {
+export function getClosestKnownResolution() {
     let resolutionId = null;
     let minTotalDiff = Infinity;
 
@@ -162,7 +162,7 @@ function getClosestKnownResolution() {
     return resolutionId;
 }
 
-async function onComfyOpenWorkflowEditorClick() {
+export async function onComfyOpenWorkflowEditorClick() {
     let workflow = await (await fetch('/api/sd/comfy/workflow', {
         method: 'POST',
         headers: getRequestHeaders(),
@@ -255,7 +255,7 @@ async function onComfyOpenWorkflowEditorClick() {
     }
 }
 
-async function onComfyNewWorkflowClick() {
+export async function onComfyNewWorkflowClick() {
     let name = await callGenericPopup('Workflow name:', POPUP_TYPE.INPUT);
     if (!name) {
         return;
@@ -282,7 +282,7 @@ async function onComfyNewWorkflowClick() {
     await onComfyOpenWorkflowEditorClick();
 }
 
-async function onComfyDeleteWorkflowClick() {
+export async function onComfyDeleteWorkflowClick() {
     const confirm = await callGenericPopup(t`Delete the workflow? This action is irreversible.`, POPUP_TYPE.CONFIRM, '', { okButton: t`Delete`, cancelButton: t`Cancel` });
     if (!confirm) {
         return;
@@ -302,7 +302,7 @@ async function onComfyDeleteWorkflowClick() {
     onComfyWorkflowChange();
 }
 
-async function onComfyRenameWorkflowClick() {
+export async function onComfyRenameWorkflowClick() {
     const oldName = extension_settings.sd.comfy_workflow;
 
     if (!oldName) {
@@ -354,7 +354,7 @@ async function onComfyRenameWorkflowClick() {
     await loadComfyWorkflows();
 }
 
-function onStyleSelect() {
+export function onStyleSelect() {
     const selectedStyle = String($('#sd_style').find(':selected').val());
     const styleObject = extension_settings.sd.styles.find(x => x.name === selectedStyle);
 
@@ -369,7 +369,7 @@ function onStyleSelect() {
     saveSettingsDebounced();
 }
 
-async function onDeleteStyleClick() {
+export async function onDeleteStyleClick() {
     const selectedStyle = String($('#sd_style').find(':selected').val());
     const styleObject = extension_settings.sd.styles.find(x => x.name === selectedStyle);
 
@@ -405,7 +405,7 @@ async function onDeleteStyleClick() {
     saveSettingsDebounced();
 }
 
-async function onSaveStyleClick() {
+export async function onSaveStyleClick() {
     const selectedStyle = extension_settings.sd.style || '';
     const userInput = await callGenericPopup(t`Enter style name:`, POPUP_TYPE.INPUT, selectedStyle);
 
@@ -443,7 +443,7 @@ async function onSaveStyleClick() {
     saveSettingsDebounced();
 }
 
-async function onRenameStyleClick() {
+export async function onRenameStyleClick() {
     const selectedStyle = extension_settings.sd.style;
     const styleObject = extension_settings.sd.styles.find(x => x.name === selectedStyle);
 

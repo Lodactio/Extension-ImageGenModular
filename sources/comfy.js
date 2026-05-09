@@ -13,7 +13,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateComfyImage(prompt, negativePrompt, signal) {
+export async function generateComfyImage(prompt, negativePrompt, signal) {
     const placeholders = [
         'model',
         'vae',
@@ -35,7 +35,7 @@ async function generateComfyImage(prompt, negativePrompt, signal) {
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateComfyRunPodImage(prompt, negativePrompt, signal) {
+export async function generateComfyRunPodImage(prompt, negativePrompt, signal) {
     const placeholders = [
         'steps',
         'scale',
@@ -57,7 +57,7 @@ async function generateComfyRunPodImage(prompt, negativePrompt, signal) {
  * @param {string} url - The url of the service to call. Passed to ST server.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateComfyImageCommon(prompt, negativePrompt, signal, basePath, placeholders, url) {
+export async function generateComfyImageCommon(prompt, negativePrompt, signal, basePath, placeholders, url) {
     const workflowResponse = await fetch('/api/sd/comfy/workflow', {
         method: 'POST',
         headers: getRequestHeaders(),
@@ -131,7 +131,7 @@ async function generateComfyImageCommon(prompt, negativePrompt, signal, basePath
     return { format, data };
 }
 
-async function loadComfyModels() {
+export async function loadComfyModels() {
     if (extension_settings.sd.comfy_type === comfyTypes.runpod_serverless) {
         $('#sd_runpod_key').toggleClass('success', !!secret_state[SECRET_KEYS.COMFY_RUNPOD]);
         return [
@@ -159,7 +159,7 @@ async function loadComfyModels() {
     }
 }
 
-async function loadComfySamplers() {
+export async function loadComfySamplers() {
     if (extension_settings.sd.comfy_type === comfyTypes.runpod_serverless) {
         return ['N/A'];
     }
@@ -184,7 +184,7 @@ async function loadComfySamplers() {
     }
 }
 
-async function loadComfySchedulers() {
+export async function loadComfySchedulers() {
     if (extension_settings.sd.comfy_type === comfyTypes.runpod_serverless) {
         return ['N/A'];
     }
@@ -209,7 +209,7 @@ async function loadComfySchedulers() {
     }
 }
 
-async function loadComfyVaes() {
+export async function loadComfyVaes() {
     if (extension_settings.sd.comfy_type === comfyTypes.runpod_serverless) {
         return ['N/A'];
     }
@@ -234,7 +234,7 @@ async function loadComfyVaes() {
     }
 }
 
-async function loadComfyWorkflows() {
+export async function loadComfyWorkflows() {
     try {
         $('#sd_comfy_workflow').empty();
         const result = await fetch('/api/sd/comfy/workflows', {

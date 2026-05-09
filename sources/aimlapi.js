@@ -12,7 +12,7 @@ import { sources, generationMode } from '../constants.js';
  * - If it’s a URL, fetches the image and converts to base64.
  * - Returns { format: 'png', data: '<base64 string>' }, ready for saveBase64AsFile().
  */
-async function generateAimlapiImage(prompt, signal) {
+export async function generateAimlapiImage(prompt, signal) {
     const model = extension_settings.sd.model.toLowerCase();
     const isSdLike =
         model.startsWith('flux/') ||
@@ -46,7 +46,7 @@ async function generateAimlapiImage(prompt, signal) {
     return { format, data };
 }
 
-async function loadAimlapiModels() {
+export async function loadAimlapiModels() {
     $('#sd_aimlapi_key').toggleClass('success', !!secret_state[SECRET_KEYS.AIMLAPI]);
 
     const result = await fetch('/api/sd/aimlapi/models', {

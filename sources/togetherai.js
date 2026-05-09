@@ -12,7 +12,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateTogetherAIImage(prompt, negativePrompt, signal) {
+export async function generateTogetherAIImage(prompt, negativePrompt, signal) {
     const result = await fetch('/api/sd/together/generate', {
         method: 'POST',
         headers: getRequestHeaders(),
@@ -36,7 +36,7 @@ async function generateTogetherAIImage(prompt, negativePrompt, signal) {
     }
 }
 
-async function loadTogetherAIModels() {
+export async function loadTogetherAIModels() {
     if (!secret_state[SECRET_KEYS.TOGETHERAI]) {
         console.debug('TogetherAI API key is not set.');
         return [];

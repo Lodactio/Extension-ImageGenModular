@@ -13,7 +13,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateNovelImage(prompt, negativePrompt, signal) {
+export async function generateNovelImage(prompt, negativePrompt, signal) {
     const { steps, width, height, sm, sm_dyn } = getNovelParams();
 
     const result = await fetch('/api/novelai/generate-image', {
@@ -52,7 +52,7 @@ async function generateNovelImage(prompt, negativePrompt, signal) {
  * Adjusts extension parameters for NovelAI. Applies Anlas guard if needed.
  * @returns {{steps: number, width: number, height: number, sm: boolean, sm_dyn: boolean}} - A tuple of parameters for NovelAI API.
  */
-function getNovelParams() {
+export function getNovelParams() {
     let steps = Math.min(extension_settings.sd.steps, 50);
     let width = extension_settings.sd.width;
     let height = extension_settings.sd.height;
@@ -117,7 +117,7 @@ function getNovelParams() {
     return { steps, width, height, sm, sm_dyn };
 }
 
-async function loadNovelModels() {
+export async function loadNovelModels() {
     return [
         {
             value: 'nai-diffusion-4-5-full',
@@ -150,7 +150,7 @@ async function loadNovelModels() {
     ];
 }
 
-async function loadNovelSamplers() {
+export async function loadNovelSamplers() {
     return [
         'k_euler_ancestral',
         'k_euler',
@@ -162,6 +162,6 @@ async function loadNovelSamplers() {
     ];
 }
 
-function loadNovelSchedulers() {
+export function loadNovelSchedulers() {
     return ['karras', 'native', 'exponential', 'polyexponential'];
 }

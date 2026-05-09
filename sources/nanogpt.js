@@ -12,7 +12,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateNanoGPTImage(prompt, negativePrompt, signal) {
+export async function generateNanoGPTImage(prompt, negativePrompt, signal) {
     const result = await fetch('/api/sd/nanogpt/generate', {
         method: 'POST',
         headers: getRequestHeaders(),
@@ -40,7 +40,7 @@ async function generateNanoGPTImage(prompt, negativePrompt, signal) {
     }
 }
 
-async function loadNanoGPTModels() {
+export async function loadNanoGPTModels() {
     if (!secret_state[SECRET_KEYS.NANOGPT]) {
         console.debug('NanoGPT API key is not set.');
         return [];

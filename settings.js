@@ -3,104 +3,104 @@
  * All the onXxxInput event handlers for the settings UI.
  */
 
-function onInteractiveModeInput() {
+export function onInteractiveModeInput() {
     extension_settings.sd.interactive_mode = !!$(this).prop('checked');
     saveSettingsDebounced();
 }
 
-function onMultimodalCaptioningInput() {
+export function onMultimodalCaptioningInput() {
     extension_settings.sd.multimodal_captioning = !!$(this).prop('checked');
     saveSettingsDebounced();
 }
 
-function onSnapInput() {
+export function onSnapInput() {
     extension_settings.sd.snap = !!$(this).prop('checked');
     saveSettingsDebounced();
 }
 
-function onMinimalPromptProcessing() {
+export function onMinimalPromptProcessing() {
     extension_settings.sd.minimal_prompt_processing = !!$(this).prop('checked');
     saveSettingsDebounced();
 }
 
-function onRefineModeInput() {
+export function onRefineModeInput() {
     extension_settings.sd.refine_mode = !!$('#sd_refine_mode').prop('checked');
     saveSettingsDebounced();
 }
 
-function onFreeExtendInput() {
+export function onFreeExtendInput() {
     extension_settings.sd.free_extend = !!$('#sd_free_extend').prop('checked');
     saveSettingsDebounced();
 }
 
-function onWandVisibleInput() {
+export function onWandVisibleInput() {
     extension_settings.sd.wand_visible = !!$('#sd_wand_visible').prop('checked');
     saveSettingsDebounced();
 }
 
-function onCommandVisibleInput() {
+export function onCommandVisibleInput() {
     extension_settings.sd.command_visible = !!$('#sd_command_visible').prop('checked');
     saveSettingsDebounced();
 }
 
-function onInteractiveVisibleInput() {
+export function onInteractiveVisibleInput() {
     extension_settings.sd.interactive_visible = !!$('#sd_interactive_visible').prop('checked');
     saveSettingsDebounced();
 }
 
-function onToolVisibleInput() {
+export function onToolVisibleInput() {
     extension_settings.sd.tool_visible = !!$('#sd_tool_visible').prop('checked');
     saveSettingsDebounced();
 }
 
-function onClipSkipInput() {
+export function onClipSkipInput() {
     extension_settings.sd.clip_skip = Number($('#sd_clip_skip').val());
     $('#sd_clip_skip_value').val(extension_settings.sd.clip_skip);
     saveSettingsDebounced();
 }
 
-function onSeedInput() {
+export function onSeedInput() {
     extension_settings.sd.seed = Number($('#sd_seed').val());
     saveSettingsDebounced();
 }
 
-function onScaleInput() {
+export function onScaleInput() {
     extension_settings.sd.scale = Number($('#sd_scale').val());
     $('#sd_scale_value').val(extension_settings.sd.scale.toFixed(1));
     saveSettingsDebounced();
 }
 
-function onStepsInput() {
+export function onStepsInput() {
     extension_settings.sd.steps = Number($('#sd_steps').val());
     $('#sd_steps_value').val(extension_settings.sd.steps);
     saveSettingsDebounced();
 }
 
-async function onPromptPrefixInput() {
+export async function onPromptPrefixInput() {
     extension_settings.sd.prompt_prefix = $('#sd_prompt_prefix').val();
     saveSettingsDebounced();
     if (CSS.supports('field-sizing', 'content')) return;
     await resetScrollHeight($(this));
 }
 
-async function onNegativePromptInput() {
+export async function onNegativePromptInput() {
     extension_settings.sd.negative_prompt = $('#sd_negative_prompt').val();
     saveSettingsDebounced();
     if (CSS.supports('field-sizing', 'content')) return;
     await resetScrollHeight($(this));
 }
 
-function onSamplerChange() {
+export function onSamplerChange() {
     extension_settings.sd.sampler = $('#sd_sampler').find(':selected').val();
     saveSettingsDebounced();
 }
 
-function onADetailerFaceChange() {
+export function onADetailerFaceChange() {
     extension_settings.sd.adetailer_face = !!$('#sd_adetailer_face').prop('checked');
     saveSettingsDebounced();
 }
 
-function onResolutionChange() {
+export function onResolutionChange() {
     const selectedOption = $('#sd_resolution').val();
     const selectedResolution = resolutionOptions[selectedOption];
 
@@ -113,24 +113,24 @@ function onResolutionChange() {
     $('#sd_width').val(selectedResolution.width).trigger('input');
 }
 
-function onSchedulerChange() {
+export function onSchedulerChange() {
     extension_settings.sd.scheduler = $('#sd_scheduler').find(':selected').val();
     saveSettingsDebounced();
 }
 
-function onWidthInput() {
+export function onWidthInput() {
     extension_settings.sd.width = Number($('#sd_width').val());
     $('#sd_width_value').val(extension_settings.sd.width);
     saveSettingsDebounced();
 }
 
-function onHeightInput() {
+export function onHeightInput() {
     extension_settings.sd.height = Number($('#sd_height').val());
     $('#sd_height_value').val(extension_settings.sd.height);
     saveSettingsDebounced();
 }
 
-function onSwapDimensionsClick() {
+export function onSwapDimensionsClick() {
     const w = extension_settings.sd.height;
     const h = extension_settings.sd.width;
     extension_settings.sd.width = w;
@@ -140,7 +140,7 @@ function onSwapDimensionsClick() {
     saveSettingsDebounced();
 }
 
-async function onSourceChange() {
+export async function onSourceChange() {
     extension_settings.sd.source = $('#sd_source').find(':selected').val();
     extension_settings.sd.model = null;
     extension_settings.sd.sampler = null;
@@ -151,33 +151,33 @@ async function onSourceChange() {
     await loadSettingOptions();
 }
 
-async function onComfyTypeChange() {
+export async function onComfyTypeChange() {
     extension_settings.sd.comfy_type = $('#sd_comfy_type').find(':selected').val();
     await onSourceChange();
 }
 
-function onFunctionToolInput() {
+export function onFunctionToolInput() {
     extension_settings.sd.function_tool = !!$(this).prop('checked');
     saveSettingsDebounced();
     registerFunctionTool();
 }
 
-async function onOpenAiStyleSelect() {
+export async function onOpenAiStyleSelect() {
     extension_settings.sd.openai_style = String($('#sd_openai_style').find(':selected').val());
     saveSettingsDebounced();
 }
 
-async function onOpenAiQualitySelect() {
+export async function onOpenAiQualitySelect() {
     extension_settings.sd.openai_quality = String($('#sd_openai_quality').find(':selected').val());
     saveSettingsDebounced();
 }
 
-async function onOpenAiDurationSelect() {
+export async function onOpenAiDurationSelect() {
     extension_settings.sd.openai_duration = String($('#sd_openai_duration').find(':selected').val());
     saveSettingsDebounced();
 }
 
-async function onViewAnlasClick() {
+export async function onViewAnlasClick() {
     const result = await loadNovelSubscriptionData();
 
     if (!result) {
@@ -191,12 +191,12 @@ async function onViewAnlasClick() {
     toastr.info(`Free image generation: ${unlimitedGeneration ? 'Yes' : 'No'}`, `Anlas: ${anlas}`);
 }
 
-function onNovelAnlasGuardInput() {
+export function onNovelAnlasGuardInput() {
     extension_settings.sd.novel_anlas_guard = !!$('#sd_novel_anlas_guard').prop('checked');
     saveSettingsDebounced();
 }
 
-function onNovelSmInput() {
+export function onNovelSmInput() {
     extension_settings.sd.novel_sm = !!$('#sd_novel_sm').prop('checked');
     saveSettingsDebounced();
 
@@ -207,140 +207,140 @@ function onNovelSmInput() {
     }
 }
 
-function onNovelSmDynInput() {
+export function onNovelSmDynInput() {
     extension_settings.sd.novel_sm_dyn = !!$('#sd_novel_sm_dyn').prop('checked');
     saveSettingsDebounced();
 }
 
-function onNovelDecrisperInput() {
+export function onNovelDecrisperInput() {
     extension_settings.sd.novel_decrisper = !!$('#sd_novel_decrisper').prop('checked');
     saveSettingsDebounced();
 }
 
-function onNovelVarietyBoostInput() {
+export function onNovelVarietyBoostInput() {
     extension_settings.sd.novel_variety_boost = !!$('#sd_novel_variety_boost').prop('checked');
     saveSettingsDebounced();
 }
 
-function onPollinationsEnhanceInput() {
+export function onPollinationsEnhanceInput() {
     extension_settings.sd.pollinations_enhance = !!$('#sd_pollinations_enhance').prop('checked');
     saveSettingsDebounced();
 }
 
-function onHordeNsfwInput() {
+export function onHordeNsfwInput() {
     extension_settings.sd.horde_nsfw = !!$(this).prop('checked');
     saveSettingsDebounced();
 }
 
-function onHordeKarrasInput() {
+export function onHordeKarrasInput() {
     extension_settings.sd.horde_karras = !!$(this).prop('checked');
     saveSettingsDebounced();
 }
 
-function onHordeSanitizeInput() {
+export function onHordeSanitizeInput() {
     extension_settings.sd.horde_sanitize = !!$(this).prop('checked');
     saveSettingsDebounced();
 }
 
-function onRestoreFacesInput() {
+export function onRestoreFacesInput() {
     extension_settings.sd.restore_faces = !!$(this).prop('checked');
     saveSettingsDebounced();
 }
 
-function onHighResFixInput() {
+export function onHighResFixInput() {
     extension_settings.sd.enable_hr = !!$(this).prop('checked');
     saveSettingsDebounced();
 }
 
-function onAutoUrlInput() {
+export function onAutoUrlInput() {
     extension_settings.sd.auto_url = $('#sd_auto_url').val();
     saveSettingsDebounced();
 }
 
-function onAutoAuthInput() {
+export function onAutoAuthInput() {
     extension_settings.sd.auto_auth = $('#sd_auto_auth').val();
     saveSettingsDebounced();
 }
 
-function onSdcppUrlInput() {
+export function onSdcppUrlInput() {
     extension_settings.sd.sdcpp_url = $('#sd_sdcpp_url').val();
     saveSettingsDebounced();
 }
 
-function onVladUrlInput() {
+export function onVladUrlInput() {
     extension_settings.sd.vlad_url = $('#sd_vlad_url').val();
     saveSettingsDebounced();
 }
 
-function onVladAuthInput() {
+export function onVladAuthInput() {
     extension_settings.sd.vlad_auth = $('#sd_vlad_auth').val();
     saveSettingsDebounced();
 }
 
-function onDrawthingsUrlInput() {
+export function onDrawthingsUrlInput() {
     extension_settings.sd.drawthings_url = $('#sd_drawthings_url').val();
     saveSettingsDebounced();
 }
 
-function onDrawthingsAuthInput() {
+export function onDrawthingsAuthInput() {
     extension_settings.sd.drawthings_auth = $('#sd_drawthings_auth').val();
     saveSettingsDebounced();
 }
 
-function onHrUpscalerChange() {
+export function onHrUpscalerChange() {
     extension_settings.sd.hr_upscaler = $('#sd_hr_upscaler').find(':selected').val();
     saveSettingsDebounced();
 }
 
-function onHrScaleInput() {
+export function onHrScaleInput() {
     extension_settings.sd.hr_scale = Number($('#sd_hr_scale').val());
     $('#sd_hr_scale_value').val(extension_settings.sd.hr_scale.toFixed(1));
     saveSettingsDebounced();
 }
 
-function onDenoisingStrengthInput() {
+export function onDenoisingStrengthInput() {
     extension_settings.sd.denoising_strength = Number($('#sd_denoising_strength').val());
     $('#sd_denoising_strength_value').val(extension_settings.sd.denoising_strength.toFixed(2));
     saveSettingsDebounced();
 }
 
-function onHrSecondPassStepsInput() {
+export function onHrSecondPassStepsInput() {
     extension_settings.sd.hr_second_pass_steps = Number($('#sd_hr_second_pass_steps').val());
     $('#sd_hr_second_pass_steps_value').val(extension_settings.sd.hr_second_pass_steps);
     saveSettingsDebounced();
 }
 
-function onComfyUrlInput() {
+export function onComfyUrlInput() {
     extension_settings.sd.comfy_url = String($('#sd_comfy_url').val());
     saveSettingsDebounced();
 }
 
-function onComfyRunPodUrlInput() {
+export function onComfyRunPodUrlInput() {
     extension_settings.sd.comfy_runpod_url = String($('#sd_comfy_runpod_url').val());
     saveSettingsDebounced();
 }
 
-function onHFModelInput() {
+export function onHFModelInput() {
     extension_settings.sd.huggingface_model_id = $('#sd_huggingface_model_id').val();
     saveSettingsDebounced();
 }
 
-function onComfyWorkflowChange() {
+export function onComfyWorkflowChange() {
     extension_settings.sd.comfy_workflow = $('#sd_comfy_workflow').find(':selected').val();
     saveSettingsDebounced();
 }
 
-function onBflUpsamplingInput() {
+export function onBflUpsamplingInput() {
     extension_settings.sd.bfl_upsampling = !!$('#sd_bfl_upsampling').prop('checked');
     saveSettingsDebounced();
 }
 
-function onStabilityStylePresetChange() {
+export function onStabilityStylePresetChange() {
     extension_settings.sd.stability_style_preset = String($('#sd_stability_style_preset').val());
     saveSettingsDebounced();
 }
 
-async function onCharacterPromptInput() {
+export async function onCharacterPromptInput() {
     const key = getCharaFilename(this_chid);
     extension_settings.sd.character_prompts[key] = $('#sd_character_prompt').val();
     saveSettingsDebounced();
@@ -349,7 +349,7 @@ async function onCharacterPromptInput() {
     await resetScrollHeight($(this));
 }
 
-async function onCharacterNegativePromptInput() {
+export async function onCharacterNegativePromptInput() {
     const key = getCharaFilename(this_chid);
     extension_settings.sd.character_negative_prompts[key] = $('#sd_character_negative_prompt').val();
     saveSettingsDebounced();
@@ -358,7 +358,7 @@ async function onCharacterNegativePromptInput() {
     await resetScrollHeight($(this));
 }
 
-async function onCharacterPromptShareInput() {
+export async function onCharacterPromptShareInput() {
     // Not a valid state to share character prompt
     if (this_chid === undefined || selected_group) {
         return;
@@ -373,7 +373,7 @@ async function onCharacterPromptShareInput() {
     }
 }
 
-async function onModelChange() {
+export async function onModelChange() {
     const selectedModel = $('#sd_model').find(':selected');
     extension_settings.sd.model = selectedModel.val();
     saveSettingsDebounced();
@@ -406,11 +406,11 @@ async function onModelChange() {
     toastr.success('Model successfully loaded!', 'Image Generation');
 }
 
-async function onVaeChange() {
+export async function onVaeChange() {
     extension_settings.sd.vae = $('#sd_vae').find(':selected').val();
 }
 
-async function onChatChanged() {
+export async function onChatChanged() {
     if (this_chid === undefined || selected_group) {
         $('#sd_character_prompt_block').hide();
         return;

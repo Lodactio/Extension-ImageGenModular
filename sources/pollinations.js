@@ -12,7 +12,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generatePollinationsImage(prompt, negativePrompt, signal) {
+export async function generatePollinationsImage(prompt, negativePrompt, signal) {
     const result = await fetch('/api/sd/pollinations/generate', {
         method: 'POST',
         headers: getRequestHeaders(),
@@ -37,7 +37,7 @@ async function generatePollinationsImage(prompt, negativePrompt, signal) {
     }
 }
 
-async function loadPollinationsModels() {
+export async function loadPollinationsModels() {
     $('#sd_pollinations_key').toggleClass('success', !!secret_state[SECRET_KEYS.POLLINATIONS]);
 
     const result = await fetch('/api/sd/pollinations/models', {

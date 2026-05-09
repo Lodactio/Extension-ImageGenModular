@@ -11,7 +11,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateElectronHubImage(prompt, signal) {
+export async function generateElectronHubImage(prompt, signal) {
     const size = await getClosestSize(extension_settings.sd.width, extension_settings.sd.height);
 
     const result = await fetch('/api/sd/electronhub/generate', {
@@ -35,7 +35,7 @@ async function generateElectronHubImage(prompt, signal) {
     }
 }
 
-async function loadElectronHubModels() {
+export async function loadElectronHubModels() {
     if (!secret_state[SECRET_KEYS.ELECTRONHUB]) {
         console.debug('Electron Hub API key is not set.');
         return [];
@@ -72,7 +72,7 @@ async function loadElectronHubModels() {
  * Ensure the Electron Hub quality select is populated based on the selected model.
  * @param {any[]} models Array of models
  */
-function ensureElectronHubQualitySelect(models) {
+export function ensureElectronHubQualitySelect(models) {
     try {
         const modelId = String(extension_settings.sd.model || '');
         if (!modelId) return;

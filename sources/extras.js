@@ -13,7 +13,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateExtrasImage(prompt, negativePrompt, signal) {
+export async function generateExtrasImage(prompt, negativePrompt, signal) {
     const url = new URL(getApiUrl());
     url.pathname = '/api/image';
     const result = await doExtrasFetch(url, {
@@ -50,7 +50,7 @@ async function generateExtrasImage(prompt, negativePrompt, signal) {
     }
 }
 
-async function loadExtrasModels() {
+export async function loadExtrasModels() {
     if (!modules.includes('sd')) {
         return [];
     }
@@ -75,7 +75,7 @@ async function loadExtrasModels() {
     return [];
 }
 
-async function loadExtrasSamplers() {
+export async function loadExtrasSamplers() {
     if (!modules.includes('sd')) {
         return [];
     }
@@ -92,7 +92,7 @@ async function loadExtrasSamplers() {
     return [];
 }
 
-async function updateExtrasRemoteModel() {
+export async function updateExtrasRemoteModel() {
     const url = new URL(getApiUrl());
     url.pathname = '/api/image/model';
     const getCurrentModelResult = await doExtrasFetch(url, {

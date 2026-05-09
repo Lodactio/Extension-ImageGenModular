@@ -12,7 +12,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} A promise that resolves when the image generation and processing are complete.
  */
-async function generateXAIImage(prompt, _negativePrompt, signal) {
+export async function generateXAIImage(prompt, _negativePrompt, signal) {
     let aspectRatio;
     let resolution;
 
@@ -44,7 +44,7 @@ async function generateXAIImage(prompt, _negativePrompt, signal) {
     }
 }
 
-async function loadXAIModels() {
+export async function loadXAIModels() {
     return [
         { value: 'grok-imagine-image', text: 'grok-imagine-image' },
         { value: 'grok-imagine-image-pro', text: 'grok-imagine-image-pro' },

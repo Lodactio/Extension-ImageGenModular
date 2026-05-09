@@ -31,7 +31,7 @@ export function setConnectionSettings(settings) { _connectionSettings = settings
 let _customSystemPrompt = null;
 export function setCustomSystemPrompt(prompt) { _customSystemPrompt = prompt; }
 
-const DEFAULT_IMAGE_SYSTEM_PROMPT = [
+export const DEFAULT_IMAGE_SYSTEM_PROMPT = [
     'You are an image prompt generator.',
     'Given a description or conversation context, output ONLY a detailed comma-separated list of visual descriptive tags.',
     'Do not write prose, sentences, or dialogue.',
@@ -50,7 +50,7 @@ const DEFAULT_IMAGE_SYSTEM_PROMPT = [
  * @param {function} combineNegatives A function that combines the negative prompt with other prompts.
  * @returns {Promise<string>} - A promise that resolves when the prompt generation completes.
  */
-async function getPrompt(generationType, message, trigger, quietPrompt, combineNegatives) {
+export async function getPrompt(generationType, message, trigger, quietPrompt, combineNegatives) {
     let prompt;
     console.log('getPrompt: Generation mode', generationType, 'triggered with', trigger);
     switch (generationType) {
@@ -86,7 +86,7 @@ async function getPrompt(generationType, message, trigger, quietPrompt, combineN
  * @param {string} quietPrompt - The prompt to use for the image generation.
  * @returns {Promise<string>} - A promise that resolves when the prompt generation completes.
  */
-async function generatePrompt(quietPrompt) {
+export async function generatePrompt(quietPrompt) {
     const toast = toastr.info('Generating image prompt with an LLM...', 'Image Generation');
     const reply = await generateQuietPrompt({ quietPrompt });
     const processedReply = processReply(reply);
@@ -105,7 +105,7 @@ async function generatePrompt(quietPrompt) {
  * @param {number} generationType - The type of image generation to perform.
  * @param {string} quietPrompt - The prompt to use for the image generation.
  */
-async function generateMultimodalPrompt(generationType, quietPrompt) {
+export async function generateMultimodalPrompt(generationType, quietPrompt) {
     let avatarUrl;
 
     if (generationType === generationMode.USER_MULTIMODAL) {
@@ -148,7 +148,7 @@ async function generateMultimodalPrompt(generationType, quietPrompt) {
  * @param {function} combineNegatives - A function that combines the negative prompt with other prompts.
  * @returns {string}
  */
-function generateFreeModePrompt(trigger, combineNegatives) {
+export function generateFreeModePrompt(trigger, combineNegatives) {
     return trigger
         .replace(/^char(\s|,)|{{charPrefix}}/gi, (_, suffix) => {
             const getLastCharacterKey = () => {
@@ -173,7 +173,7 @@ function generateFreeModePrompt(trigger, combineNegatives) {
         });
 }
 
-function getQuietPrompt(mode, trigger) {
+export function getQuietPrompt(mode, trigger) {
     if (mode === generationMode.FREE) {
         return trigger;
     }
@@ -186,7 +186,7 @@ function getQuietPrompt(mode, trigger) {
  * @param {string} str String to process
  * @returns {string} Processed reply
  */
-function processReply(str) {
+export function processReply(str) {
     if (!str) {
         return '';
     }
@@ -220,7 +220,7 @@ function processReply(str) {
     return str;
 }
 
-function getRawLastMessage() {
+export function getRawLastMessage() {
     const getLastUsableMessage = () => {
         for (const message of context.chat.slice().reverse()) {
             if (message.is_system) {
@@ -257,7 +257,7 @@ function getRawLastMessage() {
  * @param {string} selector Dropdown selector
  * @returns {void}
  */
-function ensureSelectionExists(setting, selector) {
+export function ensureSelectionExists(setting, selector) {
     /** @type {HTMLSelectElement} */
     const selectElement = document.querySelector(selector);
     if (!selectElement) {
@@ -274,7 +274,7 @@ function ensureSelectionExists(setting, selector) {
  * Updates the generation status indicator based on active generation count.
  * Shows/hides various UI indicators to inform user of background image generation.
  */
-function updateGenerationIndicator() {
+export function updateGenerationIndicator() {
     if (activeGenerations > 0) {
         const countText = activeGenerations > 1 ? ` (${activeGenerations})` : '';
         const toastText = `<i class="fa-solid fa-spinner fa-spin"></i> ${t`Generating an image`}${countText}...`;
@@ -313,7 +313,7 @@ function updateGenerationIndicator() {
 /**
  * Increments the active generation counter and updates indicators.
  */
-function startGenerationTracking() {
+export function startGenerationTracking() {
     activeGenerations++;
     updateGenerationIndicator();
 }
@@ -321,7 +321,7 @@ function startGenerationTracking() {
 /**
  * Decrements the active generation counter and updates indicators.
  */
-function endGenerationTracking() {
+export function endGenerationTracking() {
     activeGenerations = Math.max(0, activeGenerations - 1);
     updateGenerationIndicator();
 }
@@ -336,7 +336,7 @@ function endGenerationTracking() {
  * @returns {Promise<string|undefined>} Image path
  * @throws {Error} If the prompt or image generation fails
  */
-async function generatePicture(initiator, args, trigger, message, callback) {
+export async function generatePicture(initiator, args, trigger, message, callback) {
     if (!trigger || trigger.trim().length === 0) {
         console.log('Trigger word empty, aborting');
         return;
@@ -447,7 +447,7 @@ async function generatePicture(initiator, args, trigger, message, callback) {
  * @param {MediaAttachment} [mediaAttachment] Media attachment to base dimension adjustments on
  * @returns {{height: number, width: number}} Previous dimensions before modification
  */
-function setTypeSpecificDimensions(generationType, mediaAttachment = null) {
+export function setTypeSpecificDimensions(generationType, mediaAttachment = null) {
     const prevSDHeight = extension_settings.sd.height;
     const prevSDWidth = extension_settings.sd.width;
     const aspectRatio = extension_settings.sd.width / extension_settings.sd.height;
@@ -499,7 +499,7 @@ function setTypeSpecificDimensions(generationType, mediaAttachment = null) {
  * @param {string} [args.resolution] Saved resolution to offer as a checkbox option
  * @returns {Promise<string>} Refined prompt
  */
-async function refinePrompt(prompt, args = null) {
+export async function refinePrompt(prompt, args = null) {
     if (extension_settings.sd.refine_mode) {
         /** @type {import('../../popup.js').CustomPopupInput[]} */
         const customInputs = [];
@@ -559,7 +559,7 @@ async function refinePrompt(prompt, args = null) {
     return prompt;
 }
 
-function getCharacterAvatarUrl() {
+export function getCharacterAvatarUrl() {
     const context = getContext();
 
     if (context.groupId) {
@@ -573,7 +573,7 @@ function getCharacterAvatarUrl() {
     }
 }
 
-function getUserAvatarUrl() {
+export function getUserAvatarUrl() {
     return getUserAvatar(user_avatar);
 }
 
@@ -584,7 +584,7 @@ function getUserAvatarUrl() {
  * @param {string} macro Macro to replace with the secondary string
  * @returns {string} Combined string with a comma between them
  */
-function combinePrefixes(str1, str2, macro = '') {
+export function combinePrefixes(str1, str2, macro = '') {
     // Remove leading/trailing white spaces and commas from the strings
     const process = (s) => s.trim().replace(/^,|,$/g, '').trim();
 
@@ -600,7 +600,7 @@ function combinePrefixes(str1, str2, macro = '') {
     return process(result);
 }
 
-function getCharacterPrefix() {
+export function getCharacterPrefix() {
     if (this_chid === undefined || selected_group) {
         return '';
     }
@@ -614,7 +614,7 @@ function getCharacterPrefix() {
     return '';
 }
 
-function getCharacterNegativePrefix() {
+export function getCharacterNegativePrefix() {
     if (this_chid === undefined || selected_group) {
         return '';
     }

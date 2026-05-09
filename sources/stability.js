@@ -12,7 +12,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateStabilityImage(prompt, negativePrompt, signal) {
+export async function generateStabilityImage(prompt, negativePrompt, signal) {
     const IMAGE_FORMAT = 'png';
     const PROMPT_LIMIT = 10000;
 
@@ -50,7 +50,7 @@ async function generateStabilityImage(prompt, negativePrompt, signal) {
     }
 }
 
-async function loadStabilityModels() {
+export async function loadStabilityModels() {
     $('#sd_stability_key').toggleClass('success', !!secret_state[SECRET_KEYS.STABILITY]);
 
     return [

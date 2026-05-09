@@ -19,7 +19,7 @@ import { generatePromptIsolated } from './prompt-builder.js';
  * @returns {Promise<string|undefined>} Image path
  * @throws {Error} If the prompt or image generation fails
  */
-async function generatePicture(initiator, args, trigger, message, callback) {
+export async function generatePicture(initiator, args, trigger, message, callback) {
     if (!trigger || trigger.trim().length === 0) {
         console.log('Trigger word empty, aborting');
         return;
@@ -135,7 +135,7 @@ async function generatePicture(initiator, args, trigger, message, callback) {
  * @param {AbortSignal} signal Abort signal to cancel the request
  * @returns
  */
-async function sendGenerationRequest(generationType, prompt, additionalNegativePrefix, characterName, callback, initiator, signal) {
+export async function sendGenerationRequest(generationType, prompt, additionalNegativePrefix, characterName, callback, initiator, signal) {
     const noCharPrefix = [generationMode.FREE, generationMode.BACKGROUND, generationMode.USER, generationMode.USER_MULTIMODAL, generationMode.FREE_EXTENDED];
     const isCharChat = this_chid !== undefined && !selected_group;
     const ignoreNoCharForSwipe = initiator === initiators.swipe && isCharChat;
@@ -275,7 +275,7 @@ async function sendGenerationRequest(generationType, prompt, additionalNegativeP
  * @param {function(boolean): void} abort Abort generation function
  * @param {string} type Type of the generation
  */
-function processTriggers(chat, _, abort, type) {
+export function processTriggers(chat, _, abort, type) {
     if (type === 'quiet') {
         return;
     }
@@ -336,7 +336,7 @@ function processTriggers(chat, _, abort, type) {
     }
 }
 
-async function loadSettings() {
+export async function loadSettings() {
     // Initialize settings
     if (Object.keys(extension_settings.sd).length === 0) {
         Object.assign(extension_settings.sd, defaultSettings);
@@ -456,7 +456,7 @@ async function loadSettings() {
     await loadSettingOptions();
 }
 
-async function loadSettingOptions() {
+export async function loadSettingOptions() {
     return Promise.all([
         loadSamplers(),
         loadModels(),
@@ -466,7 +466,7 @@ async function loadSettingOptions() {
     ]);
 }
 
-async function loadSamplers() {
+export async function loadSamplers() {
     $('#sd_sampler').empty();
     let samplers = [];
 
@@ -556,7 +556,7 @@ async function loadSamplers() {
     }
 }
 
-async function loadModels() {
+export async function loadModels() {
     $('#sd_model').empty();
     let models = [];
 
@@ -653,7 +653,7 @@ async function loadModels() {
     }
 }
 
-async function loadSchedulers() {
+export async function loadSchedulers() {
     $('#sd_scheduler').empty();
     let schedulers = [];
 
@@ -743,7 +743,7 @@ async function loadSchedulers() {
     }
 }
 
-async function loadVaes() {
+export async function loadVaes() {
     $('#sd_vae').empty();
     let vaes = [];
 
@@ -833,7 +833,7 @@ async function loadVaes() {
     }
 }
 
-async function writePromptFields(characterId) {
+export async function writePromptFields(characterId) {
     const key = getCharaFilename(characterId);
     const promptPrefix = key ? (extension_settings.sd.character_prompts[key] || '') : '';
     const negativePromptPrefix = key ? (extension_settings.sd.character_negative_prompts[key] || '') : '';

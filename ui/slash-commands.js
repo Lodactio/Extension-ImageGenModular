@@ -2,7 +2,7 @@
  * Image Generation Extension — Slash Commands & Tool Registration
  */
 
-function registerFunctionTool() {
+export function registerFunctionTool() {
     if (!extension_settings.sd.function_tool) {
         return ToolManager.unregisterFunctionTool('GenerateImage');
     }
@@ -37,7 +37,7 @@ function registerFunctionTool() {
     });
 }
 
-async function changeComfyWorkflow(_, name) {
+export async function changeComfyWorkflow(_, name) {
     name = name.replace(/(\.json)?$/i, '.json');
     if ($(`#sd_comfy_workflow > [value="${name}"]`).length > 0) {
         extension_settings.sd.comfy_workflow = name;
@@ -56,7 +56,7 @@ async function changeComfyWorkflow(_, name) {
  * @param {NamedArguments | NamedArgumentsCapture} args - Command arguments
  * @returns {Record<string, any>} - Current settings before applying the command arguments
  */
-function applyCommandArguments(args) {
+export function applyCommandArguments(args) {
     const overrideSettings = {};
     const currentSettings = {};
     const settingMap = {

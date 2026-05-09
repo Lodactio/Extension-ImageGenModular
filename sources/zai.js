@@ -11,7 +11,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} A promise that resolves when the image generation and processing are complete.
  */
-async function generateZaiImage(prompt, signal) {
+export async function generateZaiImage(prompt, signal) {
     // Video generation models (CogVideoX, Viduq1)
     if (/(cogvideox|vidu)/.test(extension_settings.sd.model)) {
         const videoParams = {};
@@ -85,7 +85,7 @@ async function generateZaiImage(prompt, signal) {
     }
 }
 
-async function loadZaiModels() {
+export async function loadZaiModels() {
     return [
         { value: 'glm-image', text: 'GLM-Image' },
         { value: 'cogview-4-250304', text: 'CogView-4' },

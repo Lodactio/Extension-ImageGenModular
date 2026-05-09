@@ -12,7 +12,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateFalaiImage(prompt, negativePrompt, signal) {
+export async function generateFalaiImage(prompt, negativePrompt, signal) {
     const result = await fetch('/api/sd/falai/generate', {
         method: 'POST',
         headers: getRequestHeaders(),
@@ -38,7 +38,7 @@ async function generateFalaiImage(prompt, negativePrompt, signal) {
     }
 }
 
-async function loadFalaiModels() {
+export async function loadFalaiModels() {
     $('#sd_falai_key').toggleClass('success', !!secret_state[SECRET_KEYS.FALAI]);
 
     const result = await fetch('/api/sd/falai/models', {

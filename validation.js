@@ -2,7 +2,7 @@
  * Image Generation Extension — Validation & Connection Testing
  */
 
-async function validateAutoUrl() {
+export async function validateAutoUrl() {
     try {
         if (!extension_settings.sd.auto_url) {
             throw new Error('URL is not set.');
@@ -25,7 +25,7 @@ async function validateAutoUrl() {
     }
 }
 
-async function validateSdcppUrl() {
+export async function validateSdcppUrl() {
     try {
         if (!extension_settings.sd.sdcpp_url) {
             throw new Error('URL is not set.');
@@ -48,7 +48,7 @@ async function validateSdcppUrl() {
     }
 }
 
-async function validateDrawthingsUrl() {
+export async function validateDrawthingsUrl() {
     try {
         if (!extension_settings.sd.drawthings_url) {
             throw new Error('URL is not set.');
@@ -71,7 +71,7 @@ async function validateDrawthingsUrl() {
     }
 }
 
-async function validateVladUrl() {
+export async function validateVladUrl() {
     try {
         if (!extension_settings.sd.vlad_url) {
             throw new Error('URL is not set.');
@@ -94,7 +94,7 @@ async function validateVladUrl() {
     }
 }
 
-async function validateComfyUrl() {
+export async function validateComfyUrl() {
     try {
         if (!extension_settings.sd.comfy_url) {
             throw new Error('URL is not set.');
@@ -118,7 +118,7 @@ async function validateComfyUrl() {
     }
 }
 
-async function validateComfyRunPodUrl() {
+export async function validateComfyRunPodUrl() {
     try {
         if (!extension_settings.sd.comfy_runpod_url) {
             throw new Error('URL is not set.');
@@ -142,7 +142,7 @@ async function validateComfyRunPodUrl() {
     }
 }
 
-function isValidState() {
+export function isValidState() {
     switch (extension_settings.sd.source) {
         case sources.extras:
             return modules.includes('sd');
@@ -203,7 +203,7 @@ function isValidState() {
     }
 }
 
-function getSdRequestBody() {
+export function getSdRequestBody() {
     switch (extension_settings.sd.source) {
         case sources.vlad:
             return { url: extension_settings.sd.vlad_url, auth: extension_settings.sd.vlad_auth };

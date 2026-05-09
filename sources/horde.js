@@ -13,7 +13,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateHordeImage(prompt, negativePrompt, signal) {
+export async function generateHordeImage(prompt, negativePrompt, signal) {
     const result = await fetch('/api/horde/generate-image', {
         method: 'POST',
         headers: getRequestHeaders(),
@@ -45,7 +45,7 @@ async function generateHordeImage(prompt, negativePrompt, signal) {
     }
 }
 
-async function loadHordeModels() {
+export async function loadHordeModels() {
     const result = await fetch('/api/horde/sd-models', {
         method: 'POST',
         headers: getRequestHeaders({ omitContentType: true }),
@@ -64,7 +64,7 @@ async function loadHordeModels() {
     return [];
 }
 
-async function loadHordeSamplers() {
+export async function loadHordeSamplers() {
     const result = await fetch('/api/horde/sd-samplers', {
         method: 'POST',
         headers: getRequestHeaders({ omitContentType: true }),

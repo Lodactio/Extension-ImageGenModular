@@ -4,7 +4,7 @@
  */
 
 /** @type {WeakMap<HTMLElement, AbortController>} */
-const buttonAbortControllers = new WeakMap();
+export const buttonAbortControllers = new WeakMap();
 
 /**
  * "Paintbrush" button handler to generate a new image for a message.
@@ -13,7 +13,7 @@ const buttonAbortControllers = new WeakMap();
  * @param {boolean} [options.animate] Whether to animate the media during generation.
  * @returns {Promise<void>} A promise that resolves when the image generation process is complete.
  */
-async function sdMessageButton($icon, { animate } = {}) {
+export async function sdMessageButton($icon, { animate } = {}) {
     /**
      * Sets the icon to indicate busy or idle state.
      * @param {boolean} isBusy Whether the icon should indicate a busy state.
@@ -109,7 +109,7 @@ async function sdMessageButton($icon, { animate } = {}) {
  * @param {AbortController} abortController - An AbortController to handle cancellation of the generation process.
  * @returns {Promise<MediaAttachment|null>} - A promise that resolves to the newly generated media attachment, or null if generation failed or was aborted.
  */
-async function generateMediaSwipe(mediaAttachment, message, onStart, onComplete, abortController = new AbortController()) {
+export async function generateMediaSwipe(mediaAttachment, message, onStart, onComplete, abortController = new AbortController()) {
     const stopButton = document.getElementById('sd_stop_gen');
     const stopListener = () => abortController.abort('Aborted by user');
     const generationType = mediaAttachment.generation_type ?? message?.extra?.generationType ?? generationMode.FREE;
@@ -177,7 +177,7 @@ async function generateMediaSwipe(mediaAttachment, message, onStart, onComplete,
  * @param {string} prefixedPrompt Prompt with an attached specific prefix
  * @param {string} format Format of the image (e.g., 'png', 'jpg')
  */
-async function sendMessage(prompt, image, generationType, additionalNegativePrefix, initiator, prefixedPrompt, format) {
+export async function sendMessage(prompt, image, generationType, additionalNegativePrefix, initiator, prefixedPrompt, format) {
     const context = getContext();
     const name = context.groupId ? systemUserName : context.name2;
     const template = extension_settings.sd.prompts[generationMode.MESSAGE] || '{{prompt}}';
@@ -220,7 +220,7 @@ async function sendMessage(prompt, image, generationType, additionalNegativePref
  * @param {string} initiator Generation initiator
  * @returns {boolean} Is resulting message visible
  */
-function getVisibilityByInitiator(initiator) {
+export function getVisibilityByInitiator(initiator) {
     switch (initiator) {
         case initiators.interactive:
             return !!extension_settings.sd.interactive_visible;
@@ -242,7 +242,7 @@ function getVisibilityByInitiator(initiator) {
  * @param {JQuery<HTMLElement>} param.element Message element
  * @param {string} param.direction Swipe direction
  */
-async function onImageSwiped({ message, element, direction }) {
+export async function onImageSwiped({ message, element, direction }) {
     const { powerUserSettings, accountStorage } = getContext();
 
     if (!isValidState()) {
@@ -282,7 +282,7 @@ async function onImageSwiped({ message, element, direction }) {
  * @param {MediaAttachment} [mediaAttachment] Media attachment to base dimension adjustments on
  * @returns {{height: number, width: number}} Previous dimensions before modification
  */
-function setTypeSpecificDimensions(generationType, mediaAttachment = null) {
+export function setTypeSpecificDimensions(generationType, mediaAttachment = null) {
     const prevSDHeight = extension_settings.sd.height;
     const prevSDWidth = extension_settings.sd.width;
     const aspectRatio = extension_settings.sd.width / extension_settings.sd.height;
@@ -330,7 +330,7 @@ function setTypeSpecificDimensions(generationType, mediaAttachment = null) {
  * Restores the original image generation dimensions after generation is complete.
  * @param {{height: number, width: number}} savedParams The original dimensions to restore
  */
-function restoreOriginalDimensions(savedParams) {
+export function restoreOriginalDimensions(savedParams) {
     extension_settings.sd.height = savedParams.height;
     extension_settings.sd.width = savedParams.width;
 }

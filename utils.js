@@ -9,7 +9,7 @@
  * @param {'google'|'stability'|'zai'|'xai'} source Source of the request, used to determine aspect ratio
  * @returns {string} Closest aspect ratio as a string
  */
-function getClosestAspectRatio(width, height, source) {
+export function getClosestAspectRatio(width, height, source) {
     function getAspectRatios() {
         switch (source) {
             case 'stability':
@@ -85,7 +85,7 @@ function getClosestAspectRatio(width, height, source) {
  * @param {string[]} sizes - Available sizes
  * @returns {Promise<string>} - The closest size
  */
-async function getClosestSize(width, height, sizes = []) {
+export async function getClosestSize(width, height, sizes = []) {
     const sizesData = [];
 
     if (Array.isArray(sizes) && sizes.length > 0) {
@@ -151,7 +151,7 @@ async function getClosestSize(width, height, sizes = []) {
  * @param {string} selector Dropdown selector
  * @returns {void}
  */
-function ensureSelectionExists(setting, selector) {
+export function ensureSelectionExists(setting, selector) {
     /** @type {HTMLSelectElement} */
     const selectElement = document.querySelector(selector);
     if (!selectElement) {

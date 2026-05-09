@@ -12,7 +12,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateChutesImage(prompt, negativePrompt, signal) {
+export async function generateChutesImage(prompt, negativePrompt, signal) {
     const result = await fetch('/api/sd/chutes/generate', {
         method: 'POST',
         headers: getRequestHeaders(),
@@ -37,7 +37,7 @@ async function generateChutesImage(prompt, negativePrompt, signal) {
     }
 }
 
-async function loadChutesModels() {
+export async function loadChutesModels() {
     if (!secret_state[SECRET_KEYS.CHUTES]) {
         console.debug('Chutes API key is not set.');
         return [];

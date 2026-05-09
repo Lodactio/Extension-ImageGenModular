@@ -13,7 +13,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateAutoImage(prompt, negativePrompt, signal) {
+export async function generateAutoImage(prompt, negativePrompt, signal) {
     const isValidVae = extension_settings.sd.vae && !['N/A', placeholderVae].includes(extension_settings.sd.vae);
     let payload = {
         ...getSdRequestBody(),
@@ -88,7 +88,7 @@ async function generateAutoImage(prompt, negativePrompt, signal) {
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateDrawthingsImage(prompt, negativePrompt, signal) {
+export async function generateDrawthingsImage(prompt, negativePrompt, signal) {
     const result = await fetch('/api/sd/drawthings/generate', {
         method: 'POST',
         headers: getRequestHeaders(),
@@ -129,7 +129,7 @@ async function generateDrawthingsImage(prompt, negativePrompt, signal) {
  * @param {AbortSignal} signal - An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>} - A promise that resolves when the image generation and processing are complete.
  */
-async function generateSdcppImage(prompt, negativePrompt, signal) {
+export async function generateSdcppImage(prompt, negativePrompt, signal) {
     const payload = {
         url: extension_settings.sd.sdcpp_url,
         prompt: prompt,
@@ -170,7 +170,7 @@ async function generateSdcppImage(prompt, negativePrompt, signal) {
     }
 }
 
-async function loadAutoModels() {
+export async function loadAutoModels() {
     if (!extension_settings.sd.auto_url) {
         return [];
     }
@@ -212,7 +212,7 @@ async function loadAutoModels() {
     }
 }
 
-async function loadAutoSamplers() {
+export async function loadAutoSamplers() {
     if (!extension_settings.sd.auto_url) {
         return [];
     }
@@ -234,7 +234,7 @@ async function loadAutoSamplers() {
     }
 }
 
-async function loadAutoVaes() {
+export async function loadAutoVaes() {
     if (!extension_settings.sd.auto_url) {
         return ['N/A'];
     }
@@ -258,7 +258,7 @@ async function loadAutoVaes() {
     }
 }
 
-async function getAutoRemoteModel() {
+export async function getAutoRemoteModel() {
     try {
         const result = await fetch('/api/sd/get-model', {
             method: 'POST',
@@ -277,7 +277,7 @@ async function getAutoRemoteModel() {
     }
 }
 
-async function getAutoRemoteUpscalers() {
+export async function getAutoRemoteUpscalers() {
     try {
         const result = await fetch('/api/sd/upscalers', {
             method: 'POST',
@@ -296,7 +296,7 @@ async function getAutoRemoteUpscalers() {
     }
 }
 
-async function getAutoRemoteSchedulers() {
+export async function getAutoRemoteSchedulers() {
     try {
         const result = await fetch('/api/sd/schedulers', {
             method: 'POST',
@@ -315,7 +315,7 @@ async function getAutoRemoteSchedulers() {
     }
 }
 
-async function updateAutoRemoteModel() {
+export async function updateAutoRemoteModel() {
     try {
         const result = await fetch('/api/sd/set-model', {
             method: 'POST',
@@ -334,7 +334,7 @@ async function updateAutoRemoteModel() {
     }
 }
 
-async function loadDrawthingsModels() {
+export async function loadDrawthingsModels() {
     if (!extension_settings.sd.drawthings_url) {
         return [];
     }
@@ -370,7 +370,7 @@ async function loadDrawthingsModels() {
     }
 }
 
-async function getDrawthingsRemoteModel() {
+export async function getDrawthingsRemoteModel() {
     try {
         const result = await fetch('/api/sd/drawthings/get-model', {
             method: 'POST',
@@ -389,7 +389,7 @@ async function getDrawthingsRemoteModel() {
     }
 }
 
-async function getDrawthingsRemoteUpscalers() {
+export async function getDrawthingsRemoteUpscalers() {
     try {
         const result = await fetch('/api/sd/drawthings/get-upscaler', {
             method: 'POST',
@@ -410,7 +410,7 @@ async function getDrawthingsRemoteUpscalers() {
     }
 }
 
-async function loadDrawthingsSamplers() {
+export async function loadDrawthingsSamplers() {
     // The app developer doesn't provide an API to get these yet
     return [
         'UniPC',
@@ -426,12 +426,12 @@ async function loadDrawthingsSamplers() {
     ];
 }
 
-async function loadSdcppSamplers() {
+export async function loadSdcppSamplers() {
     // The sdcpp server does not provide an API for samplers, so we return the known list.
     return ['euler', 'euler_a', 'heun', 'dpm2', 'dpm++2s_a', 'dpm++2m', 'dpm++2mv2', 'ipndm', 'ipndm_v', 'lcm', 'ddim_trailing', 'tcd'];
 }
 
-async function loadSdcppSchedulers() {
+export async function loadSdcppSchedulers() {
     // The sdcpp server does not provide an API for schedulers, so we return the known list.
     return ['discrete', 'karras', 'exponential', 'ays', 'gits', 'smoothstep', 'sgm_uniform', 'simple', 'kl_optimal', 'lcm'];
 }

@@ -11,7 +11,7 @@ import { sources, generationMode } from '../constants.js';
  * @param {AbortSignal} signal An AbortSignal object that can be used to cancel the request.
  * @returns {Promise<{format: string, data: string}>}
  */
-async function generateOpenRouterImage(prompt, signal) {
+export async function generateOpenRouterImage(prompt, signal) {
     const result = await fetch('/api/openrouter/image/generate', {
         method: 'POST',
         headers: getRequestHeaders(),
@@ -32,7 +32,7 @@ async function generateOpenRouterImage(prompt, signal) {
     throw new Error(text);
 }
 
-async function loadOpenRouterModels() {
+export async function loadOpenRouterModels() {
     const result = await fetch('/api/openrouter/models/image', {
         method: 'POST',
         headers: getRequestHeaders({ omitContentType: true }),
