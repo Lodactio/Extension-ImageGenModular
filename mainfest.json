@@ -1,0 +1,19 @@
+{
+    "display_name": "Image Generation (Modular Fork)",
+    "loading_order": 10,
+    "requires": [],
+    "optional": [],
+    "dependencies": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Lodactio",
+    "version": "0.1.0",
+    "homePage": "https://github.com/Lodactio/Extension-ImageGenModular",
+    "auto_update": true,
+    "minimum_client_version": "1.17.0",
+    "generate_interceptor": "SD_ProcessTriggers",
+    "i18n": {},
+    "hooks": {
+        "activate": "onActivate"
+    }
+}
