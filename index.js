@@ -273,7 +273,7 @@ export async function init() {
     }));
 
     // ─── Load settings template and bind all event handlers ──────────
-    const template = await renderExtensionTemplateAsync('stable-diffusion', 'settings', defaultSettings);
+    const template = await renderExtensionTemplateAsync('third-party/Extension-ImageGenModular', 'settings', defaultSettings);
     $('#sd_container').append(template);
 
     // Bind all settings event handlers

@@ -4,8 +4,8 @@
  */
 
 export async function addSDGenButtons() {
-    const buttonHtml = await renderExtensionTemplateAsync('stable-diffusion', 'button');
-    const dropdownHtml = await renderExtensionTemplateAsync('stable-diffusion', 'dropdown');
+    const buttonHtml = await renderExtensionTemplateAsync('third-party/Extension-ImageGenModular', 'button');
+    const dropdownHtml = await renderExtensionTemplateAsync('third-party/Extension-ImageGenModular', 'dropdown');
 
     $('#sd_wand_container').append(buttonHtml);
     $(document.body).append(dropdownHtml);
@@ -170,7 +170,7 @@ export async function onComfyOpenWorkflowEditorClick() {
             file_name: extension_settings.sd.comfy_workflow,
         }),
     })).json();
-    const editorHtml = $(await $.get('scripts/extensions/stable-diffusion/comfyWorkflowEditor.html'));
+    const editorHtml = $(await $.get('scripts/extensions/third-party/Extension-ImageGenModular/comfyWorkflowEditor.html'));
     const saveValue = (/** @type {Popup} */ _popup) => {
         workflow = $('#sd_comfy_workflow_editor_workflow').val().toString();
         return true;
