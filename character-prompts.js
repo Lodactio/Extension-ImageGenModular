@@ -1,21 +1,18 @@
 import {
-    getCharaFilename,
-} from '../../../utils.js';
-import {
     saveSettingsDebounced,
+    writeExtensionField,
+    this_chid,
 } from '../../../../script.js';
 import {
-    writeExtensionField,
-} from '../../../extensions.js';
-import {
-    selected_group,
-} from '../../../group-chats.js';
-import {
+    getCharaFilename,
     resetScrollHeight,
 } from '../../../utils.js';
 import {
-    this_chid,
-} from '../../../../script.js';
+    selected_group,
+} from '../../../group-chats.js';
+import { debounce } from '../../../utils.js';
+
+const writePromptFieldsDebounced = debounce(writePromptFields, 500);
 
 export function getCharacterPrefix() {
     if (this_chid === undefined || selected_group) return '';
@@ -66,6 +63,40 @@ export async function writePromptFields(characterId) {
         negative: negativePromptPrefix,
     };
     await writeExtensionField(characterId, 'sd_character_prompt', promptObject);
+}
+
+/**
+ * Called when the chat changes. Loads character-specific prompts and
+ * syncs shared prompt data from the character card.
+ */
+export async function onChatChanged() {
+    if (this_chid === undefined || selected_group) {
+        $('#sd_character_prompt_block').hide();
+        return;
+    }
+
+    $('#sd_character_prompt_block').show();
+
+    const key = getCharaFilename(this_chid);
+    let characterPrompt = key ? (extension_settings.sd.character_prompts[key] || '') : '';
+    let negativePrompt = key ? (extension_settings.sd.character_negative_prompts[key] || '') : '';
+
+    const context = getContext();
+    const sharedPromptData = context?.characters[this_chid]?.data?.extensions?.sd_character_prompt;
+    const hasSharedData = sharedPromptData && typeof sharedPromptData === 'object';
+
+    if (typeof sharedPromptData?.positive === 'string' && !characterPrompt && sharedPromptData.positive) {
+        characterPrompt = sharedPromptData.positive;
+        extension_settings.sd.character_prompts[key] = characterPrompt;
+    }
+    if (typeof sharedPromptData?.negative === 'string' && !negativePrompt && sharedPromptData.negative) {
+        negativePrompt = sharedPromptData.negative;
+        extension_settings.sd.character_negative_prompts[key] = negativePrompt;
+    }
+
+    $('#sd_character_prompt').val(characterPrompt);
+    $('#sd_character_negative_prompt').val(negativePrompt);
+    $('#sd_character_prompt_share').prop('checked', hasSharedData);
 }
 
 /**

@@ -7,6 +7,7 @@ import { bindSettingsUI, loadSettings } from './settings.js';
 import { loadSettingOptions } from './loaders.js';
 import { onImageSwiped } from './generation.js';
 import { onChatChanged, getCharacterMacroValue } from './character-prompts.js';
+import { adjustElementScrollHeight } from './ui.js';
 import {
     saveSettingsDebounced,
     extension_settings,
@@ -38,7 +39,10 @@ jQuery(async () => {
             await loadSettingOptions();
         }
     });
-    eventSource.on(event_types.CHAT_CHANGED, onChatChanged);
+    eventSource.on(event_types.CHAT_CHANGED, async () => {
+        await onChatChanged();
+        await adjustElementScrollHeight();
+    });
     eventSource.on(event_types.IMAGE_SWIPED, onImageSwiped);
 
     [event_types.SECRET_WRITTEN, event_types.SECRET_DELETED, event_types.SECRET_ROTATED].forEach(event => {

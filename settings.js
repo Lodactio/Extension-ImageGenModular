@@ -11,7 +11,7 @@ import {
 import { renderExtensionTemplateAsync } from '../../../extensions.js';
 import { resetScrollHeight, initScrollHeight } from '../../../utils.js';
 import { t } from '../../../i18n.js';
-import { onChatChanged, onCharacterPromptShareInput, onCharacterPromptInput, onCharacterNegativePromptInput } from './character-prompts.js';
+import { onCharacterPromptShareInput, onCharacterPromptInput, onCharacterNegativePromptInput } from './character-prompts.js';
 import { registerFunctionTool } from './commands.js';
 import { loadSettingOptions } from './loaders.js';
 import { toggleSourceControls, addPromptTemplates, adjustElementScrollHeight } from './ui.js';
