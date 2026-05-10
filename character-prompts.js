@@ -1,21 +1,21 @@
 import {
     getCharaFilename,
-} from '../../utils.js';
+} from '../../../utils.js';
 import {
     saveSettingsDebounced,
-} from '../../script.js';
+} from '../../../../script.js';
 import {
     writeExtensionField,
-} from '../../extensions.js';
+} from '../../../extensions.js';
 import {
     selected_group,
-} from '../../group-chats.js';
+} from '../../../group-chats.js';
 import {
     resetScrollHeight,
-} from '../../utils.js';
+} from '../../../utils.js';
 import {
     this_chid,
-} from '../../script.js';
+} from '../../../../script.js';
 
 export function getCharacterPrefix() {
     if (this_chid === undefined || selected_group) return '';

@@ -3,19 +3,19 @@ import {
     comfyTypes,
     PNG_PIXEL,
 } from './constants.js';
-import { getRequestHeaders } from '../../script.js';
+import { getRequestHeaders } from '../../../../script.js';
 import {
     doExtrasFetch,
     getApiUrl,
     modules,
     extension_settings,
 } from '../../extensions.js';
-import { getBase64Async } from '../../utils.js';
-import { SECRET_KEYS, secret_state } from '../../secrets.js';
+import { getBase64Async } from '../../../utils.js';
+import { SECRET_KEYS, secret_state } from '../../../secrets.js';
 import {
     clamp,
 } from '../../utils.js';
-import { oai_settings } from '../../openai.js';
+import { oai_settings } from '../../../openai.js';
 import {
     getCharacterAvatarUrl,
     getUserAvatarUrl,

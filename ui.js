@@ -1,26 +1,26 @@
-import { Popper } from '../../../lib.js';
+import { Popper } from '../../../../lib.js';
 import {
     animation_duration,
     event_types,
     eventSource,
-} from '../../script.js';
+} from '../../../../script.js';
 import {
     renderExtensionTemplateAsync,
-} from '../../extensions.js';
+} from '../../../extensions.js';
 import {
     sources,
     initiators,
     CUSTOM_STOP_EVENT,
 } from './constants.js';
 import { generatePicture } from './generation.js';
-import { getRequestHeaders } from '../../script.js';
-import { saveSettingsDebounced } from '../../script.js';
-import { callGenericPopup, Popup, POPUP_TYPE } from '../../popup.js';
-import { t } from '../../i18n.js';
-import { getCharaFilename } from '../../utils.js';
-import { resetScrollHeight } from '../../utils.js';
-import { this_chid } from '../../script.js';
-import { selected_group } from '../../group-chats.js';
+import { getRequestHeaders } from '../../../../script.js';
+import { saveSettingsDebounced } from '../../../../script.js';
+import { callGenericPopup, Popup, POPUP_TYPE } from '../../../popup.js';
+import { t } from '../../../i18n.js';
+import { getCharaFilename } from '../../../utils.js';
+import { resetScrollHeight } from '../../../utils.js';
+import { this_chid } from '../../../../script.js';
+import { selected_group } from '../../../group-chats.js';
 
 export function toggleSourceControls() {
     $('.sd_settings [data-sd-source]').each(function () {

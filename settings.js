@@ -4,17 +4,17 @@ import {
     promptTemplates,
 } from './constants.js';
 import { defaultSettings } from './default-settings.js';
-import { saveSettingsDebounced } from '../../script.js';
-import { extension_settings } from '../../extensions.js';
-import { getCharaFilename } from '../../utils.js';
-import { t } from '../../i18n.js';
-import { this_chid } from '../../script.js';
-import { selected_group } from '../../group-chats.js';
+import { saveSettingsDebounced } from '../../../../script.js';
+import { extension_settings } from '../../../extensions.js';
+import { getCharaFilename } from '../../../utils.js';
+import { t } from '../../../i18n.js';
+import { this_chid } from '../../../../script.js';
+import { selected_group } from '../../../group-chats.js';
 import { onChatChanged } from './character-prompts.js';
 import { registerFunctionTool } from './commands.js';
 import { loadSettingOptions } from './loaders.js';
 import { toggleSourceControls, addPromptTemplates, adjustElementScrollHeight } from './ui.js';
-import { initScrollHeight, resetScrollHeight } from '../../utils.js';
+import { initScrollHeight, resetScrollHeight } from '../../../utils.js';
 
 export async function loadSettings() {
     if (Object.keys(extension_settings.sd).length === 0) Object.assign(extension_settings.sd, defaultSettings);

@@ -1,4 +1,4 @@
-import { getRequestHeaders } from '../../script.js';
+import { getRequestHeaders } from '../../../../script.js';
 import { getSdRequestBody } from './utils.js';
 import { loadSettingOptions } from './loaders.js';
 

@@ -1,14 +1,14 @@
-import { t } from '../../i18n.js';
-import { saveSettingsDebounced } from '../../script.js';
-import { SlashCommandParser } from '../../slash-commands/SlashCommandParser.js';
-import { SlashCommand } from '../../slash-commands/SlashCommand.js';
+import { t } from '../../../i18n.js';
+import { saveSettingsDebounced } from '../../../../script.js';
+import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.js';
+import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
 import {
     ARGUMENT_TYPE,
     SlashCommandArgument,
     SlashCommandNamedArgument,
-} from '../../slash-commands/SlashCommandArgument.js';
-import { commonEnumProviders } from '../../slash-commands/SlashCommandCommonEnumsProvider.js';
-import { ToolManager } from '../../tool-calling.js';
+} from '../../../slash-commands/SlashCommandArgument.js';
+import { commonEnumProviders } from '../../../slash-commands/SlashCommandCommonEnumsProvider.js';
+import { ToolManager } from '../../../tool-calling.js';
 import {
     sources,
     initiators,
@@ -17,7 +17,7 @@ import {
     generationMode,
 } from './constants.js';
 import { generatePicture, isValidState } from './generation.js';
-import { isTrueBoolean, isFalseBoolean } from '../../utils.js';
+import { isTrueBoolean, isFalseBoolean } from '../../../utils.js';
 
 export function applyCommandArguments(args) {
     const overrideSettings = {};

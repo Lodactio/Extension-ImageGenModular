@@ -16,16 +16,16 @@ import {
     getCurrentChatId,
     getRequestHeaders,
     saveBase64AsFile,
-} from '../../script.js';
-import { selected_group } from '../../group-chats.js';
-import { extension_settings } from '../../extensions.js';
-import { eventSource, event_types, appendMediaToMessage } from '../../script.js';
+} from '../../../../script.js';
+import { selected_group } from '../../../group-chats.js';
+import { extension_settings } from '../../../extensions.js';
+import { eventSource, event_types, appendMediaToMessage } from '../../../../script.js';
 import {
     MEDIA_DISPLAY, MEDIA_SOURCE, MEDIA_TYPE, SCROLL_BEHAVIOR,
     SWIPE_DIRECTION, IMAGE_OVERSWIPE, debounce_timeout,
 } from '../../constants.js';
-import { isFalseBoolean } from '../../utils.js';
-import { Popup } from '../../popup.js';
+import { isFalseBoolean } from '../../../utils.js';
+import { Popup } from '../../../popup.js';
 import {
     getPrompt,
     getGenerationType,

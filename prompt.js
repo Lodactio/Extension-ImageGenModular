@@ -17,18 +17,18 @@ import {
     generateQuietPrompt,
     substituteParams,
     getCharaFilename,
-} from '../../script.js';
+} from '../../../../script.js';
 import {
     getBase64Async,
-} from '../../utils.js';
+} from '../../../utils.js';
 import {
     getMultimodalCaption,
-} from '../shared.js';
+} from '../../../shared.js';
 import {
     callGenericPopup,
     Popup,
     POPUP_TYPE,
-} from '../../popup.js';
+} from '../../../popup.js';
 import { eventSource, event_types } from '../../script.js';
 
 /**

@@ -1,4 +1,4 @@
-import { ToolManager } from '../../tool-calling.js';
+import { ToolManager } from '../../../tool-calling.js';
 import { initiators } from './constants.js';
 import { generatePicture } from './generation.js';
 

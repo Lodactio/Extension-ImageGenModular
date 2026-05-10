@@ -2,20 +2,20 @@ import {
     sources,
     comfyTypes,
 } from './constants.js';
-import { getRequestHeaders } from '../../script.js';
+import { getRequestHeaders } from '../../../../script.js';
 import {
     doExtrasFetch,
     getApiUrl,
     modules,
     extension_settings,
-} from '../../extensions.js';
+} from '../../../extensions.js';
 import {
     getSdRequestBody,
     switchModelSpecificControls,
     ensureElectronHubQualitySelect,
 } from './utils.js';
-import { SECRET_KEYS, secret_state } from '../../secrets.js';
-import { t } from '../../i18n.js';
+import { SECRET_KEYS, secret_state } from '../../../secrets.js';
+import { t } from '../../../i18n.js';
 
 export async function loadSettingOptions() {
     return Promise.all([loadSamplers(), loadModels(), loadSchedulers(), loadVaes(), loadComfyWorkflows()]);

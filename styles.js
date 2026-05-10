@@ -1,6 +1,6 @@
-import { t } from '../../i18n.js';
-import { saveSettingsDebounced } from '../../script.js';
-import { callGenericPopup, POPUP_TYPE } from '../../popup.js';
+import { t } from '../../../i18n.js';
+import { saveSettingsDebounced } from '../../../../script.js';
+import { callGenericPopup, POPUP_TYPE } from '../../../popup.js';
 
 export function onStyleSelect() {
     const selectedStyle = String($('#sd_style').find(':selected').val());

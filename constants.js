@@ -1,4 +1,4 @@
-import { translate } from '../../i18n.js';
+import { translate } from '../../../i18n.js';
 
 export const MODULE_NAME = 'sd';
 

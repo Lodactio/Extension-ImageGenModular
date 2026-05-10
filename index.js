@@ -1,14 +1,14 @@
 import { MODULE_NAME } from './constants.js';
-import { sources, SECRET_KEYS, event_types } from '../../script.js';
-import { extension_settings, renderExtensionTemplateAsync } from '../../extensions.js';
+import { sources, SECRET_KEYS, event_types } from '../../../../script.js';
+import { extension_settings, renderExtensionTemplateAsync } from '../../../extensions.js';
 import { power_user } from '/scripts/power-user.js';
 import { MacrosParser } from '/scripts/macros.js';
-import { macros, MacroCategory } from '../../macros/macro-system.js';
-import { t } from '../../i18n.js';
-import { getCharaFilename } from '../../utils.js';
-import { this_chid, saveSettingsDebounced } from '../../script.js';
-import { selected_group } from '../../group-chats.js';
-import { debounce_timeout, SWIPE_DIRECTION, IMAGE_OVERSWIPE } from '../../constants.js';
+import { macros, MacroCategory } from '../../../macros/macro-system.js';
+import { t } from '../../../i18n.js';
+import { getCharaFilename } from '../../../utils.js';
+import { this_chid, saveSettingsDebounced } from '../../../../script.js';
+import { selected_group } from '../../../group-chats.js';
+import { debounce_timeout, SWIPE_DIRECTION, IMAGE_OVERSWIPE } from '../../../constants.js';
 
 // ─── Module exports ─────────────────────────────────────────────
 export { MODULE_NAME };
