@@ -4,44 +4,43 @@ import {
     promptTemplates,
     modeLabels,
     triggerWords,
-    CUSTOM_STOP_EVENT,
 } from './constants.js';
-import { getCharacterPrefix, getCharacterNegativePrefix } from './character-prompts.js';
+import {
+    getCharacterPrefix,
+    getCharacterNegativePrefix,
+} from './character-prompts.js';
 import {
     combinePrefixes,
     getCharacterAvatarUrl,
     getUserAvatarUrl,
-} from '../../../utils.js';
+} from './utils.js';
 import {
     saveSettingsDebounced,
     generateQuietPrompt,
-    substituteParams,
     getCharaFilename,
+    this_chid,
+    substituteParams,
 } from '../../../../script.js';
-import {
-    getBase64Async,
-} from '../../../utils.js';
-import {
-    getMultimodalCaption,
-} from '../../shared.js';
-import {
-    callGenericPopup,
-    Popup,
-    POPUP_TYPE,
-} from '../../../popup.js';
+import { getBase64Async } from '../../../utils.js';
+import { getMultimodalCaption } from '../../shared.js';
+import { callGenericPopup, Popup, POPUP_TYPE } from '../../../popup.js';
 import { eventSource, event_types } from '../../../../script.js';
 
 /**
  * Sanitizes generated prompt for image generation.
+ * @param {string} str
+ * @returns {string}
  */
 export function processReply(str) {
     if (!str) return '';
+
     if (extension_settings.sd.minimal_prompt_processing) {
         str = str.normalize('NFD');
         str = str.replace(/\s+/g, ' ');
         str = str.trim();
         return str;
     }
+
     str = str.replaceAll('"', '');
     str = str.replaceAll('\u201c', '');
     str = str.replaceAll('\n', ', ');
@@ -49,19 +48,24 @@ export function processReply(str) {
     str = str.replace(/[^a-zA-Z0-9.,:_(){}<>[\]/\-'|#]+/g, ' ');
     str = str.replace(/\s+/g, ' ');
     str = str.trim();
+
     str = str
-        .split(',')
-        .map(x => x.trim())
-        .filter(x => x)
-        .join(', ');
+    .split(',')
+    .map(x => x.trim())
+    .filter(x => x)
+    .join(', ');
+
     return str;
 }
 
 /**
  * Get the generation type from a trigger word.
+ * @param {string} prompt
+ * @returns {number}
  */
 export function getGenerationType(prompt) {
     let mode = generationMode.FREE;
+
     for (const [key, values] of Object.entries(triggerWords)) {
         for (const value of values) {
             if (value.toLowerCase() === prompt.toLowerCase().trim()) {
@@ -70,17 +74,23 @@ export function getGenerationType(prompt) {
             }
         }
     }
+
     if (extension_settings.sd.multimodal_captioning && multimodalMap[mode] !== undefined) {
         mode = multimodalMap[mode];
     }
+
     if (mode === generationMode.FREE && extension_settings.sd.free_extend) {
         mode = generationMode.FREE_EXTENDED;
     }
+
     return mode;
 }
 
 /**
  * Get the quiet prompt for a given mode and trigger.
+ * @param {number} mode
+ * @param {string} trigger
+ * @returns {string}
  */
 export function getQuietPrompt(mode, trigger) {
     if (mode === generationMode.FREE) return trigger;
@@ -89,76 +99,93 @@ export function getQuietPrompt(mode, trigger) {
 
 /**
  * Modifies prompt based on user inputs (refine mode).
+ * @param {string} prompt
+ * @param {object|null} args
+ * @returns {Promise<string>}
  */
 export async function refinePrompt(prompt, args = null) {
     if (extension_settings.sd.refine_mode) {
         const customInputs = [];
+
         if (args?.negative) {
             customInputs.push({
                 id: 'sd_refine_negative',
                 label: t`Negative prompt (optional)`,
-                type: 'textarea',
-                rows: 4,
-                defaultState: String(args.negative || ''),
+                              type: 'textarea',
+                              rows: 4,
+                              defaultState: String(args.negative || ''),
             });
         }
+
         if (args?.resolution) {
             customInputs.push({
                 id: 'sd_use_saved_resolution',
                 label: t`Use saved resolution (${args.resolution})`,
-                type: 'checkbox',
-                defaultState: true,
+                              type: 'checkbox',
+                              defaultState: true,
             });
         }
+
         const refinedPrompt = await Popup.show.input(
             t`Review and edit the prompt:`,
             t`Press "Cancel" to abort the image generation.`,
             prompt.trim(),
-            {
-                rows: 8,
-                okButton: t`Continue`,
-                cancelButton: t`Cancel`,
-                customInputs,
-                onClose: (popup) => {
-                    if (!popup.result || !(popup.inputResults instanceof Map) || !args) return;
-                    const negativeInput = popup.inputResults.get('sd_refine_negative');
-                    const useSavedResolution = popup.inputResults.get('sd_use_saved_resolution');
-                    if (negativeInput) args.negative = negativeInput.toString().trim();
-                    if (!useSavedResolution) args.resolution = null;
-                },
-            });
+                                                     {
+                                                         rows: 8,
+                                                         okButton: t`Continue`,
+                                                         cancelButton: t`Cancel`,
+                                                         customInputs,
+                                                         onClose: (popup) => {
+                                                             if (!popup.result || !(popup.inputResults instanceof Map) || !args) return;
+                                                             const negativeInput = popup.inputResults.get('sd_refine_negative');
+                                                             const useSavedResolution = popup.inputResults.get('sd_use_saved_resolution');
+                                                             if (negativeInput) args.negative = negativeInput.toString().trim();
+                                                             if (!useSavedResolution) args.resolution = null;
+                                                         },
+                                                     });
+
         if (refinedPrompt) return String(refinedPrompt);
         else throw new Error('Generation aborted by user.');
     }
+
     return prompt;
 }
 
 /**
  * Generates a prompt using the main LLM API.
+ * @param {string} quietPrompt
+ * @returns {Promise<string>}
  */
 export async function generatePrompt(quietPrompt) {
     const toast = toastr.info('Generating image prompt with an LLM...', 'Image Generation');
     const reply = await generateQuietPrompt({ quietPrompt });
     const processedReply = processReply(reply);
     toastr.clear(toast);
+
     if (!processedReply) {
         toastr.error('Prompt generation produced no text. Make sure you\'re using a valid instruct template and try again', 'Image Generation');
         throw new Error('Prompt generation failed.');
     }
+
     return processedReply;
 }
 
 /**
  * Generates a prompt using multimodal captioning.
+ * @param {number} generationType
+ * @param {string} quietPrompt
+ * @returns {Promise<string>}
  */
 export async function generateMultimodalPrompt(generationType, quietPrompt) {
     let avatarUrl;
+
     if (generationType === generationMode.USER_MULTIMODAL) {
         avatarUrl = getUserAvatarUrl();
     }
     if (generationType === generationMode.CHARACTER_MULTIMODAL || generationType === generationMode.FACE_MULTIMODAL) {
         avatarUrl = getCharacterAvatarUrl();
     }
+
     try {
         const toast = toastr.info('Generating multimodal caption...', 'Image Generation');
         const response = await fetch(avatarUrl);
@@ -178,31 +205,36 @@ export async function generateMultimodalPrompt(generationType, quietPrompt) {
 
 /**
  * Generates a free prompt with character-specific prefix support.
+ * @param {string} trigger
+ * @param {function} combineNegatives
+ * @returns {string}
  */
 export function generateFreeModePrompt(trigger, combineNegatives) {
     return trigger
-        .replace(/^char(\s|,)|{{charPrefix}}/gi, (_, suffix) => {
-            const getLastCharacterKey = () => {
-                if (typeof this_chid !== 'undefined') return getCharaFilename(this_chid);
-                const context = getContext();
-                for (let i = context.chat.length - 1; i >= 0; i--) {
-                    const message = context.chat[i];
-                    if (!message.is_user && !message.is_system && typeof message.original_avatar === 'string') {
-                        return message.original_avatar.replace(/\.[^/.]+$/, '');
-                    }
+    .replace(/^char(\s|,)|{{charPrefix}}/gi, (_, suffix) => {
+        const getLastCharacterKey = () => {
+            if (typeof this_chid !== 'undefined') return getCharaFilename(this_chid);
+            const context = getContext();
+            for (let i = context.chat.length - 1; i >= 0; i--) {
+                const message = context.chat[i];
+                if (!message.is_user && !message.is_system && typeof message.original_avatar === 'string') {
+                    return message.original_avatar.replace(/\.[^/.]+$/, '');
                 }
-                return '';
-            };
-            const key = getLastCharacterKey();
-            const value = (extension_settings.sd.character_prompts[key] || '').trim();
-            const negativeValue = (extension_settings.sd.character_negative_prompts[key] || '').trim();
-            typeof combineNegatives === 'function' && negativeValue ? combineNegatives(negativeValue) : void 0;
-            return value ? combinePrefixes(value, (suffix || '')) : '';
-        });
+            }
+            return '';
+        };
+
+        const key = getLastCharacterKey();
+        const value = (extension_settings.sd.character_prompts[key] || '').trim();
+        const negativeValue = (extension_settings.sd.character_negative_prompts[key] || '').trim();
+        if (typeof combineNegatives === 'function' && negativeValue) combineNegatives(negativeValue);
+        return value ? combinePrefixes(value, (suffix || '')) : '';
+    });
 }
 
 /**
  * Get raw last message for RAW_LAST generation mode.
+ * @returns {string}
  */
 export function getRawLastMessage() {
     const getLastUsableMessage = () => {
@@ -213,24 +245,34 @@ export function getRawLastMessage() {
         toastr.warning('No usable messages found.', 'Image Generation');
         throw new Error('No usable messages found.');
     };
+
     const context = getContext();
     const lastMessage = getLastUsableMessage();
     const character = context.groupId
-        ? context.characters.find(c => c.avatar === lastMessage.original_avatar)
-        : context.characters[context.characterId];
+    ? context.characters.find(c => c.avatar === lastMessage.original_avatar)
+    : context.characters[context.characterId];
+
     if (!character) {
         console.debug('Character not found, using raw message.');
         return processReply(lastMessage.mes);
     }
+
     return `((${processReply(lastMessage.mes)})), (${processReply(character.scenario)}:0.7), (${processReply(character.description)}:0.5)`;
 }
 
 /**
  * Main prompt dispatcher.
+ * @param {number} generationType
+ * @param {string} message
+ * @param {string} trigger
+ * @param {string} quietPrompt
+ * @param {function} combineNegatives
+ * @returns {Promise<string>}
  */
 export async function getPrompt(generationType, message, trigger, quietPrompt, combineNegatives) {
     let prompt;
     console.log('getPrompt: Generation mode', generationType, 'triggered with', trigger);
+
     switch (generationType) {
         case generationMode.RAW_LAST:
             prompt = message || getRawLastMessage();
@@ -247,11 +289,14 @@ export async function getPrompt(generationType, message, trigger, quietPrompt, c
             prompt = await generatePrompt(quietPrompt);
             break;
     }
+
     if (generationType === generationMode.FREE_EXTENDED) {
         prompt = generateFreeModePrompt(prompt.trim(), combineNegatives);
     }
+
     if (generationType !== generationMode.FREE) {
         prompt = await refinePrompt(prompt);
     }
+
     return prompt;
 }
