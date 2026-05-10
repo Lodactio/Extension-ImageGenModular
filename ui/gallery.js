@@ -3,8 +3,8 @@
  * Image swipes, media attachments, message sending.
  */
 
-import { extension_settings } from '../../../extensions.js';
-import { saveSettingsDebounced } from '../../../../script.js';
+import { extension_settings } from '../../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../../script.js';
 
 /** @type {WeakMap<HTMLElement, AbortController>} */
 export const buttonAbortControllers = new WeakMap();

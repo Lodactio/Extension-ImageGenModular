@@ -2,8 +2,8 @@
  * Image Generation Extension — Slash Commands & Tool Registration
  */
 
-import { extension_settings } from '../../../extensions.js';
-import { saveSettingsDebounced } from '../../../../script.js';
+import { extension_settings } from '../../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../../script.js';
 
 export function registerFunctionTool() {
     if (!extension_settings.sd.function_tool) {

@@ -4,8 +4,8 @@
  */
 
 import { sources, generationMode } from '../constants.js';
-import { extension_settings } from '../../../extensions.js';
-import { saveSettingsDebounced } from '../../../../script.js';
+import { extension_settings } from '../../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../../script.js';
 
 /**
  * Generates a "horde" image using the provided prompt and configuration settings.

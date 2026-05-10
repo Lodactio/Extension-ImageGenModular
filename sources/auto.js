@@ -4,8 +4,8 @@
  */
 
 import { sources, generationMode } from '../constants.js';
-import { extension_settings } from '../../../extensions.js';
-import { saveSettingsDebounced } from '../../../../script.js';
+import { extension_settings } from '../../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../../script.js';
 
 /**
  * Generates an image in SD WebUI API using the provided prompt and configuration settings.
