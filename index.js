@@ -1,13 +1,21 @@
-import { MODULE_NAME, sources, SECRET_KEYS } from './constants.js';
+import {
+    sources,
+    SECRET_KEYS,
+} from './constants.js';
 import { processTriggers } from './interactive.js';
-import { addSDGenButtons, adjustElementScrollHeight } from './ui.js';
+import {
+    addSDGenButtons,
+    adjustElementScrollHeight,
+} from './ui.js';
 import { registerCommands } from './commands.js';
 import { defaultSettings } from './default-settings.js';
 import { bindSettingsUI, loadSettings } from './settings.js';
 import { loadSettingOptions } from './loaders.js';
 import { onImageSwiped } from './generation.js';
-import { onChatChanged, getCharacterMacroValue } from './character-prompts.js';
-import { adjustElementScrollHeight } from './ui.js';
+import {
+    onChatChanged,
+    getCharacterMacroValue,
+} from './character-prompts.js';
 import {
     saveSettingsDebounced,
     extension_settings,
@@ -39,10 +47,12 @@ jQuery(async () => {
             await loadSettingOptions();
         }
     });
+
     eventSource.on(event_types.CHAT_CHANGED, async () => {
         await onChatChanged();
         await adjustElementScrollHeight();
     });
+
     eventSource.on(event_types.IMAGE_SWIPED, onImageSwiped);
 
     [event_types.SECRET_WRITTEN, event_types.SECRET_DELETED, event_types.SECRET_ROTATED].forEach(event => {
@@ -69,6 +79,7 @@ jQuery(async () => {
     $('body').addClass('sd');
 
     const macroHandler = ({ isNegative }) => getCharacterMacroValue({ isNegative });
+
     if (power_user.experimental_macro_engine) {
         macros.register('charPrefix', {
             category: MacroCategory.PROMPTS,
