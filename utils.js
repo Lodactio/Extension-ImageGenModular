@@ -1,168 +1,147 @@
-/**
- * Image Generation Extension — Shared Utilities
- */
+import {
+    sources,
+    comfyTypes,
+    promptTemplates,
+    defaultPrefix,
+    defaultNegative,
+} from './constants.js';
 
-import { extension_settings } from '../../../extensions.js';
-import { saveSettingsDebounced } from '../../../../script.js';
+export const defaultStyles = [
+    {
+        name: 'Default',
+        negative: defaultNegative,
+        prefix: defaultPrefix,
+    },
+];
 
-/**
- * Gets an aspect ratio for Stability that is the closest to the given width and height.
- * @param {number} width Target width
- * @param {number} height Target height
- * @param {'google'|'stability'|'zai'|'xai'} source Source of the request, used to determine aspect ratio
- * @returns {string} Closest aspect ratio as a string
- */
-export function getClosestAspectRatio(width, height, source) {
-    function getAspectRatios() {
-        switch (source) {
-            case 'stability':
-                return {
-                    '16:9': 16 / 9,
-                    '1:1': 1,
-                    '21:9': 21 / 9,
-                    '2:3': 2 / 3,
-                    '3:2': 3 / 2,
-                    '4:5': 4 / 5,
-                    '5:4': 5 / 4,
-                    '9:16': 9 / 16,
-                    '9:21': 9 / 21,
-                };
-            case 'google':
-                return {
-                    '1:1': 1,
-                    '16:9': 16 / 9,
-                    '9:16': 9 / 16,
-                    '4:3': 4 / 3,
-                    '3:4': 3 / 4,
-                };
-            case 'zai':
-                return {
-                    '1:1': 1,
-                    '16:9': 16 / 9,
-                    '9:16': 9 / 16,
-                };
-            case 'xai':
-                return {
-                    '1:1': 1,
-                    '3:4': 3 / 4,
-                    '4:3': 4 / 3,
-                    '9:16': 9 / 16,
-                    '16:9': 16 / 9,
-                    '2:3': 2 / 3,
-                    '3:2': 3 / 2,
-                    '9:19.5': 9 / 19.5,
-                    '19.5:9': 19.5 / 9,
-                    '9:20': 9 / 20,
-                    '20:9': 20 / 9,
-                    '1:2': 1 / 2,
-                    '2:1': 2 / 1,
-                };
-            default:
-                console.warn(`Unknown source "${source}" for aspect ratio calculation.`);
-                return null;
-        }
-    }
+export const defaultSettings = {
+    source: sources.extras,
 
-    const aspectRatios = getAspectRatios() || { '1:1': 1 };
+    // CFG Scale
+    scale_min: 1,
+    scale_max: 30,
+    scale_step: 0.1,
+    scale: 7,
 
-    const aspectRatio = width / height;
+    // Sampler steps
+    steps_min: 1,
+    steps_max: 150,
+    steps_step: 1,
+    steps: 20,
 
-    let closestAspectRatio = Object.keys(aspectRatios)[0];
-    let minDiff = Math.abs(aspectRatio - aspectRatios[closestAspectRatio]);
+    // Scheduler
+    scheduler: 'normal',
 
-    for (const key in aspectRatios) {
-        const diff = Math.abs(aspectRatio - aspectRatios[key]);
-        if (diff < minDiff) {
-            minDiff = diff;
-            closestAspectRatio = key;
-        }
-    }
+    // Image dimensions (Width & Height)
+    dimension_min: 64,
+    dimension_max: 2048,
+    dimension_step: 64,
+    width: 512,
+    height: 512,
 
-    return closestAspectRatio;
-}
+    prompt_prefix: defaultPrefix,
+    negative_prompt: defaultNegative,
+    sampler: 'DDIM',
+    model: '',
+    vae: '',
+    seed: -1,
 
-/**
- * Get closest size for Electron Hub
- * @param {number} width - The width of the image
- * @param {number} height - The height of the image
- * @param {string[]} sizes - Available sizes
- * @returns {Promise<string>} - The closest size
- */
-export async function getClosestSize(width, height, sizes = []) {
-    const sizesData = [];
+    // Automatic1111/Horde exclusives
+    restore_faces: false,
+    enable_hr: false,
+    adetailer_face: false,
 
-    if (Array.isArray(sizes) && sizes.length > 0) {
-        sizesData.push(...sizes);
-    } else if (extension_settings.sd.source === sources.electronhub) {
-        const response = await fetch('/api/sd/electronhub/sizes', {
-            method: 'POST',
-            headers: getRequestHeaders(),
-            body: JSON.stringify({
-                model: extension_settings.sd.model,
-            }),
-        });
-        if (!response.ok) {
-            const text = await response.text();
-            throw new Error(text);
-        }
-        const result = await response.json();
-        sizesData.push(...result.sizes);
-    } else {
-        return null;
-    }
+    // Horde settings
+    horde: false,
+    horde_nsfw: false,
+    horde_karras: true,
+    horde_sanitize: true,
 
-    const targetWidth = Number(width);
-    const targetHeight = Number(height);
+    // Refine mode
+    refine_mode: false,
+    interactive_mode: false,
+    multimodal_captioning: false,
+    snap: false,
+    free_extend: false,
+    function_tool: false,
+    minimal_prompt_processing: false,
 
-    if (isNaN(targetWidth) || isNaN(targetHeight)) {
-        return null;
-    }
+    prompts: promptTemplates,
 
-    const targetAspect = targetWidth / targetHeight;
-    const targetResolution = targetWidth * targetHeight;
+    // AUTOMATIC1111 settings
+    auto_url: 'http://localhost:7860',
+    auto_auth: '',
 
-    const closestSize = sizesData.reduce((closest, size) => {
-        if (!size || typeof size !== 'string') {
-            return closest;
-        }
-        const sizeParts = size.split('x');
-        if (sizeParts.length !== 2) {
-            return closest;
-        }
+    // stable-diffusion.cpp settings
+    sdcpp_url: 'http://127.0.0.1:1234',
 
-        const sizeWidth = Number(sizeParts[0]);
-        const sizeHeight = Number(sizeParts[1]);
+    vlad_url: 'http://localhost:7860',
+    vlad_auth: '',
 
-        if (isNaN(sizeWidth) || isNaN(sizeHeight)) {
-            return closest;
-        }
+    drawthings_url: 'http://localhost:7860',
+    drawthings_auth: '',
 
-        const aspectDiff = Math.abs((sizeWidth / sizeHeight) - targetAspect) / targetAspect;
-        const resolutionDiff = Math.abs(sizeWidth * sizeHeight - targetResolution) / targetResolution;
-        const diff = aspectDiff + resolutionDiff;
+    hr_upscaler: 'Latent',
+    hr_scale: 1.0,
+    hr_scale_min: 1.0,
+    hr_scale_max: 4.0,
+    hr_scale_step: 0.1,
+    denoising_strength: 0.7,
+    denoising_strength_min: 0.0,
+    denoising_strength_max: 1.0,
+    denoising_strength_step: 0.01,
+    hr_second_pass_steps: 0,
+    hr_second_pass_steps_min: 0,
+    hr_second_pass_steps_max: 150,
+    hr_second_pass_steps_step: 1,
 
-        return diff < closest.diff ? { size, diff } : closest;
-    }, { size: null, diff: Infinity });
+    // CLIP skip
+    clip_skip_min: 1,
+    clip_skip_max: 12,
+    clip_skip_step: 1,
+    clip_skip: 1,
 
-    const size = closestSize.size;
-    return size;
-}
+    // NovelAI settings
+    novel_anlas_guard: false,
+    novel_sm: false,
+    novel_sm_dyn: false,
+    novel_decrisper: false,
+    novel_variety_boost: false,
 
-/**
- * Ensure that the selected option exists in the dropdown.
- * @param {string} setting Setting key
- * @param {string} selector Dropdown selector
- * @returns {void}
- */
-export function ensureSelectionExists(setting, selector) {
-    /** @type {HTMLSelectElement} */
-    const selectElement = document.querySelector(selector);
-    if (!selectElement) {
-        return;
-    }
-    const options = Array.from(selectElement.options);
-    const value = extension_settings.sd[setting];
-    if (selectElement.selectedOptions.length && !options.some(option => option.value === value)) {
-        extension_settings.sd[setting] = selectElement.selectedOptions[0].value;
-    }
-}
+    // OpenAI settings
+    openai_style: 'vivid',
+    openai_quality: 'standard',
+    openai_quality_gpt: 'auto',
+    openai_duration: '8',
+
+    style: 'Default',
+    styles: defaultStyles,
+
+    // ComfyUI settings
+    comfy_type: 'standard',
+
+    comfy_url: 'http://127.0.0.1:8188',
+    comfy_workflow: 'Default_Comfy_Workflow.json',
+
+    comfy_runpod_url: '',
+
+    // Pollinations settings
+    pollinations_enhance: false,
+
+    // Visibility toggles
+    wand_visible: false,
+    command_visible: false,
+    interactive_visible: false,
+    tool_visible: false,
+
+    // Stability AI settings
+    stability_style_preset: 'anime',
+
+    // BFL API settings
+    bfl_upsampling: false,
+
+    // Google settings
+    google_api: 'makersuite',
+    google_enhance: true,
+    google_duration: 6,
+};
