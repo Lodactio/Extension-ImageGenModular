@@ -11,7 +11,7 @@ import {
     combinePrefixes,
     getCharacterAvatarUrl,
     getUserAvatarUrl,
-} from './utils.js';
+} from '../../../utils.js';
 import {
     saveSettingsDebounced,
     generateQuietPrompt,
