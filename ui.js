@@ -1,4 +1,4 @@
-import { Popper } from '.../../../../lib.js';
+import { Popper } from '../../../../lib.js';
 import {
     animation_duration,
     event_types,
