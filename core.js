@@ -8,6 +8,7 @@
  */
 
 import { generatePromptIsolated } from './prompt-builder.js';
+import { extension_settings } from '../../../extensions.js';
 
 /**
  * Generates an image based on the given trigger word.
