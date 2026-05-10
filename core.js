@@ -53,9 +53,9 @@ import { generateXAIImage, loadXAIModels } from './sources/xai.js';
 import { generateGoogleImage, loadGoogleModels } from './sources/google.js';
 import { generateZaiImage, loadZaiModels } from './sources/zai.js';
 import { generateOpenRouterImage, loadOpenRouterModels } from './sources/openrouter.js';
-import { generateDrawthingsImage, loadDrawthingsSamplers, loadDrawthingsModels } from './sources/drawthings.js';
-import { generateSdcppImage, loadSdcppSamplers, loadSdcppSchedulers } from './sources/sdcpp.js';
-import { generateVladImage, loadVladSamplers, loadVladModels } from './sources/vlad.js';
+import { generateDrawthingsImage, loadDrawthingsSamplers, loadDrawthingsModels } from './sources/auto.js';
+import { generateSdcppImage, loadSdcppSamplers, loadSdcppSchedulers } from './sources/auto.js';
+import { generateVladImage, loadVladSamplers, loadVladModels } from './sources/auto.js';
 /**
  * Generates an image based on the given trigger word.
  * @param {string} initiator The initiator of the image generation
