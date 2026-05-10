@@ -9,7 +9,12 @@
 
 import { generatePromptIsolated } from './prompt-builder.js';
 import { extension_settings } from '../../../extensions.js';
-
+import { saveSettingsDebounced } from '../../../../script.js';
+import { defaultSettings, promptTemplates, defaultStyles } from './constants.js';
+import {
+    addPromptTemplates, toggleSourceControls, getClosestKnownResolution
+} from './ui/ui.js';
+import { registerFunctionTool } from './ui/slash-commands.js';
 /**
  * Generates an image based on the given trigger word.
  * @param {string} initiator The initiator of the image generation
