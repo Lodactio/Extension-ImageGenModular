@@ -23,7 +23,7 @@ import {
 } from '../../../utils.js';
 import {
     getMultimodalCaption,
-} from '../../../../shared.js';
+} from '../../shared.js';
 import {
     callGenericPopup,
     Popup,
