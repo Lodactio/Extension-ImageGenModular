@@ -17,11 +17,10 @@ import {
 import {
     saveSettingsDebounced,
     generateQuietPrompt,
-    getCharaFilename,
     this_chid,
     substituteParams,
 } from '../../../../script.js';
-import { getBase64Async } from '../../../utils.js';
+import { getBase64Async, getCharaFilename, stringFormat } from '../../../utils.js';
 import { getMultimodalCaption } from '../../shared.js';
 import { callGenericPopup, Popup, POPUP_TYPE } from '../../../popup.js';
 import { eventSource, event_types } from '../../../../script.js';
