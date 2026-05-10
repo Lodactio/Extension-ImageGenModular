@@ -7,14 +7,55 @@
  * the extension's own connection settings.
  */
 
-import { generatePromptIsolated } from './prompt-builder.js';
-import { extension_settings } from '../../../extensions.js';
-import { saveSettingsDebounced } from '../../../../script.js';
-import { defaultSettings, promptTemplates, defaultStyles } from './constants.js';
+import { generatePromptIsolated, getPrompt, getQuietPrompt, combinePrefixes, getCharacterPrefix, getCharacterNegativePrefix, getGenerationType } from './prompt-builder.js';
+import { extension_settings, getContext, writeExtensionField } from '../../../extensions.js';
 import {
-    addPromptTemplates, toggleSourceControls, getClosestKnownResolution
+    saveSettingsDebounced, eventSource, event_types,
+    getCurrentChatId, substituteParams, this_chid,
+} from '../../../../script.js';
+import {
+    defaultSettings, promptTemplates, defaultStyles, sources, comfyTypes,
+    generationMode, initiators, messageTrigger, triggerWords,
+    CUSTOM_STOP_EVENT,
+} from './constants.js';
+import { isTrueBoolean, isFalseBoolean, saveBase64AsFile, getCharaFilename } from '../../../utils.js';
+import { humanizedDateTime } from '../../../RossAscends-mods.js';
+import { t } from '../../../i18n.js';
+import { ToolManager } from '../../../tool-calling.js';
+import { selected_group } from '../../../group-chats.js';
+import {
+    addPromptTemplates, toggleSourceControls, getClosestKnownResolution,
+    switchModelSpecificControls,
 } from './ui/ui.js';
-import { registerFunctionTool } from './ui/slash-commands.js';
+import { registerFunctionTool, loadComfyWorkflows } from './ui/slash-commands.js';
+import { sendMessage, setTypeSpecificDimensions, restoreOriginalDimensions } from './ui/gallery.js';
+import { isValidState } from './validation.js';
+import { ensureSelectionExists } from './utils.js';
+
+// Source generation functions
+import { generateExtrasImage, loadExtrasSamplers, loadExtrasModels } from './sources/extras.js';
+import { generateHordeImage, loadHordeSamplers, loadHordeModels } from './sources/horde.js';
+import { generateAutoImage, loadAutoSamplers, loadAutoModels, getAutoRemoteSchedulers, loadAutoVaes } from './sources/auto.js';
+import { generateNovelImage, loadNovelSamplers, loadNovelModels, loadNovelSchedulers } from './sources/novel.js';
+import { generateOpenAiImage, loadOpenAiModels } from './sources/openai.js';
+import { generateAimlapiImage, loadAimlapiModels } from './sources/aimlapi.js';
+import { generateComfyImage, generateComfyRunPodImage, loadComfySamplers, loadComfyModels, loadComfySchedulers, loadComfyVaes } from './sources/comfy.js';
+import { generateTogetherAIImage, loadTogetherAIModels } from './sources/togetherai.js';
+import { generatePollinationsImage, loadPollinationsModels } from './sources/pollinations.js';
+import { generateStabilityImage, loadStabilityModels } from './sources/stability.js';
+import { generateHuggingFaceImage } from './sources/huggingface.js';
+import { generateChutesImage, loadChutesModels } from './sources/chutes.js';
+import { generateElectronHubImage, loadElectronHubModels, ensureElectronHubQualitySelect } from './sources/electronhub.js';
+import { generateNanoGPTImage, loadNanoGPTModels } from './sources/nanogpt.js';
+import { generateBflImage, loadBflModels } from './sources/bfl.js';
+import { generateFalaiImage, loadFalaiModels } from './sources/falai.js';
+import { generateXAIImage, loadXAIModels } from './sources/xai.js';
+import { generateGoogleImage, loadGoogleModels } from './sources/google.js';
+import { generateZaiImage, loadZaiModels } from './sources/zai.js';
+import { generateOpenRouterImage, loadOpenRouterModels } from './sources/openrouter.js';
+import { generateDrawthingsImage, loadDrawthingsSamplers, loadDrawthingsModels } from './sources/drawthings.js';
+import { generateSdcppImage, loadSdcppSamplers, loadSdcppSchedulers } from './sources/sdcpp.js';
+import { generateVladImage, loadVladSamplers, loadVladModels } from './sources/vlad.js';
 /**
  * Generates an image based on the given trigger word.
  * @param {string} initiator The initiator of the image generation
@@ -128,6 +169,26 @@ export async function generatePicture(initiator, args, trigger, message, callbac
     }
 
     return imagePath;
+}
+
+// Generation tracking for status indicator
+export let activeGenerations = 0;
+export let generationToast = null;
+
+/**
+ * Increments the active generation counter and updates indicators.
+ */
+export function startGenerationTracking() {
+    activeGenerations++;
+    updateGenerationIndicator();
+}
+
+/**
+ * Decrements the active generation counter and updates indicators.
+ */
+export function endGenerationTracking() {
+    activeGenerations = Math.max(0, activeGenerations - 1);
+    updateGenerationIndicator();
 }
 
 /**

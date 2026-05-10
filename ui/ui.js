@@ -3,12 +3,21 @@
  * Buttons, dropdowns, workflow editors, style management.
  */
 
-import { extension_settings } from '../../../../extensions.js';
-import { saveSettingsDebounced } from '../../../../../script.js';
+import { extension_settings, getContext } from '../../../../extensions.js';
+import { saveSettingsDebounced, animation_duration, eventSource, event_types } from '../../../../../script.js';
+import { getRequestHeaders } from '../../../../../script.js';
 import {
     resolutionOptions, sources, comfyTypes, defaultSettings,
-    generationMode, promptTemplates
+    generationMode, promptTemplates, modeLabels, initiators,
+    CUSTOM_STOP_EVENT,
 } from '../constants.js';
+import { generatePicture } from '../core.js';
+import { sdMessageButton } from './gallery.js';
+import { registerFunctionTool, loadComfyWorkflows, onComfyWorkflowChange } from './slash-commands.js';
+import { Popper } from '../../../../../lib.js';
+import { callGenericPopup, Popup, POPUP_TYPE } from '../../../../popup.js';
+import { delay, resetScrollHeight } from '../../../../utils.js';
+import { t } from '../../../../i18n.js';
 
 export async function addSDGenButtons() {
     // Ensure the wand container exists

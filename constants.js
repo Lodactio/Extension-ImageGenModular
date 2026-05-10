@@ -356,3 +356,5 @@ export const resolutionOptions = {
 };
 
 
+export const CUSTOM_STOP_EVENT = 'sd_stop_generation';
+
