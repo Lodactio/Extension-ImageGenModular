@@ -16,13 +16,12 @@ import {
     eventSource,
     event_types,
     appendMediaToMessage,
-    secret_state,
 } from '../../../../script.js';
 import { getMessageTimeStamp, humanizedDateTime } from '../../../RossAscends-mods.js';
 import { extension_settings, modules } from '../../../extensions.js';
 import { selected_group } from '../../../group-chats.js';
 import { isFalseBoolean, saveBase64AsFile } from '../../../utils.js';
-import { SECRET_KEYS } from '../../../secrets.js';
+import { SECRET_KEYS, secret_state } from '../../../secrets.js';
 import { Popup } from '../../../popup.js';
 import {
     MEDIA_DISPLAY, MEDIA_SOURCE, MEDIA_TYPE, SCROLL_BEHAVIOR,
