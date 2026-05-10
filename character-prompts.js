@@ -1,16 +1,18 @@
 import {
     saveSettingsDebounced,
-    writeExtensionField,
     this_chid,
 } from '../../../../script.js';
 import {
+    writeExtensionField,
+} from '../../../extensions.js';
+import {
     getCharaFilename,
     resetScrollHeight,
+    debounce,
 } from '../../../utils.js';
 import {
     selected_group,
 } from '../../../group-chats.js';
-import { debounce } from '../../../utils.js';
 
 const writePromptFieldsDebounced = debounce(writePromptFields, 500);
 
