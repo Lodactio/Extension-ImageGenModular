@@ -4,6 +4,8 @@
  */
 
 import { sources, generationMode } from '../constants.js';
+import { extension_settings } from '../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../script.js';
 
 /**
  * Generates an image in Hugging Face Inference API using the provided prompt and configuration settings (model selected).

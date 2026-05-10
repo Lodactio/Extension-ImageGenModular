@@ -2,6 +2,9 @@
  * Image Generation Extension — Validation & Connection Testing
  */
 
+import { extension_settings } from '../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../script.js';
+
 export async function validateAutoUrl() {
     try {
         if (!extension_settings.sd.auto_url) {

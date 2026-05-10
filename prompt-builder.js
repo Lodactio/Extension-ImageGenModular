@@ -9,6 +9,8 @@
 
 import { sendSummarizerRequest } from './connectionutil.js';
 import { generationMode, promptTemplates, triggerWords, multimodalMap } from './constants.js';
+import { extension_settings } from '../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../script.js';
 
 // ─── Re-imports from ST core (filled by index.js at init) ───────────
 // These get set by the orchestrator so we don't have circular deps.

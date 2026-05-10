@@ -3,6 +3,9 @@
  * Buttons, dropdowns, workflow editors, style management.
  */
 
+import { extension_settings } from '../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../script.js';
+
 export async function addSDGenButtons() {
     // Ensure the wand container exists
     if (!$('#sd_wand_container').length) {

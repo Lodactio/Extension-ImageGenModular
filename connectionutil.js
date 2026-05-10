@@ -13,8 +13,10 @@
  *
  * AGPL-3.0
  */
+import { extension_settings } from '../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../script.js';
 
-const MODULE_NAME = '[ImageGen][Connection]';
+export const MODULE_NAME = '[ImageGen][Connection]';
 
 // ─── Custom Error Class ──────────────────────────────────────────────
 

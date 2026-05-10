@@ -4,6 +4,8 @@
  */
 
 import { sources, generationMode } from '../constants.js';
+import { extension_settings } from '../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../script.js';
 
 /**
  * Universal image generation via AIMLAPI:

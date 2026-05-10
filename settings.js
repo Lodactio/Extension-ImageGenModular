@@ -3,6 +3,9 @@
  * All the onXxxInput event handlers for the settings UI.
  */
 
+import { extension_settings } from '../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../script.js';
+
 export function onInteractiveModeInput() {
     extension_settings.sd.interactive_mode = !!$(this).prop('checked');
     saveSettingsDebounced();

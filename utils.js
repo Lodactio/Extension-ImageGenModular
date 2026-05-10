@@ -2,6 +2,9 @@
  * Image Generation Extension — Shared Utilities
  */
 
+import { extension_settings } from '../../../extensions.js';
+import { saveSettingsDebounced } from '../../../../script.js';
+
 /**
  * Gets an aspect ratio for Stability that is the closest to the given width and height.
  * @param {number} width Target width
