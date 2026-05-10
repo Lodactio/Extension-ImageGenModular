@@ -23,13 +23,13 @@ import {
 } from '../../../utils.js';
 import {
     getMultimodalCaption,
-} from '../../../shared.js';
+} from '../../../../shared.js';
 import {
     callGenericPopup,
     Popup,
     POPUP_TYPE,
 } from '../../../popup.js';
-import { eventSource, event_types } from '../../script.js';
+import { eventSource, event_types } from '../../../../script.js';
 
 /**
  * Sanitizes generated prompt for image generation.

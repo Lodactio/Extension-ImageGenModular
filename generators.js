@@ -9,12 +9,12 @@ import {
     getApiUrl,
     modules,
     extension_settings,
-} from '../../extensions.js';
+} from '../../../extensions.js';
 import { getBase64Async } from '../../../utils.js';
 import { SECRET_KEYS, secret_state } from '../../../secrets.js';
 import {
     clamp,
-} from '../../utils.js';
+} from '../../../utils.js';
 import { oai_settings } from '../../../openai.js';
 import {
     getCharacterAvatarUrl,
