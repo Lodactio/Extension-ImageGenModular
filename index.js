@@ -1,7 +1,4 @@
-import {
-    sources,
-    SECRET_KEYS,
-} from './constants.js';
+import { MODULE_NAME, sources, SECRET_KEYS } from './constants.js';
 import { processTriggers } from './interactive.js';
 import {
     addSDGenButtons,
