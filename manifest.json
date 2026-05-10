@@ -10,5 +10,8 @@
     "version": "0.1.0",
     "homePage": "https://github.com/Lodactio/Extension-ImageGenModular",
     "auto_update": true,
-    "generate_interceptor": "SD_ProcessTriggers"
+    "generate_interceptor": "SD_ProcessTriggers",
+    "hooks": {
+        "activate": "init"
+    }
 }

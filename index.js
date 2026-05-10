@@ -297,10 +297,6 @@ export async function init() {
         </div>
     `);
 
-    $('#sd_modular_container').append(settingsHtml);
-
-    $('#sd_container').append(settingsHtml);
-
     // Bind all settings event handlers
     $('#sd_source').on('change', settingsHandlers.onSourceChange);
     $('#sd_scale').on('input', settingsHandlers.onScaleInput);
