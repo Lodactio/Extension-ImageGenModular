@@ -6,21 +6,53 @@ import {
 import { defaultSettings, defaultStyles } from './default-settings.js';
 import {
     saveSettingsDebounced,
+} from '../../../../script.js';
+import {
     extension_settings,
+    renderExtensionTemplateAsync,
 } from '../../../extensions.js';
-import { renderExtensionTemplateAsync } from '../../../extensions.js';
-import { resetScrollHeight, initScrollHeight } from '../../../utils.js';
+import {
+    resetScrollHeight,
+    initScrollHeight,
+    getClosestKnownResolution,
+} from '../../../utils.js';
 import { t } from '../../../i18n.js';
-import { onCharacterPromptShareInput, onCharacterPromptInput, onCharacterNegativePromptInput } from './character-prompts.js';
+import {
+    onCharacterPromptShareInput,
+    onCharacterPromptInput,
+    onCharacterNegativePromptInput,
+} from './character-prompts.js';
 import { registerFunctionTool } from './commands.js';
 import { loadSettingOptions } from './loaders.js';
-import { toggleSourceControls, addPromptTemplates, adjustElementScrollHeight } from './ui.js';
-import { onStyleSelect, onSaveStyleClick, onRenameStyleClick, onDeleteStyleClick } from './styles.js';
-import { validateAutoUrl, validateSdcppUrl, validateDrawthingsUrl, validateVladUrl, validateComfyUrl, validateComfyRunPodUrl } from './validation.js';
-import { onComfyOpenWorkflowEditorClick, onComfyNewWorkflowClick, onComfyDeleteWorkflowClick, onComfyRenameWorkflowClick } from './ui.js';
+import {
+    toggleSourceControls,
+    addPromptTemplates,
+    adjustElementScrollHeight,
+    onComfyOpenWorkflowEditorClick,
+    onComfyNewWorkflowClick,
+    onComfyDeleteWorkflowClick,
+    onComfyRenameWorkflowClick,
+} from './ui.js';
+import {
+    onStyleSelect,
+    onSaveStyleClick,
+    onRenameStyleClick,
+    onDeleteStyleClick,
+} from './styles.js';
+import {
+    validateAutoUrl,
+    validateSdcppUrl,
+    validateDrawthingsUrl,
+    validateVladUrl,
+    validateComfyUrl,
+    validateComfyRunPodUrl,
+} from './validation.js';
 import { onModelChange } from './generation.js';
-import { getClosestKnownResolution } from './utils.js';
-import { getNovelAnlas, getNovelUnlimitedImageGeneration, loadNovelSubscriptionData } from '../../../nai-settings.js';
+import {
+    getNovelAnlas,
+    getNovelUnlimitedImageGeneration,
+    loadNovelSubscriptionData,
+} from '../../../nai-settings.js';
 
 export async function loadSettings() {
     if (Object.keys(extension_settings.sd).length === 0) {
