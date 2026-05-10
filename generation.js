@@ -23,7 +23,7 @@ import { eventSource, event_types, appendMediaToMessage } from '../../../../scri
 import {
     MEDIA_DISPLAY, MEDIA_SOURCE, MEDIA_TYPE, SCROLL_BEHAVIOR,
     SWIPE_DIRECTION, IMAGE_OVERSWIPE, debounce_timeout,
-} from '../../constants.js';
+} from './constants.js';
 import { isFalseBoolean } from '../../../utils.js';
 import { Popup } from '../../../popup.js';
 import {
