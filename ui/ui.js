@@ -5,6 +5,10 @@
 
 import { extension_settings } from '../../../../extensions.js';
 import { saveSettingsDebounced } from '../../../../../script.js';
+import {
+    resolutionOptions, sources, comfyTypes, defaultSettings,
+    generationMode, promptTemplates
+} from '../constants.js';
 
 export async function addSDGenButtons() {
     // Ensure the wand container exists
