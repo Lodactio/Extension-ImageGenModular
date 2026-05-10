@@ -1,5 +1,9 @@
 import { ToolManager } from '../../../tool-calling.js';
-import { initiators } from './constants.js';
+import {
+    initiators,
+    triggerWords,
+    messageTrigger,
+} from './constants.js';
 import { generatePicture } from './generation.js';
 
 export function processTriggers(chat, _, abort, type) {
@@ -13,14 +17,13 @@ export function processTriggers(chat, _, abort, type) {
     if (!message || !isUser) return;
     const messageLower = message.toLowerCase();
     try {
-        const messageTrigger = (await import('./constants.js')).messageTrigger;
         const activationRegex = new RegExp(messageTrigger.activationRegex, 'i');
         const activationMatch = messageLower.match(activationRegex);
         if (!activationMatch) return;
         let subject = activationMatch[3].trim();
         if (!subject) return;
         console.log(`SD: Triggered by "${message}", detected subject: "${subject}"`);
-        const triggerWords = (await import('./constants.js')).triggerWords;
+
         outer: for (const [specialMode, triggers] of Object.entries(messageTrigger.specialCases)) {
             for (const trigger of triggers) {
                 if (subject === trigger) {
@@ -29,7 +32,10 @@ export function processTriggers(chat, _, abort, type) {
                 }
             }
         }
+
         abort(true);
         setTimeout(() => generatePicture(initiators.interactive, {}, subject, message), 1);
-    } catch { console.log('SD: Failed to process triggers.'); }
+    } catch {
+        console.log('SD: Failed to process triggers.');
+    }
 }
