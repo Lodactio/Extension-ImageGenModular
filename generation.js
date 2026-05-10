@@ -11,8 +11,6 @@ import {
     saveSettingsDebounced,
     systemUserName,
     this_chid,
-    humanizedDateTime,
-    getMessageTimeStamp,
     getCurrentChatId,
     getRequestHeaders,
     saveBase64AsFile,
@@ -22,6 +20,7 @@ import {
     modules,
     secret_state,
 } from '../../../../script.js';
+import { getMessageTimeStamp, humanizedDateTime } from '../../../RossAscends-mods.js';
 import { extension_settings } from '../../../extensions.js';
 import { selected_group } from '../../../group-chats.js';
 import { isFalseBoolean } from '../../../utils.js';
