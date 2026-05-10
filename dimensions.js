@@ -1,5 +1,5 @@
-import { generationMode } from './constants.js';
-import { getClosestKnownResolution, resolutionOptions } from './utils.js';
+import { generationMode, resolutionOptions } from './constants.js';
+import { getClosestKnownResolution } from './utils.js';
 
 export function setTypeSpecificDimensions(generationType, mediaAttachment = null) {
     const prevSDHeight = extension_settings.sd.height;
