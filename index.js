@@ -25,7 +25,7 @@ function isBuiltinEnabled() {
 
 /**
  * Creates this extension's settings object. The first time, copies the
- * built-in's settings if it was ever used, so switching keeps the user's
+ * built-in's settings if it has ever run, so switching keeps the user's
  * setup; the built-in's own settings are left untouched.
  */
 function ensureSettings() {
@@ -35,7 +35,7 @@ function ensureSettings() {
     }
 
     const builtin = extension_settings[BUILTIN_SETTINGS_KEY];
-    // SillyTavern pre-seeds `sd` with empty containers; `source` is only present once it was configured.
+    // SillyTavern pre-seeds `sd` with empty containers; `source` appears once the built-in has run.
     const builtinWasUsed = builtin && typeof builtin === 'object' && 'source' in builtin;
     extension_settings[SETTINGS_KEY] = builtinWasUsed ? structuredClone(builtin) : {};
 

@@ -1,7 +1,7 @@
 {
     "name": "st-extension-imagegen-modular",
     "version": "0.2.0",
-    "description": "A modular fork of SillyTavern's built-in image generation extension with isolated LLM connection support for prompt generation. No more preset contamination when generating image prompts.",
+    "description": "A modular fork of SillyTavern's built-in Image Generation extension, with its own settings namespace. A separate LLM connection for writing image prompts is planned.",
     "type": "module",
     "main": "index.js",
     "scripts": {
