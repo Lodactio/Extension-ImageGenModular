@@ -11,6 +11,7 @@ import {
     HISTORY_DEPTH_LIMIT,
     MAX_TOKENS_LIMIT,
     NO_SECRET_ID,
+    TIMEOUT_SECONDS_LIMIT,
     defaultPromptLlmSettings,
     promptLlmSources,
 } from './constants.js';
@@ -151,6 +152,7 @@ export async function initPromptLlmUi() {
     bindNumber('#igm_prompt_llm_history_depth', 'history_depth', 0, HISTORY_DEPTH_LIMIT);
     bindNumber('#igm_prompt_llm_max_tokens', 'max_tokens', MIN_MAX_TOKENS, MAX_TOKENS_LIMIT);
     bindNumber('#igm_prompt_llm_temperature', 'temperature', 0, TEMPERATURE_LIMIT);
+    bindNumber('#igm_prompt_llm_timeout', 'timeout_seconds', 0, TIMEOUT_SECONDS_LIMIT);
 
     const bindCheckbox = (selector, key) => $(selector).prop('checked', settings[key]).on('input', function () {
         settings[key] = !!$(this).prop('checked');

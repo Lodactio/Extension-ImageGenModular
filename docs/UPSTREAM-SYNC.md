@@ -28,8 +28,12 @@ git apply --3way /tmp/upstream.patch
 Then:
 
 0. Fork changes inside upstream-derived files are marked `// Fork:`; keep them
-   when applying the patch. Currently there is one: `generatePrompt()` in
-   `src/prompt.js` calls `requestImagePrompt()` instead of `generateQuietPrompt()`.
+   when applying the patch (`grep -rn "Fork:" src`). Currently:
+   - `generatePrompt()` in `src/prompt.js` calls `requestImagePrompt()` instead of
+     `generateQuietPrompt()`, and skips its toast for a separate connection.
+   - `loadSettings()` in `src/settings/settings.js` doesn't await `loadSettingOptions()`,
+     so an unresponsive image backend can't hold up startup.
+
    Everything else the fork adds lives in `src/fork/`, `index.js` and `prompt-llm.html`.
 
 1. If the splitter stops with **Unmapped upstream declarations**, upstream added

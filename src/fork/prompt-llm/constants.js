@@ -43,6 +43,13 @@ export const DEFAULT_TEMPERATURE = 0.7;
 export const DEFAULT_HISTORY_DEPTH = 10;
 export const HISTORY_DEPTH_LIMIT = 100;
 
+/** Seconds to wait for the prompt LLM before giving up; 0 waits forever. Slow local and reasoning models need room. */
+export const DEFAULT_TIMEOUT_SECONDS = 120;
+export const TIMEOUT_SECONDS_LIMIT = 3600;
+
+/** Listing models is quick on any working server. */
+export const MODEL_LIST_TIMEOUT_MS = 15000;
+
 export const defaultPromptLlmSettings = Object.freeze({
     source: promptLlmSources.DEFAULT,
     profile_id: '',
@@ -55,6 +62,7 @@ export const defaultPromptLlmSettings = Object.freeze({
     max_tokens: DEFAULT_MAX_TOKENS,
     temperature: DEFAULT_TEMPERATURE,
     history_depth: DEFAULT_HISTORY_DEPTH,
+    timeout_seconds: DEFAULT_TIMEOUT_SECONDS,
     include_character: true,
     include_persona: true,
 });

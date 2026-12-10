@@ -144,7 +144,10 @@ export async function loadSettings() {
     addPromptTemplates();
     registerFunctionTool();
 
-    await loadSettingOptions();
+    // Fork: upstream awaits this. A backend that accepts the connection but never answers then holds up
+    // SillyTavern's start by its 5 s extension timeout and stops the rest of init (paintbrush button,
+    // macros) for good, so fill the backend lists in the background instead.
+    loadSettingOptions().catch(error => console.error('[Image Generation] Could not load backend options', error));
 }
 
 function addPromptTemplates() {

@@ -65,6 +65,10 @@ Lorebooks, author's notes and the main prompt are not included.
 **Max reply tokens** and **Temperature** apply to these requests only.
 Use **Test connection** to check the setup, and ↻ to load the model list.
 
+While the prompt is being written, a toast with a **Stop** button is shown.
+**Time limit** (default 120 s; 0 means no limit) ends the request if the LLM
+doesn't answer in time, so a stuck server can't leave a generation pending forever.
+
 **API keys** stay in SillyTavern's key store. Add a key under API Connections →
 Chat Completion → Custom (OpenAI-compatible), then choose it in this panel;
 only the key's id is saved with these settings. **No key** really sends no key:
@@ -74,7 +78,10 @@ All requests go through SillyTavern's server, so you don't need `enableCorsProxy
 
 ## Usage
 
-Same as the built-in. See SillyTavern's
+Same as the built-in, with one difference: if the image backend is unreachable at
+startup, its model and sampler lists load in the background, so SillyTavern doesn't
+wait for them (the built-in holds up page load for 5 s and then stops initialising).
+See SillyTavern's
 [Image Generation docs](https://docs.sillytavern.app/extensions/stable-diffusion/)
 for backends, `/imagine` and its options, styles and ComfyUI workflows.
 
@@ -101,6 +108,7 @@ tools/
   check-imports.mjs       Checks every import resolves against a SillyTavern checkout
 docs/
   UPSTREAM-SYNC.md        How to pull in upstream changes
+  PERFORMANCE.md          Page load, chat drawing and hang measurements
   agent-skills/           KASE skill set docs and evaluation rubric (skills live in .claude/skills/)
 ```
 

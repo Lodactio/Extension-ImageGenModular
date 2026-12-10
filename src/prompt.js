@@ -9,7 +9,7 @@ import { getBase64Async, getCharaFilename, stringFormat } from '../../../../util
 import { getMultimodalCaption } from '../../../shared.js';
 import { generationMode, multimodalMap, triggerWords } from './constants.js';
 import { SETTINGS_KEY } from './fork/namespace.js';
-import { requestImagePrompt } from './fork/prompt-llm/client.js';
+import { requestImagePrompt, usesSeparatePromptLlm } from './fork/prompt-llm/client.js';
 import { combinePrefixes, getCharacterAvatarUrl, getUserAvatarUrl } from './utils.js';
 
 /**
@@ -300,13 +300,14 @@ async function generateMultimodalPrompt(generationType, quietPrompt) {
  * @returns {Promise<string>} - A promise that resolves when the prompt generation completes.
  */
 async function generatePrompt(quietPrompt) {
-    const toast = toastr.info('Generating image prompt with an LLM...', 'Image Generation');
+    // Fork: upstream always shows this toast and calls generateQuietPrompt({ quietPrompt }); a separate
+    // prompt LLM connection shows its own stoppable toast instead. See src/fork/prompt-llm/.
+    const toast = usesSeparatePromptLlm() ? null : toastr.info('Generating image prompt with an LLM...', 'Image Generation');
     let reply;
     try {
-        // Fork: upstream calls generateQuietPrompt({ quietPrompt }) here; see src/fork/prompt-llm/.
         reply = await requestImagePrompt(quietPrompt);
     } finally {
-        toastr.clear(toast);
+        if (toast) toastr.clear(toast);
     }
     const processedReply = processReply(reply);
 
