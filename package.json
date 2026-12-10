@@ -1,16 +1,13 @@
 {
     "name": "st-extension-imagegen-modular",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "A modular fork of SillyTavern's built-in image generation extension with isolated LLM connection support for prompt generation. No more preset contamination when generating image prompts.",
     "type": "module",
     "main": "index.js",
     "scripts": {
-        "split": "node scripts/split-sd-extension.js",
-        "split:custom": "node scripts/split-sd-extension.js --input ./original/index.js --connectionutil ./original/connectionutil.js --output ./src",
-        "lint": "eslint src/ --ext .js",
-        "format": "prettier --write \"src/**/*.js\"",
-        "dev": "echo \"Place this extension in SillyTavern/public/scripts/extensions/third-party/ and reload ST\"",
-        "validate": "node scripts/validate-manifest.js"
+        "split": "node tools/split-upstream/split.mjs",
+        "lint": "eslint index.js src",
+        "check:imports": "node tools/check-imports.mjs"
     },
     "repository": {
         "type": "git",
@@ -34,18 +31,21 @@
     },
     "homepage": "https://github.com/Lodactio/Extension-ImageGenModular#readme",
     "devDependencies": {
-        "eslint": "^9.0.0",
+        "acorn": "^8.19.0",
+        "eslint": "^9.39.5",
+        "globals": "^17.15.0",
         "prettier": "^3.4.0"
     },
     "engines": {
         "node": ">=20.0.0"
     },
     "sillytavern": {
-        "minVersion": "1.17.0",
+        "minVersion": "1.19.1",
         "type": "third-party-extension",
         "category": "image-generation",
         "conflicts": [
             "stable-diffusion"
-        ]
+        ],
+        "upstreamCommit": "82b64a4"
     }
 }

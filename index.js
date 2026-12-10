@@ -1,101 +1,63 @@
-import { MODULE_NAME, sources, SECRET_KEYS } from './constants.js';
-import { processTriggers } from './interactive.js';
-import {
-    addSDGenButtons,
-    adjustElementScrollHeight,
-} from './ui.js';
-import { registerCommands } from './commands.js';
-import { defaultSettings } from './default-settings.js';
-import { bindSettingsUI, loadSettings } from './settings.js';
-import { loadSettingOptions } from './loaders.js';
-import { onImageSwiped } from './generation.js';
-import {
-    onChatChanged,
-    getCharacterMacroValue,
-} from './character-prompts.js';
-import {
-    saveSettingsDebounced,
-    extension_settings,
-    renderExtensionTemplateAsync,
-    eventSource,
-    event_types,
-} from '../../../../script.js';
-import { power_user } from '/scripts/power-user.js';
-import { MacrosParser } from '/scripts/macros.js';
-import { macros, MacroCategory } from '../../../macros/macro-system.js';
+// Entry point named in manifest.json. SillyTavern calls `init` through the
+// manifest's `activate` hook on every page load.
+
+import { saveSettingsDebounced } from '../../../../script.js';
+import { extension_settings, findExtension } from '../../../extensions.js';
 import { t } from '../../../i18n.js';
-import { debounce_timeout, SWIPE_DIRECTION, IMAGE_OVERSWIPE } from '../../../constants.js';
+import { processTriggers } from './src/commands.js';
+import {
+    BUILTIN_EXTENSION_NAME,
+    BUILTIN_SETTINGS_KEY,
+    INTERCEPTOR_GLOBAL,
+    SETTINGS_KEY,
+} from './src/fork/namespace.js';
+import { init as initUpstream } from './src/init.js';
 
-export { MODULE_NAME };
+/**
+ * The fork and the built-in share the per-message paintbrush button, the wand
+ * menu slot, the /imagine commands, the {{charPrefix}} macros and the
+ * GenerateImage tool, so only one of them may run.
+ * @returns {boolean} True if the built-in is installed and enabled.
+ */
+function isBuiltinEnabled() {
+    return Boolean(findExtension(BUILTIN_EXTENSION_NAME)?.enabled);
+}
 
-globalThis.SD_ProcessTriggers = processTriggers;
-
-jQuery(async () => {
-    await addSDGenButtons();
-    registerCommands();
-
-    const template = await renderExtensionTemplateAsync('stable-diffusion', 'settings', defaultSettings);
-    $('#sd_container').append(template);
-
-    bindSettingsUI();
-
-    eventSource.on(event_types.EXTRAS_CONNECTED, async () => {
-        if (extension_settings.sd.source === sources.extras) {
-            await loadSettingOptions();
-        }
-    });
-
-    eventSource.on(event_types.CHAT_CHANGED, async () => {
-        await onChatChanged();
-        await adjustElementScrollHeight();
-    });
-
-    eventSource.on(event_types.IMAGE_SWIPED, onImageSwiped);
-
-    [event_types.SECRET_WRITTEN, event_types.SECRET_DELETED, event_types.SECRET_ROTATED].forEach(event => {
-        eventSource.on(event, async (/** @type {string} */ key) => {
-            const keySourceMap = {
-                [sources.bfl]: SECRET_KEYS.BFL,
-                [sources.falai]: SECRET_KEYS.FALAI,
-                [sources.stability]: SECRET_KEYS.STABILITY,
-                [sources.aimlapi]: SECRET_KEYS.AIMLAPI,
-                [sources.comfy]: SECRET_KEYS.COMFY_RUNPOD,
-                [sources.pollinations]: SECRET_KEYS.POLLINATIONS,
-            };
-            const shouldReload = Object.entries(keySourceMap).some(
-                ([k, v]) => k === extension_settings.sd.source && v === key,
-            );
-            if (shouldReload) {
-                await loadSettingOptions();
-            }
-        });
-    });
-
-    await loadSettings();
-    await adjustElementScrollHeight();
-    $('body').addClass('sd');
-
-    const macroHandler = ({ isNegative }) => getCharacterMacroValue({ isNegative });
-
-    if (power_user.experimental_macro_engine) {
-        macros.register('charPrefix', {
-            category: MacroCategory.PROMPTS,
-            description: t`Character's positive Image Generation prompt prefix`,
-            handler: () => macroHandler({ isNegative: false }),
-        });
-        macros.register('charNegativePrefix', {
-            category: MacroCategory.PROMPTS,
-            description: t`Character's negative Image Generation prompt prefix`,
-            handler: () => macroHandler({ isNegative: true }),
-        });
-    } else {
-        MacrosParser.registerMacro('charPrefix',
-                                   () => macroHandler({ isNegative: false }),
-                                   t`Character's positive Image Generation prompt prefix`,
-        );
-        MacrosParser.registerMacro('charNegativePrefix',
-                                   () => macroHandler({ isNegative: true }),
-                                   t`Character's negative Image Generation prompt prefix`,
-        );
+/**
+ * Creates this extension's settings object. The first time, copies the
+ * built-in's settings if it was ever used, so switching keeps the user's
+ * setup; the built-in's own settings are left untouched.
+ */
+function ensureSettings() {
+    const own = extension_settings[SETTINGS_KEY];
+    if (own && typeof own === 'object' && Object.keys(own).length > 0) {
+        return;
     }
-});
+
+    const builtin = extension_settings[BUILTIN_SETTINGS_KEY];
+    // SillyTavern pre-seeds `sd` with empty containers; `source` is only present once it was configured.
+    const builtinWasUsed = builtin && typeof builtin === 'object' && 'source' in builtin;
+    extension_settings[SETTINGS_KEY] = builtinWasUsed ? structuredClone(builtin) : {};
+
+    if (builtinWasUsed) {
+        console.info(`[${SETTINGS_KEY}] Imported settings from the built-in Image Generation extension.`);
+        toastr.info(t`Your Image Generation settings were copied from the built-in extension.`, t`Image Generation (Modular)`);
+        saveSettingsDebounced();
+    }
+}
+
+export async function init() {
+    if (isBuiltinEnabled()) {
+        console.warn(`[${SETTINGS_KEY}] The built-in Image Generation extension is enabled; the modular fork stays inactive.`);
+        toastr.warning(
+            t`Disable the built-in "Image Generation" extension in Manage Extensions, then reload, to use the modular fork.`,
+            t`Image Generation (Modular) is inactive`,
+            { timeOut: 0, extendedTimeOut: 0 },
+        );
+        return;
+    }
+
+    ensureSettings();
+    globalThis[INTERCEPTOR_GLOBAL] = processTriggers;
+    await initUpstream();
+}

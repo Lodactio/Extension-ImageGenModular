@@ -1,18 +1,13 @@
-import {
-    sources,
-    comfyTypes,
-    promptTemplates,
-    defaultPrefix,
-    defaultNegative,
-} from './constants.js';
+// Split from SillyTavern 82b64a4 (release) public/scripts/extensions/stable-diffusion/index.js
+// by tools/split-upstream. Edit freely; see docs/UPSTREAM-SYNC.md.
 
-export const defaultStyles = [
-    {
-        name: 'Default',
-        negative: defaultNegative,
-        prefix: defaultPrefix,
-    },
-];
+import {
+    defaultNegative,
+    defaultPrefix,
+    defaultStyles,
+    promptTemplates,
+    sources,
+} from '../constants.js';
 
 export const defaultSettings = {
     source: sources.extras,
@@ -117,7 +112,7 @@ export const defaultSettings = {
     style: 'Default',
     styles: defaultStyles,
 
-    // ComfyUI settings
+    // ComyUI settings
     comfy_type: 'standard',
 
     comfy_url: 'http://127.0.0.1:8188',
