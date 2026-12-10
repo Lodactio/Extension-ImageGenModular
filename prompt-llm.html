@@ -1,0 +1,93 @@
+<div id="igm_prompt_llm" class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+        <b>Image Prompt LLM Connection</b>
+        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content">
+        <small>
+            Which LLM writes image prompts from the chat. A separate connection gets only the system prompt below, the
+            character and persona descriptions, recent messages and the task, not your roleplay preset.
+        </small>
+
+        <label for="igm_prompt_llm_source">Connection</label>
+        <select id="igm_prompt_llm_source" class="text_pole">
+            <option value="default">Main connection (with your chat preset)</option>
+            <option value="profile">Connection Profile (without its preset)</option>
+            <option value="ollama">Ollama</option>
+            <option value="openai">OpenAI-compatible API</option>
+        </select>
+
+        <div data-igm-llm-source="profile">
+            <label for="igm_prompt_llm_profile">Connection Profile</label>
+            <select id="igm_prompt_llm_profile" class="text_pole"></select>
+            <small id="igm_prompt_llm_profile_unavailable" style="display: none;">
+                Enable the Connection Manager extension to use Connection Profiles.
+            </small>
+        </div>
+
+        <div data-igm-llm-source="ollama">
+            <label for="igm_prompt_llm_ollama_url">Ollama URL (OpenAI-compatible, ends in /v1)</label>
+            <input id="igm_prompt_llm_ollama_url" class="text_pole" type="text" placeholder="http://localhost:11434/v1" />
+        </div>
+
+        <div data-igm-llm-source="openai">
+            <label for="igm_prompt_llm_openai_url">API URL (ends in /v1 for most servers)</label>
+            <input id="igm_prompt_llm_openai_url" class="text_pole" type="text" placeholder="http://localhost:1234/v1" />
+            <label for="igm_prompt_llm_openai_secret">API key</label>
+            <select id="igm_prompt_llm_openai_secret" class="text_pole"></select>
+            <small>
+                Keys are kept in SillyTavern's key store. Add one under API Connections → Chat Completion →
+                Custom (OpenAI-compatible), then choose it here. Only its id is saved with these settings.
+            </small>
+        </div>
+
+        <div data-igm-llm-source="ollama,openai">
+            <label for="igm_prompt_llm_model">Model</label>
+            <div class="flex-container alignItemsCenter">
+                <input id="igm_prompt_llm_model" class="text_pole flex1" type="text" list="igm_prompt_llm_model_list" placeholder="Model name" />
+                <datalist id="igm_prompt_llm_model_list"></datalist>
+                <div id="igm_prompt_llm_model_refresh" class="menu_button fa-solid fa-rotate" title="Load the model list"></div>
+            </div>
+        </div>
+
+        <div data-igm-llm-source="profile,ollama,openai">
+            <div class="flex-container alignItemsCenter justifySpaceBetween">
+                <label for="igm_prompt_llm_system_prompt">System prompt</label>
+                <div id="igm_prompt_llm_system_prompt_restore" class="menu_button menu_button_icon fa-solid fa-rotate-left" title="Restore the default system prompt"></div>
+            </div>
+            <textarea id="igm_prompt_llm_system_prompt" class="text_pole textarea_compact" rows="5"></textarea>
+
+            <div class="flex-container">
+                <div class="flex1">
+                    <label for="igm_prompt_llm_history_depth">Recent messages</label>
+                    <input id="igm_prompt_llm_history_depth" class="text_pole" type="number" min="0" max="100" step="1" />
+                </div>
+                <div class="flex1">
+                    <label for="igm_prompt_llm_max_tokens">Max reply tokens</label>
+                    <input id="igm_prompt_llm_max_tokens" class="text_pole" type="number" min="16" max="8192" step="1" />
+                </div>
+                <div class="flex1">
+                    <label for="igm_prompt_llm_temperature">Temperature</label>
+                    <input id="igm_prompt_llm_temperature" class="text_pole" type="number" min="0" max="2" step="0.05" />
+                </div>
+            </div>
+
+            <label for="igm_prompt_llm_include_character" class="checkbox_label">
+                <input id="igm_prompt_llm_include_character" type="checkbox" />
+                <span>Include character descriptions</span>
+            </label>
+            <label for="igm_prompt_llm_include_persona" class="checkbox_label">
+                <input id="igm_prompt_llm_include_persona" type="checkbox" />
+                <span>Include persona description</span>
+            </label>
+        </div>
+
+        <div class="flex-container alignItemsCenter">
+            <div id="igm_prompt_llm_test" class="menu_button menu_button_icon">
+                <i class="fa-solid fa-plug"></i>
+                <span>Test connection</span>
+            </div>
+            <small id="igm_prompt_llm_status"></small>
+        </div>
+    </div>
+</div>

@@ -11,6 +11,7 @@ import {
     INTERCEPTOR_GLOBAL,
     SETTINGS_KEY,
 } from './src/fork/namespace.js';
+import { initPromptLlmUi } from './src/fork/prompt-llm/ui.js';
 import { init as initUpstream } from './src/init.js';
 
 /**
@@ -60,4 +61,5 @@ export async function init() {
     ensureSettings();
     globalThis[INTERCEPTOR_GLOBAL] = processTriggers;
     await initUpstream();
+    await initPromptLlmUi();
 }

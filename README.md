@@ -4,10 +4,11 @@ A modular fork of SillyTavern's built-in **Image Generation** extension. It has
 the same backends and commands as the built-in, split into small files so it is
 easier to maintain and extend.
 
-**Planned:** a separate LLM connection just for writing image prompts (an ST
-Connection Profile, Ollama or any OpenAI-compatible API), so your roleplay
-preset's system prompt and samplers stop leaking into image prompts. This is
-not implemented yet; see [Status](#status).
+It adds one thing the built-in doesn't have: a **separate LLM connection for
+writing image prompts**. The built-in asks your main connection, so your
+roleplay preset's prompts and samplers end up in a request that should only
+produce a list of tags. Here you can send that request to a Connection Profile,
+Ollama or any OpenAI-compatible API instead, with its own system prompt.
 
 ## Status
 
@@ -16,7 +17,7 @@ not implemented yet; see [Status](#status).
 | Based on | SillyTavern `release` 1.19.1, commit `82b64a4` |
 | Image backends | All 24 of upstream's, including Cloudflare Workers AI |
 | Own namespace | Done: separate settings, element ids and interceptor (see below) |
-| Separate prompt LLM connection | Not started |
+| Separate prompt LLM connection | Done (see below) |
 
 ## Installation
 
@@ -42,6 +43,35 @@ and you can switch back to the built-in without losing anything.
 Character prompts shared on a character card (`sd_character_prompt`) are
 stored the same way as in the built-in, so cards stay compatible.
 
+## Image prompt LLM connection
+
+Open **Image Generation → Image Prompt LLM Connection** and choose a **Connection**:
+
+| Connection | What is sent | Key |
+|---|---|---|
+| Main connection | Upstream behaviour: your chat, preset and story string, as with the built-in | Main connection's |
+| Connection Profile | The profile's API and model, **without its preset**. Text Completion profiles still use their instruct template. | The profile's |
+| Ollama | Ollama's OpenAI-compatible API (`http://localhost:11434/v1`) | Never sent |
+| OpenAI-compatible API | Any server with `/chat/completions` (LM Studio, KoboldCpp, vLLM, OpenRouter, …) | Optional, see below |
+
+With the last three, the LLM receives exactly two messages:
+
+- **System:** the system prompt from the panel (macros work; restore the default with ↺).
+- **User:** the character card description (each member in a group), your
+  persona description, the last *N* chat messages, and the task for the chosen
+  mode, taken from **Image Prompt Templates**.
+
+Lorebooks, author's notes and the main prompt are not included.
+**Max reply tokens** and **Temperature** apply to these requests only.
+Use **Test connection** to check the setup, and ↻ to load the model list.
+
+**API keys** stay in SillyTavern's key store. Add a key under API Connections →
+Chat Completion → Custom (OpenAI-compatible), then choose it in this panel;
+only the key's id is saved with these settings. **No key** really sends no key:
+your active Custom key is never sent to a URL you set here.
+
+All requests go through SillyTavern's server, so you don't need `enableCorsProxy`.
+
 ## Usage
 
 Same as the built-in. See SillyTavern's
@@ -54,13 +84,15 @@ for backends, `/imagine` and its options, styles and ComfyUI workflows.
 index.js                  Entry point: built-in check, settings import, then src/init.js
 manifest.json             Extension manifest (interceptor: IGM_ProcessTriggers)
 settings.html …           Templates and style.css (element ids use the igm_ prefix)
+prompt-llm.html           Prompt LLM connection panel (kept apart so settings.html matches upstream)
 src/
   fork/namespace.js       Hand-written: settings key, template path, interceptor name
+  fork/prompt-llm/        Hand-written: prompt LLM connection (settings, messages, client, panel)
   init.js                 Upstream init: slash commands, event wiring, UI bindings
   constants.js            Sources, modes, prompt templates, resolutions
   settings/               Defaults, loading, generic input handlers
   loaders.js              Dispatchers for samplers, models, schedulers, VAEs
-  prompt.js               Turns chat context into an image prompt (where the prompt LLM connection will go)
+  prompt.js               Turns chat context into an image prompt; generatePrompt() calls fork/prompt-llm
   generation.js           generatePicture, sending to the backend, saving media
   sources/<backend>.js    Everything for one backend: loaders, handlers, generate call
   ui.js, styles.js, character-prompts.js, commands.js, utils.js
@@ -86,7 +118,7 @@ pushing. To pick up upstream changes, see [docs/UPSTREAM-SYNC.md](docs/UPSTREAM-
 ## Credits
 
 - [SillyTavern](https://github.com/SillyTavern/SillyTavern): the original Image Generation extension, by Cohee and contributors.
-- [Summaryception](https://github.com/Lodactio/Extension-Summaryception): the connection routing that the planned prompt LLM connection builds on.
+- [Summaryception](https://github.com/Lodactio/Extension-Summaryception): the original idea of a separate connection with these four modes.
 
 ## License
 

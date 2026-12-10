@@ -1,7 +1,7 @@
 // Split from SillyTavern 82b64a4 (release) public/scripts/extensions/stable-diffusion/index.js
 // by tools/split-upstream. Edit freely; see docs/UPSTREAM-SYNC.md.
 
-import { generateQuietPrompt, this_chid } from '../../../../../script.js';
+import { this_chid } from '../../../../../script.js';
 import { extension_settings, getContext } from '../../../../extensions.js';
 import { t } from '../../../../i18n.js';
 import { Popup } from '../../../../popup.js';
@@ -9,6 +9,7 @@ import { getBase64Async, getCharaFilename, stringFormat } from '../../../../util
 import { getMultimodalCaption } from '../../../shared.js';
 import { generationMode, multimodalMap, triggerWords } from './constants.js';
 import { SETTINGS_KEY } from './fork/namespace.js';
+import { requestImagePrompt } from './fork/prompt-llm/client.js';
 import { combinePrefixes, getCharacterAvatarUrl, getUserAvatarUrl } from './utils.js';
 
 /**
@@ -294,15 +295,20 @@ async function generateMultimodalPrompt(generationType, quietPrompt) {
 }
 
 /**
- * Generates a prompt using the main LLM API.
+ * Generates a prompt using the configured prompt LLM (the main LLM API by default).
  * @param {string} quietPrompt - The prompt to use for the image generation.
  * @returns {Promise<string>} - A promise that resolves when the prompt generation completes.
  */
 async function generatePrompt(quietPrompt) {
     const toast = toastr.info('Generating image prompt with an LLM...', 'Image Generation');
-    const reply = await generateQuietPrompt({ quietPrompt });
+    let reply;
+    try {
+        // Fork: upstream calls generateQuietPrompt({ quietPrompt }) here; see src/fork/prompt-llm/.
+        reply = await requestImagePrompt(quietPrompt);
+    } finally {
+        toastr.clear(toast);
+    }
     const processedReply = processReply(reply);
-    toastr.clear(toast);
 
     if (!processedReply) {
         toastr.error('Prompt generation produced no text. Make sure you\'re using a valid instruct template and try again', 'Image Generation');

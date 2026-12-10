@@ -27,6 +27,11 @@ git apply --3way /tmp/upstream.patch
 
 Then:
 
+0. Fork changes inside upstream-derived files are marked `// Fork:`; keep them
+   when applying the patch. Currently there is one: `generatePrompt()` in
+   `src/prompt.js` calls `requestImagePrompt()` instead of `generateQuietPrompt()`.
+   Everything else the fork adds lives in `src/fork/`, `index.js` and `prompt-llm.html`.
+
 1. If the splitter stops with **Unmapped upstream declarations**, upstream added
    a top-level function or constant. Add it to `MODULES` (or check that a
    `SOURCE_TOKENS` entry matches it) in `config.mjs`. Do the same with the old
