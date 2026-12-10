@@ -36,6 +36,14 @@ Then:
 
    Everything else the fork adds lives in `src/fork/`, `index.js` and `prompt-llm.html`.
 
+   To confirm that list is complete, compare a fresh split of the current base with
+   `src/`: `diff -r /tmp/split-old/src src` should show only `src/fork/` and the
+   files above (checked 2026-12-10 at `82b64a4`).
+
+   The prompt LLM panel is inserted before the last drawer of `settings.html`
+   (Image Prompt Templates) by `src/fork/prompt-llm/ui.js`. If upstream adds or
+   reorders drawers there, check where the panel lands.
+
 1. If the splitter stops with **Unmapped upstream declarations**, upstream added
    a top-level function or constant. Add it to `MODULES` (or check that a
    `SOURCE_TOKENS` entry matches it) in `config.mjs`. Do the same with the old

@@ -34,18 +34,29 @@ export const DEFAULT_SYSTEM_PROMPT = [
 
 /** Reply length for the prompt LLM. Prompts are short; reasoning models may need more. */
 export const DEFAULT_MAX_TOKENS = 400;
-export const MAX_TOKENS_LIMIT = 8192;
 
 /** Low enough to stay on task, high enough to vary across swipes. */
 export const DEFAULT_TEMPERATURE = 0.7;
 
 /** Recent chat messages sent as context. The main connection's context is not available here. */
 export const DEFAULT_HISTORY_DEPTH = 10;
-export const HISTORY_DEPTH_LIMIT = 100;
 
 /** Seconds to wait for the prompt LLM before giving up; 0 waits forever. Slow local and reasoning models need room. */
 export const DEFAULT_TIMEOUT_SECONDS = 120;
-export const TIMEOUT_SECONDS_LIMIT = 3600;
+
+/**
+ * Allowed range of each numeric setting. The settings panel takes its inputs'
+ * min, max and step from here, and whole-number settings (step 1) are rounded.
+ * @type {Readonly<Record<'history_depth' | 'max_tokens' | 'temperature' | 'timeout_seconds', { min: number, max: number, step: number }>>}
+ */
+export const promptLlmNumberLimits = Object.freeze({
+    history_depth: { min: 0, max: 100, step: 1 },
+    // Below about 16 tokens no API returns a usable prompt; 8192 covers reasoning models.
+    max_tokens: { min: 16, max: 8192, step: 1 },
+    // The OpenAI range, which most compatible APIs follow.
+    temperature: { min: 0, max: 2, step: 0.05 },
+    timeout_seconds: { min: 0, max: 3600, step: 1 },
+});
 
 /** Listing models is quick on any working server. */
 export const MODEL_LIST_TIMEOUT_MS = 15000;

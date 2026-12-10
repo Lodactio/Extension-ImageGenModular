@@ -42,6 +42,11 @@ extension does not hook message rendering.
 | Separate prompt LLM hangs | No Stop control; ST's Stop and Escape had no effect; still pending after 20 s, with no toast left on screen | Stoppable toast (Stop ends it at once) and time limit (default 120 s) |
 | Model list from a hung server | Spinner forever | Gives up after 15 s |
 
+Re-checked on `131d66b` (2026-12-10, single runs): with a hung backend the
+extension's `activate` hook finished 208 ms after it started (200 ms with a working
+backend); Stop ended a hung prompt LLM request in 5 ms and a 5 s limit ended it at
+5006 ms; the model list gave up at 15017 ms.
+
 ## Not covered
 
 - Real backends and LLMs (only mock servers).

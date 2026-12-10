@@ -8,30 +8,30 @@ import { EXTENSION_TEMPLATE_PATH } from '../namespace.js';
 import { listOpenAiCompatibleModels, testPromptLlmConnection } from './client.js';
 import {
     DEFAULT_SYSTEM_PROMPT,
-    HISTORY_DEPTH_LIMIT,
-    MAX_TOKENS_LIMIT,
     NO_SECRET_ID,
-    TIMEOUT_SECONDS_LIMIT,
     defaultPromptLlmSettings,
+    promptLlmNumberLimits,
     promptLlmSources,
 } from './constants.js';
 import { getPromptLlmSettings } from './settings.js';
-
-const TEMPERATURE_LIMIT = 2;
-const MIN_MAX_TOKENS = 16;
 
 /** Settings key holding the model for the current OpenAI-compatible source. */
 const modelKey = (source) => (source === promptLlmSources.OLLAMA ? 'ollama_model' : 'openai_model');
 
 /**
+ * Reads a number field: an empty or invalid value gives the default, and
+ * whole-number fields are rounded (APIs reject a fractional max_tokens).
  * @param {string} value
- * @param {number} min
- * @param {number} max
+ * @param {{ min: number, max: number, step: number }} limits
  * @param {number} fallback
  */
-function clampNumber(value, min, max, fallback) {
-    const n = Number(value);
-    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+function readNumber(value, { min, max, step }, fallback) {
+    const n = value.trim() === '' ? NaN : Number(value);
+    if (!Number.isFinite(n)) {
+        return fallback;
+    }
+    const clamped = Math.min(max, Math.max(min, n));
+    return Number.isInteger(step) ? Math.round(clamped) : clamped;
 }
 
 function setStatus(text, isError = false) {
@@ -144,15 +144,19 @@ export async function initPromptLlmUi() {
         saveSettingsDebounced();
     });
 
-    const bindNumber = (selector, key, min, max) => $(selector).val(settings[key]).on('change', function () {
-        settings[key] = clampNumber(String($(this).val()), min, max, defaultPromptLlmSettings[key]);
-        $(this).val(settings[key]);
-        saveSettingsDebounced();
-    });
-    bindNumber('#igm_prompt_llm_history_depth', 'history_depth', 0, HISTORY_DEPTH_LIMIT);
-    bindNumber('#igm_prompt_llm_max_tokens', 'max_tokens', MIN_MAX_TOKENS, MAX_TOKENS_LIMIT);
-    bindNumber('#igm_prompt_llm_temperature', 'temperature', 0, TEMPERATURE_LIMIT);
-    bindNumber('#igm_prompt_llm_timeout', 'timeout_seconds', 0, TIMEOUT_SECONDS_LIMIT);
+    /** @param {string} selector @param {keyof typeof promptLlmNumberLimits} key */
+    const bindNumber = (selector, key) => {
+        const limits = promptLlmNumberLimits[key];
+        $(selector).attr(limits).val(settings[key]).on('change', function () {
+            settings[key] = readNumber(String($(this).val() ?? ''), limits, defaultPromptLlmSettings[key]);
+            $(this).val(settings[key]);
+            saveSettingsDebounced();
+        });
+    };
+    bindNumber('#igm_prompt_llm_history_depth', 'history_depth');
+    bindNumber('#igm_prompt_llm_max_tokens', 'max_tokens');
+    bindNumber('#igm_prompt_llm_temperature', 'temperature');
+    bindNumber('#igm_prompt_llm_timeout', 'timeout_seconds');
 
     const bindCheckbox = (selector, key) => $(selector).prop('checked', settings[key]).on('input', function () {
         settings[key] = !!$(this).prop('checked');

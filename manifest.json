@@ -9,7 +9,7 @@
     "js": "index.js",
     "css": "style.css",
     "author": "Lodactio",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "homePage": "https://github.com/Lodactio/Extension-ImageGenModular",
     "auto_update": true,
     "minimum_client_version": "1.19.1",

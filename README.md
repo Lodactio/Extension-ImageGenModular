@@ -68,6 +68,7 @@ Use **Test connection** to check the setup, and ↻ to load the model list.
 While the prompt is being written, a toast with a **Stop** button is shown.
 **Time limit** (default 120 s; 0 means no limit) ends the request if the LLM
 doesn't answer in time, so a stuck server can't leave a generation pending forever.
+Clearing a number field restores its default, and whole-number fields are rounded.
 
 **API keys** stay in SillyTavern's key store. Add a key under API Connections →
 Chat Completion → Custom (OpenAI-compatible), then choose it in this panel;
@@ -88,7 +89,7 @@ for backends, `/imagine` and its options, styles and ComfyUI workflows.
 ## Layout
 
 ```
-index.js                  Entry point: built-in check, settings import, then src/init.js
+index.js                  Entry point: built-in check, settings import, src/init.js, prompt LLM panel
 manifest.json             Extension manifest (interceptor: IGM_ProcessTriggers)
 settings.html …           Templates and style.css (element ids use the igm_ prefix)
 prompt-llm.html           Prompt LLM connection panel (kept apart so settings.html matches upstream)
@@ -109,6 +110,7 @@ tools/
 docs/
   UPSTREAM-SYNC.md        How to pull in upstream changes
   PERFORMANCE.md          Page load, chat drawing and hang measurements
+  reviews/                Dated KASE review reports
   agent-skills/           KASE skill set docs and evaluation rubric (skills live in .claude/skills/)
 ```
 
