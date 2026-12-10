@@ -27,3 +27,6 @@ The repository is a persistent engineering knowledge base. Consult current docum
 “Document and magic begone” can invoke the two maintenance skills in separate passes; avoid mixing findings with fixes unless authorized. “Read the latest merge” normally selects engineering-validation for a requested verification, or architectural-conformance for structural review; a casual summary need not load either. “Make it public” requires separate explicit publication authorization and appropriate tools; the readiness skill never changes visibility.
 
 See `EVALUATION.md` for static assessments and `ACCEPTANCE-TESTS.md` for independent test cases.
+
+## License
+The KASE skills (`.claude/skills/`) and these companion documents, including the evaluation rubric, are published under the repository's [AGPL-3.0](../../LICENSE) license with the owner's permission (2026-12-10).

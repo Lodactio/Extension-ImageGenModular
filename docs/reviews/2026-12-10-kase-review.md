@@ -106,15 +106,14 @@ commits, and no tags. Releases, forks and GitHub issues were not inspected.
 | Finding | Severity | Recommendation |
 |---|---|---|
 | No keys, tokens or private keys found (pattern scan of all history: OpenAI, AWS, GitHub, Slack, Hugging Face, PEM, long Bearer tokens) | none | Pattern scan only. Not proof. |
-| The owner's personal email address is the author of 46 commits | medium (privacy) | Before publishing, decide whether it may be public. If not, the fix is a reviewed history rewrite to a GitHub noreply address, and the GitHub email privacy setting for future commits. |
+| The owner's personal email address was the author of 46 commits | medium (privacy) | Resolved 2026-12-10: history rewritten to the owner's GitHub noreply address at the owner's request. Turn on GitHub's email privacy setting and set `user.email` locally so new commits don't bring it back. |
 | `Claude-Session` trailers in 5 commit messages link to private claude.ai sessions | low | Only the owner can open them; they would reveal that the sessions exist. Keep or drop them in the same rewrite. |
 | Deleted files remain in history: `.README.md.kate-swp` (editor swap file; contents are typing fragments only) and `check-exports.fish` (a list of function names) | low | Nothing sensitive found; no action needed |
-| `docs/agent-skills/` and `.claude/skills/` have no stated license and name a private project ("Gameflix") | low | Confirm they may be published under the repository's AGPL-3.0, or add their own license note |
+| `docs/agent-skills/` and `.claude/skills/` had no stated license and name a private project ("Gameflix") | low | Resolved 2026-12-10: the owner confirmed AGPL-3.0; noted in `docs/agent-skills/KASE-README.md` |
 | Derived code: SillyTavern is AGPL-3.0; this repository is AGPL-3.0, with credits in the README and the source commit in each file header | none | Compatible as far as inspected. This is not legal advice. |
 | Dev dependencies (acorn, eslint, globals) are MIT and not shipped | none | – |
 | README install URL and `manifest.json` `homePage` only work for others once the repo is public | – | Expected |
 
 Recommendation: **conditional**. No blockers were found within the inspected
-scope. Before changing visibility, decide on the commit email and the
-license note for the skill files. A public repository can be cloned and cached
+scope. The commit email and the skill files' license were resolved the same day. A public repository can be cloned and cached
 at once, so later removal doesn't undo exposure.
