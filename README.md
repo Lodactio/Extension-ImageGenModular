@@ -70,6 +70,11 @@ While the prompt is being written, a toast with a **Stop** button is shown.
 doesn't answer in time, so a stuck server can't leave a generation pending forever.
 Clearing a number field restores its default, and whole-number fields are rounded.
 
+**Ready-made system prompts** for each image model family (SDXL, anime tag
+models, NovelAI, FLUX, Qwen and others, GPT Image/Gemini/Grok, Midjourney,
+Ideogram/Recraft) are in [`meta-prompts/`](meta-prompts/README.md), each with
+the negative prompt and settings to use alongside it.
+
 **API keys** stay in SillyTavern's key store. Add a key under API Connections →
 Chat Completion → Custom (OpenAI-compatible), then choose it in this panel;
 only the key's id is saved with these settings. **No key** really sends no key:
@@ -107,11 +112,16 @@ src/
 tools/
   split-upstream/         Splitter that produced src/ from upstream (see docs/UPSTREAM-SYNC.md)
   check-imports.mjs       Checks every import resolves against a SillyTavern checkout
+  check_skills.py         Static checks for skills/ (frontmatter, names, links)
 docs/
   UPSTREAM-SYNC.md        How to pull in upstream changes
   PERFORMANCE.md          Page load, chat drawing and hang measurements
   reviews/                Dated KASE review reports
   agent-skills/           KASE skill set docs and evaluation rubric (skills live in .claude/skills/)
+meta-prompts/             System prompts for the prompt LLM, one per image model family
+skills/                   The same knowledge as installable agent skills (image-prompt-*)
+reports/                  Research report: prompting and settings per image model family
+research_notes/           Source notes behind that report
 ```
 
 ## Development
