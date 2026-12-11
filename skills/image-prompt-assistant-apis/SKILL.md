@@ -15,7 +15,7 @@ These models want a brief in full sentences that states the image's purpose firs
 
 ## Workflow
 1. Pick one moment and list what is visible. Turn emotions into visible cues.
-2. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
+2. Cast first: give each person, including whoever the text calls "you", "I" or "me", a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
 3. Build an appearance block per person (apparent age, build, skin, hair, eyes, clothing, accessories). Replace names with it, and reuse it verbatim. Never name real people or copyrighted characters.
 4. Write the brief or edit instruction as below.
 5. If settings are wanted, read [references/api.md](references/api.md).

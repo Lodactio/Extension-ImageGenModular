@@ -15,7 +15,7 @@ SD 1.5 (one CLIP-L encoder, 512 px) and SDXL (CLIP-L + OpenCLIP-G, ~1 MP) read s
 
 ## Workflow
 1. Pick one moment and list only what a camera would see. Drop dialogue, thoughts, sounds and backstory. Turn emotions into visible cues ("furrowed brow", not "angry").
-2. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). Tell two with the same label apart by a trait. Never output a name.
+2. Cast first: give each person, including whoever the text calls "you", "I" or "me", a label by apparent gender, age and kind: a woman, a man, a person (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). Tell two with the same label apart by a trait. Never output a name.
 3. Build an appearance block per person (~20–30 tokens): apparent age, gender, build, skin, hair colour/length/style, eye colour, 1–2 signature clothing items. Replace names with this block. Reuse it word for word for later images of the same character.
 4. Write the prompt (format below).
 5. Write the negative prompt by model (below).

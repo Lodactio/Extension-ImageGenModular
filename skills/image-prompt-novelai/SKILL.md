@@ -14,7 +14,7 @@ NovelAI V4+ uses a T5-style encoder: Danbooru tags plus short English phrases, i
 
 ## Workflow
 1. Pick one moment and list what is visible. Turn emotions into expression tags and actions into pose tags.
-2. Cast first: give each person in the scene a label by apparent gender and kind: `1girl` (woman or girl), `1boy` (man or boy), `1other` (gender unknown or neither); combine counts (`1girl, 1boy`, `2girls`). Unknown gender stays `1other`: don't guess. The viewer's own body is `pov` plus visible parts. Never output a name.
+2. Cast first: give each person, including whoever the text calls "you", "I" or "me", in the scene a label by apparent gender and kind: `1girl` (woman or girl), `1boy` (man or boy), `1other` (gender unknown or neither); combine counts (`1girl, 1boy`, `2girls`). Unknown gender stays `1other`: don't guess. The viewer's own body is `pov` plus visible parts. Never output a name.
 3. Convert each person to Danbooru tags: hair, eyes, skin/body, clothing top to bottom, accessories. Freeze the block and reuse it verbatim. Spell original characters out; use character and series tags only for canon characters.
 4. Write the prompt in the chosen mode (below).
 5. Give the Undesired Content and, if wanted, settings from [references/settings.md](references/settings.md).

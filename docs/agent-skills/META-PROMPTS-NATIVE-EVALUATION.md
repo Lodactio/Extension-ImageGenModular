@@ -203,6 +203,68 @@ output, or quoted in-image text, it is required.
   `Scene:` / `Subjects:` / `Details:` sections on separate lines, which default
   cleanup turns into one long comma list.
 
+## Cast step (name → label conversion)
+
+A follow-up added a "cast" step to every meta prompt: before writing, the model
+gives each person a label in the family's vocabulary and writes the picture with
+labels and appearance only. Tag families use `1girl` / `1boy` / `1other`; sd-clip
+uses "a woman" / "a man" / "a person"; prose families use the same words plus age
+and two or three traits on first mention. Numbered labels such as "male1" or
+"man 1" were ruled out on purpose: image models either draw them as text or
+ignore them, and two people with the same label are told apart by a visible trait
+and their place in the frame instead.
+
+Two versions were run on the same 180 cells (9 prompts × 5 modes × 2 models × 2
+template variants), with the system prompt's `{{char}}`/`{{user}}` macros filled
+in as the extension's `substituteParams` does.
+
+- **v1** listed the conversions with worked examples ("Mira, silver braids →
+  a woman with silver braids", a bearded man, a Genshin character tag).
+- **v2** dropped every example, named `{{char}}` and `{{user}}` explicitly, said
+  that "you", "I" and "me" in the chat get labels too, said that a name never
+  appears even next to a description, and repeated the no-names rule as the
+  last line.
+
+| Model, templates | Names absent: none / v1 / v2 | Format checks: none / v1 / v2 (of 210) |
+|---|---|---|
+| Qwen, built-in | 26 / 25 / 29 of 45 | 143 / 139 / 141 |
+| Qwen, subject-only | 32 / 35 / **44** of 45 | 175 / 165 / 164 |
+| Llama, built-in | 19 / 20 / 24 of 45 | 132 / 133 / 124 |
+| Llama, subject-only | 25 / 21 / 27 of 45 | 174 / 157 / 160 |
+
+Name leaks across all four rows: 78 of 180 replies without a cast step, 79 with
+v1, 56 with v2. By mode with v2: you 13, me 12, scene 14, last 17, background 0.
+
+Findings:
+
+1. **v1 did nothing, and its examples leaked.** Llama copied "silver braids",
+   "bearded" and the Genshin tag into 14 of 45 subject-only replies, describing
+   people who are not in the chat. Small models treat examples in a system
+   prompt as content. v2 has no examples, and those words are back to the
+   baseline rate (1–3 replies, where the model invented a beard on its own).
+2. **v2 helps, most with subject-only templates on the stronger model.** Qwen
+   left out every name in 44 of 45 replies, against 32 without the step. With
+   the built-in templates the gain is small, because the template's "start with
+   the name" outweighs the system prompt (finding 1 above).
+3. **Labels are used.** `{{char}}` got the right label (`1girl`, "a woman") in
+   9 of 9 portrait replies in three of the four rows, against 3–9 without the
+   step. No reply used a numbered label except one Llama sd-clip reply ("person
+   1, person 2").
+4. **Unknown gender is still guessed.** The test chat has no persona, so the
+   user's gender is unknown and the step says to use the neutral label. In
+   portrait-of-user mode most replies still drew "a man" or `1boy` (2–4 of 9
+   passed with v2), often from the wounded-traveller story alone. The models
+   also kept writing "User" in two built-in-template rows. Setting a persona
+   with a description avoids this; the prompt can't.
+5. **Format costs a little.** With subject-only templates, format checks fell
+   by 11–14 of 210 with either version: the longer system prompt (about 550–670
+   words now, from 304–457) leaves less of the small models' attention for the
+   format rules.
+
+v2 is kept in the meta prompts. The skills have the same step in their own
+words ("Cast first", plus a check), without macros, and also cover "you", "I"
+and "me".
+
 ## Recommended templates
 
 Use these with a meta prompt, in **Image Prompt Templates**. They state only the
@@ -224,11 +286,12 @@ template follows the same pattern.
 
 To the meta prompts (not yet applied):
 
-1. Restate the two rules that fail most, no names and the word cap, as the last
-   lines of each system prompt, where small models weight them most.
+1. Restate the word cap as a last line of each system prompt, where small models
+   weight it most. (The no-names rule is now the last line; see "Cast step".)
 2. Give a hard word cap for every prose group (e.g. flux-3 "at most 60 words").
-3. Add one short filled-in example reply per prompt, and drop placeholder text
-   such as `<URL>` from the instructions.
+3. Drop placeholder text such as `<URL>` from the instructions. Don't add
+   example replies: the cast-step test showed small models copy examples' details
+   into their output.
 4. midjourney: write the full parameter string for each Look literally, e.g.
    `--ar 2:3 --s 250`. Don't describe it as rules.
 5. booru-tags: keep the numbered recipe, but say "do not number or label tags".

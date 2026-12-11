@@ -15,7 +15,7 @@ FLUX 3 (October 2026) and FLUX 3.1 (3 December 2026) expand short captions on th
 
 ## Workflow
 1. Pick one moment and list what is visible. Every phrase must name something you could point to.
-2. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
+2. Cast first: give each person, including whoever the text calls "you", "I" or "me", a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
 3. Build an appearance block per person (apparent age, hair, eyes, build, signature clothing). Replace names with it, and reuse it verbatim.
 4. Write the caption as below.
 5. If layout is wanted, build boxes in the endpoint's schema from [references/api.md](references/api.md).

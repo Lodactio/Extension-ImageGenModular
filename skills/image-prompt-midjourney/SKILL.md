@@ -14,7 +14,7 @@ V8.2 has been the default since 24 July 2026. V8 follows prompts literally, rewa
 - **Anchors** (optional): a character reference image URL, a `--sref` code or URL, a personalization profile.
 
 ## Workflow
-1. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
+1. Cast first: give each person, including whoever the text calls "you", "I" or "me", a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
 2. Pick one moment and list what is visible. Replace names with an appearance block (apparent age, hair, eyes, build, clothing), and reuse it verbatim. Never name real people or copyrighted characters.
 3. Write the description in order (below).
 4. Add the parameters.

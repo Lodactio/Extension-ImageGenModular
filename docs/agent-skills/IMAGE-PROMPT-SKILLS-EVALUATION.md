@@ -20,8 +20,10 @@ its meta prompt's domain rules and changes the packaging:
 | No completion check | A `Checks` list per skill, plus `tools/check_skills.py` for packaging |
 | Facts undated | "Facts are as of December 2026", with unverified items named |
 
-Size: the meta prompts' system prompts are 304–457 words. The skill bodies are
-426–566 words, plus one reference file each (loaded only on demand).
+Size: the meta prompts' system prompts are 547–665 words. The skill bodies are
+546–686 words, plus one reference file each (loaded only on demand). Both grew by
+about 100–250 words when the cast step (name → label conversion) was added; see
+META-PROMPTS-NATIVE-EVALUATION.md.
 
 ## Scores
 

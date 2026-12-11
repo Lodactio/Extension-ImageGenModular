@@ -15,7 +15,7 @@ These models read prose through T5 or an LLM encoder. They weight early words, f
 
 ## Workflow
 1. Pick one moment and list what is visible. Turn emotions into visible cues.
-2. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
+2. Cast first: give each person, including whoever the text calls "you", "I" or "me", a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
 3. Build an appearance block per person: apparent age, face shape, skin texture, hair colour/length/style, eye colour, build, signature clothing. Replace names with it, and reuse it verbatim.
 4. Write the prompt (or edit instruction) as below.
 5. Negative: SD 3.5/Chroma only, 3–8 specific terms. Otherwise state "none (not supported)".

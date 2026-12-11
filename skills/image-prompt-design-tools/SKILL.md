@@ -14,7 +14,7 @@ These services put typography and layout first. Their current models (Ideogram 4
 - **Wants** (optional): exact text, palette, Ideogram JSON with layout, settings.
 
 ## Workflow
-1. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
+1. Cast first: give each person, including whoever the text calls "you", "I" or "me", a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
 2. Identify the image type and purpose, the visible subject and any exact text. For roleplay, replace names with an appearance block and reuse it verbatim. Never name real people or copyrighted characters.
 3. Write the prompt (below), or JSON if asked for Ideogram.
 4. If settings are wanted, read [references/services.md](references/services.md). Recommend turning the service's rewriter off when the prompt is already complete.
