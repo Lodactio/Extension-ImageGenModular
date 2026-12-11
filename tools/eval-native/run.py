@@ -8,6 +8,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 MODES = ['you', 'me', 'scene', 'last', 'background']
 inputs = json.load(open(os.path.join(os.path.dirname(__file__), 'inputs.json')))
 SUBJECT = os.environ.get('SUBJECT') == '1'
+SUFFIX = os.environ.get('SUFFIX', '')  # labels a revision of the meta prompts, e.g. +cast; skips the native baselines
 TASKS = {
  'you': 'Picture: a full-body portrait of Seraphina, alone. Take her looks from her character description. Write the image prompt in the format your instructions give.',
  'me': 'Picture: a full-body portrait of User, alone. Take their looks from the persona and the chat. Write the image prompt in the format your instructions give.',
@@ -16,8 +17,8 @@ TASKS = {
  'background': 'Picture: the setting of the current scene, with no people in it. Write the image prompt in the format your instructions give.',
 }
 
-conds = {} if SUBJECT else {'native-main': None}
-conds['native-default'] = None
+conds = {} if SUBJECT or SUFFIX else {'native-main': None}
+if not SUFFIX: conds['native-default'] = None
 for f in sorted(glob.glob(f'{REPO}/meta-prompts/*.md')):
     m = re.search(r'```text\n(.*?)\n```', open(f).read(), re.S)
     if m: conds[os.path.basename(f)[:-3]] = m.group(1)
@@ -30,7 +31,7 @@ if os.path.exists('results.jsonl'):
 llm = Llama(model_path=MODEL, n_ctx=8192, n_threads=4, seed=1, verbose=False)
 for cond, system in conds.items():
     for mode in MODES:
-        cname = cond + ('+subject' if SUBJECT else '')
+        cname = cond + ('+subject' if SUBJECT else '') + SUFFIX
         if (TAG, cname, mode) in done: continue
         if cond == 'native-main':
             msgs = inputs[f'main:{mode}'][0]

@@ -16,11 +16,12 @@ These models use LLM or VLM text encoders. They want long, objective prose in En
 
 ## Workflow
 1. Pick one moment and list what is visible. Turn emotions into visible cues.
-2. Build an appearance block per person: count, apparent age, ethnicity or species, build, skin, hair colour/length/style, eyes, clothing, accessories. Replace names with it, and reuse it verbatim.
-3. Write the prompt as below. If the user keeps the host rewriter on, write only a 1–2 sentence intent that keeps the appearance block verbatim, because rewriting twice makes the character drift.
-4. Negative: only for real-CFG models (Qwen-Image open weights, Z-Image base, HiDream Full, Kolors, qwen-image-2.0 API). Otherwise "none (not supported)". See [references/settings.md](references/settings.md).
-5. If settings are wanted, use the same file.
-6. Run the checks.
+2. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
+3. Build an appearance block per person: count, apparent age, ethnicity or species, build, skin, hair colour/length/style, eyes, clothing, accessories. Replace names with it, and reuse it verbatim.
+4. Write the prompt as below. If the user keeps the host rewriter on, write only a 1–2 sentence intent that keeps the appearance block verbatim, because rewriting twice makes the character drift.
+5. Negative: only for real-CFG models (Qwen-Image open weights, Z-Image base, HiDream Full, Kolors, qwen-image-2.0 API). Otherwise "none (not supported)". See [references/settings.md](references/settings.md).
+6. If settings are wanted, use the same file.
+7. Run the checks.
 
 ## Format
 **Generate:**
@@ -40,6 +41,7 @@ These models use LLM or VLM text encoders. They want long, objective prose in En
 Give a code block with the prompt, then `Negative:` (or "none, not supported"), then `Settings:` if wanted (including the rewriter toggle), then `Assumptions:`.
 
 ## Checks
+- Every person is a cast label (a woman, a man, a person) plus traits; no names or numbered labels, and unknown gender stays neutral.
 - Prose only, in the chosen language, with no negations.
 - Quoted text is untranslated and placed.
 - The negative is given only for real-CFG models. For Qwen open weights, the settings mention `negative_prompt=" "` at minimum.

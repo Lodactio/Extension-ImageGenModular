@@ -15,11 +15,12 @@ These models were trained on Danbooru captions. Tag order and each model's own q
 
 ## Workflow
 1. Pick one moment and list what is visible. Turn emotions into expression tags (`smile`, `blush`, `tears`, `clenched teeth`) and actions into pose tags (`sitting`, `holding cup`, `looking at viewer`).
-2. Convert each person into exact Danbooru tags, e.g. "long silver hair in a ponytail" → `long hair, silver hair, ponytail`, and "pigtails" → `twintails`. Use a character tag plus a series tag only for canon characters the model knows, written `name \(series\)`. Spell original characters out in tags. Freeze each person's tag block and reuse it verbatim.
-3. Assemble the tags in the model's order (below).
-4. Give the model's official negative from [references/models.md](references/models.md), plus scene-specific additions.
-5. If settings are wanted, give the model's row from the same file.
-6. Run the checks.
+2. Cast first: give each person in the scene a label by apparent gender and kind: `1girl` (woman or girl), `1boy` (man or boy), `1other` (gender unknown or neither); combine counts (`1girl, 1boy`, `2girls`). Unknown gender stays `1other`: don't guess. The viewer's own body is `pov` plus visible parts. Never output a name.
+3. Convert each person into exact Danbooru tags, e.g. "long silver hair in a ponytail" → `long hair, silver hair, ponytail`, and "pigtails" → `twintails`. Use a character tag plus a series tag only for canon characters the model knows, written `name \(series\)`. Spell original characters out in tags. Freeze each person's tag block and reuse it verbatim.
+4. Assemble the tags in the model's order (below).
+5. Give the model's official negative from [references/models.md](references/models.md), plus scene-specific additions.
+6. If settings are wanted, give the model's row from the same file.
+7. Run the checks.
 
 ## Format
 Comma-separated, lowercase, spaces instead of underscores, about 40–60 tags:
@@ -42,6 +43,7 @@ Rules:
 Give a code block with the tags, then `Negative:`, then `Settings:` if wanted, then `Assumptions:` (model, rating, backend if defaulted).
 
 ## Checks
+- Every person is a cast label (`1girl`, `1boy`, `1other`) plus tags; no names, and unknown gender is `1other`.
 - Only the target model's quality and rating vocabulary is used, in the right position.
 - Every tag is real Danbooru vocabulary. There is one framing tag and no names of original characters.
 - Parentheses in character tags are escaped.

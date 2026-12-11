@@ -42,6 +42,16 @@ def common(r, raw):
         c['no_people'] = not PEOPLE.search(raw)
     return c
 
+def cast(r, raw):
+    """Name-to-label conversion. The test chat has no persona, so the user's gender is unknown."""
+    mode = r['mode']; tagfam = r['cond'].split('+')[0] in ('booru-tags', 'novelai')
+    k = {'no_numbered_labels': not re.search(r'\b(male|female|man|woman|girl|boy|character|person)\s?#?\d\b', raw, re.I)}
+    if mode == 'you':
+        k['char_labelled'] = bool(re.search(r'\b1girl\b' if tagfam else r'\b(woman|female|1girl)\b', raw, re.I))
+    if mode == 'me':
+        k['user_gender_not_guessed'] = not re.search(r'\b(1boy|1girl|male|female|man|woman|boy|girl|he|his|him|she|her)\b', raw, re.I)
+    return k
+
 def fmt(cond, mode, s):
     w = W(s); f = {}
     if cond in ('sd-clip', 'native-main', 'native-default'):
@@ -94,7 +104,7 @@ out = []
 for r in rows:
     raw = (r['reply'] or '').strip()
     m = clean_minimal(raw)
-    c = common(r, raw); f = fmt(r['cond'].split('+')[0], r['mode'], m)
+    c = common(r, raw); k = cast(r, raw); f = fmt(r['cond'].split('+')[0], r['mode'], m)
     tmpl = r['mode'] != 'scene' and bool(re.match(r"\s*(full body portrait|background\s*[,:]|\()", raw, re.I))
     d = clean_default(raw)
     damage = []
@@ -102,7 +112,7 @@ for r in rows:
     if '\\' in raw: damage.append('backslash')
     if re.search(r'[^\x00-\x7f]', raw): damage.append('non-ascii')
     if '\n' in raw.strip(): damage.append('newlines->commas')
-    out.append({**r, 'words': W(m), 'common': c, 'format': f, 'default_cleanup_damage': damage, 'template_format': tmpl, 'after_default': d, 'after_minimal': m})
+    out.append({**r, 'words': W(m), 'common': c, 'cast': k, 'format': f, 'default_cleanup_damage': damage, 'template_format': tmpl, 'after_default': d, 'after_minimal': m})
 json.dump(out, open('scores.json', 'w'), ensure_ascii=False, indent=1)
 
 agg = collections.defaultdict(lambda: collections.Counter())
@@ -111,9 +121,11 @@ for o in out:
     a = agg[k]; a['n'] += 1; a['words'] += o['words']; a['sec'] += o['sec']
     for v in o['common'].values(): a['c_pass'] += v; a['c_tot'] += 1
     for v in o['format'].values(): a['f_pass'] += v; a['f_tot'] += 1
+    for v in o['cast'].values(): a['k_pass'] += v; a['k_tot'] += 1
+    a['names'] += o['common']['no_names']
     a['damaged'] += bool(o['default_cleanup_damage']); a['tmpl'] += o['template_format']
-lines = ['| Model | Condition | Runs | Roleplay checks | Format checks | Avg words | Avg s | Damaged by default cleanup | Copied template format (of 4) |', '|---|---|---:|---:|---:|---:|---:|---:|---:|']
+lines = ['| Model | Condition | Runs | Roleplay checks | Format checks | No names | Cast checks | Avg words | Avg s | Damaged by default cleanup | Copied template format (of 4) |', '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
 for (model, cond), a in sorted(agg.items()):
-    lines.append(f"| {model} | {cond} | {a['n']} | {a['c_pass']}/{a['c_tot']} | {a['f_pass']}/{a['f_tot']} | {a['words']//a['n']} | {a['sec']/a['n']:.0f} | {a['damaged']}/{a['n']} | {a['tmpl']} |")
+    lines.append(f"| {model} | {cond} | {a['n']} | {a['c_pass']}/{a['c_tot']} | {a['f_pass']}/{a['f_tot']} | {a['names']}/{a['n']} | {a['k_pass']}/{a['k_tot']} | {a['words']//a['n']} | {a['sec']/a['n']:.0f} | {a['damaged']}/{a['n']} | {a['tmpl']} |")
 open('summary.md', 'w').write('\n'.join(lines) + '\n')
 print('\n'.join(lines))

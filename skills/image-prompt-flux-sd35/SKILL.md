@@ -15,11 +15,12 @@ These models read prose through T5 or an LLM encoder. They weight early words, f
 
 ## Workflow
 1. Pick one moment and list what is visible. Turn emotions into visible cues.
-2. Build an appearance block per person: apparent age, face shape, skin texture, hair colour/length/style, eye colour, build, signature clothing. Replace names with it, and reuse it verbatim.
-3. Write the prompt (or edit instruction) as below.
-4. Negative: SD 3.5/Chroma only, 3–8 specific terms. Otherwise state "none (not supported)".
-5. If settings are wanted, read [references/settings.md](references/settings.md).
-6. Run the checks.
+2. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
+3. Build an appearance block per person: apparent age, face shape, skin texture, hair colour/length/style, eye colour, build, signature clothing. Replace names with it, and reuse it verbatim.
+4. Write the prompt (or edit instruction) as below.
+5. Negative: SD 3.5/Chroma only, 3–8 specific terms. Otherwise state "none (not supported)".
+6. If settings are wanted, read [references/settings.md](references/settings.md).
+7. Run the checks.
 
 ## Format
 **Generate:**
@@ -43,6 +44,7 @@ These models read prose through T5 or an LLM encoder. They weight early words, f
 Give a code block with the prompt, then `Negative:` (or "none, not supported"), then `Settings:` if wanted, then `Assumptions:`.
 
 ## Checks
+- Every person is a cast label (a woman, a man, a person) plus traits; no names or numbered labels, and unknown gender stays neutral.
 - The first sentence carries medium, subject and style, and there are no names or dialogue.
 - There are no negations, except in the SD 3.5/Chroma negative field.
 - The length suits the model (SD 3.5 under ~150 words).

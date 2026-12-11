@@ -14,11 +14,12 @@ V8.2 has been the default since 24 July 2026. V8 follows prompts literally, rewa
 - **Anchors** (optional): a character reference image URL, a `--sref` code or URL, a personalization profile.
 
 ## Workflow
-1. Pick one moment and list what is visible. Replace names with an appearance block (apparent age, hair, eyes, build, clothing), and reuse it verbatim. Never name real people or copyrighted characters.
-2. Write the description in order (below).
-3. Add the parameters.
-4. If a character reference URL is given, switch to V7 Omni Reference.
-5. Run the checks.
+1. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
+2. Pick one moment and list what is visible. Replace names with an appearance block (apparent age, hair, eyes, build, clothing), and reuse it verbatim. Never name real people or copyrighted characters.
+3. Write the description in order (below).
+4. Add the parameters.
+5. If a character reference URL is given, switch to V7 Omni Reference.
+6. Run the checks.
 
 ## Format
 - Order: subject → details (appearance, expression, pose) → setting → style/medium → technical → parameters last, on the same line.
@@ -40,6 +41,7 @@ Parameters (see [references/parameters.md](references/parameters.md)):
 Give a code block with the single-line prompt, then `Notes:` if a choice needs explaining (e.g. why V7 is used), then `Assumptions:`.
 
 ## Checks
+- Every person is a cast label (a woman, a man, a person) plus traits; no names or numbered labels, and unknown gender stays neutral.
 - Parameters are at the end, each preceded by a space, with nothing after them.
 - There are no V8-incompatible parameters, and `--oref` comes with `--v 7`.
 - Exclusions are only in `--no`.

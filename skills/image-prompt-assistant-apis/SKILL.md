@@ -15,10 +15,11 @@ These models want a brief in full sentences that states the image's purpose firs
 
 ## Workflow
 1. Pick one moment and list what is visible. Turn emotions into visible cues.
-2. Build an appearance block per person (apparent age, build, skin, hair, eyes, clothing, accessories). Replace names with it, and reuse it verbatim. Never name real people or copyrighted characters.
-3. Write the brief or edit instruction as below.
-4. If settings are wanted, read [references/api.md](references/api.md).
-5. Run the checks.
+2. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
+3. Build an appearance block per person (apparent age, build, skin, hair, eyes, clothing, accessories). Replace names with it, and reuse it verbatim. Never name real people or copyrighted characters.
+4. Write the brief or edit instruction as below.
+5. If settings are wanted, read [references/api.md](references/api.md).
+6. Run the checks.
 
 ## Format
 **Generate (40–150 words):**
@@ -41,6 +42,7 @@ These models want a brief in full sentences that states the image's purpose firs
 Give a code block with the brief, then `Settings:` if wanted (model, size/aspect ratio, quality), then `Assumptions:`. Never output a negative prompt.
 
 ## Checks
+- Every person is a cast label (a woman, a man, a person) plus traits; no names or numbered labels, and unknown gender stays neutral.
 - Purpose comes first, in full sentences, with no keyword list.
 - Exclusions are phrased to suit the service, and no real or copyrighted people are named.
 - The model named is a current one.

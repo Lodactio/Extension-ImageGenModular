@@ -15,11 +15,12 @@ FLUX 3 (October 2026) and FLUX 3.1 (3 December 2026) expand short captions on th
 
 ## Workflow
 1. Pick one moment and list what is visible. Every phrase must name something you could point to.
-2. Build an appearance block per person (apparent age, hair, eyes, build, signature clothing). Replace names with it, and reuse it verbatim.
-3. Write the caption as below.
-4. If layout is wanted, build boxes in the endpoint's schema from [references/api.md](references/api.md).
-5. If a request body is wanted, send only fields valid for that endpoint. Unknown fields return 422.
-6. Run the checks.
+2. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person or a neutral role (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). First mention carries age and two or three traits, then "the woman" or "she". Tell two with the same label apart by a trait and position, never "man 1" or "male1", which models draw as text. Never output a name.
+3. Build an appearance block per person (apparent age, hair, eyes, build, signature clothing). Replace names with it, and reuse it verbatim.
+4. Write the caption as below.
+5. If layout is wanted, build boxes in the endpoint's schema from [references/api.md](references/api.md).
+6. If a request body is wanted, send only fields valid for that endpoint. Unknown fields return 422.
+7. Run the checks.
 
 ## Format
 - 1–3 plain sentences: medium/image type → subject and action → setting → light → framing. Add detail only for appearance, counts, positions and exact text.
@@ -33,6 +34,7 @@ FLUX 3 (October 2026) and FLUX 3.1 (3 December 2026) expand short captions on th
 Give a code block with the caption, then the boxes or JSON request if wanted, then `Settings:` (endpoint fields only), then `Assumptions:`. Never output a negative prompt, seed, guidance or steps, except `seed`/`steps` for Klein.
 
 ## Checks
+- Every person is a cast label (a woman, a man, a person) plus traits; no names or numbered labels, and unknown gender stays neutral.
 - The caption describes only visible things, with no negations or praise words.
 - The box format matches the endpoint: FLUX 3 uses 0–1000 integers in-prompt; 3.1 uses 0–1 floats in `bounding_boxes`.
 - The request has no `seed`, `guidance`, `prompt_upsampling` or `negative_prompt` (Klein may have `seed`/`steps`).

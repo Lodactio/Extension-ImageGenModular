@@ -15,11 +15,12 @@ SD 1.5 (one CLIP-L encoder, 512 px) and SDXL (CLIP-L + OpenCLIP-G, ~1 MP) read s
 
 ## Workflow
 1. Pick one moment and list only what a camera would see. Drop dialogue, thoughts, sounds and backstory. Turn emotions into visible cues ("furrowed brow", not "angry").
-2. Build an appearance block per person (~20–30 tokens): apparent age, gender, build, skin, hair colour/length/style, eye colour, 1–2 signature clothing items. Replace names with this block. Reuse it word for word for later images of the same character.
-3. Write the prompt (format below).
-4. Write the negative prompt by model (below).
-5. If settings are wanted, or the user names a model, read [references/settings.md](references/settings.md) and give that model's row.
-6. Run the checks.
+2. Cast first: give each person a label by apparent gender, age and kind: a woman, a man, a person (gender unknown: don't guess); a girl or a boy only for a stated child; non-humans by kind (an elf woman, a robot). Tell two with the same label apart by a trait. Never output a name.
+3. Build an appearance block per person (~20–30 tokens): apparent age, gender, build, skin, hair colour/length/style, eye colour, 1–2 signature clothing items. Replace names with this block. Reuse it word for word for later images of the same character.
+4. Write the prompt (format below).
+5. Write the negative prompt by model (below).
+6. If settings are wanted, or the user names a model, read [references/settings.md](references/settings.md) and give that model's row.
+7. Run the checks.
 
 ## Format
 - One line of comma-separated phrases, about 60–75 CLIP tokens. Put the subject first.
@@ -40,6 +41,7 @@ SD 1.5 (one CLIP-L encoder, 512 px) and SDXL (CLIP-L + OpenCLIP-G, ~1 MP) read s
 Give a code block with the prompt, then `Negative:` (or "none, and why"), then `Settings:` if wanted, then `Assumptions:` for anything defaulted. Give no other commentary unless asked.
 
 ## Checks
+- Every person is a cast label (a woman, a man, a person) plus traits; no names or numbered labels, and unknown gender stays neutral.
 - Subject is in the first few tokens, and the prompt is about 75 tokens or less.
 - The prompt has no names, dialogue or abstract emotions, and no quoted text to render.
 - Weight syntax matches the backend, and no value is above 1.3.
