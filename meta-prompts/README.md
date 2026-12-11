@@ -32,7 +32,13 @@ behind them is in [`reports/Image model prompting guide.md`](../reports/Image%20
 - The **Image Prompt Templates** still choose the subject (yourself, face, me,
   scene, last message, background, free). Every meta prompt tells the LLM to
   follow the template's subject but ignore its formatting instructions, since
-  the built-in templates ask for tag lists.
+  the built-in templates ask for tag lists. Small local models often don't: in
+  the [native evaluation](../docs/agent-skills/META-PROMPTS-NATIVE-EVALUATION.md)
+  two 3–4B models copied the templates' keyword-list format in two thirds of
+  replies. Replace the templates with the subject-only ones listed there
+  ([Recommended templates](../docs/agent-skills/META-PROMPTS-NATIVE-EVALUATION.md#recommended-templates)).
+  They are shared with Main connection mode, so restore the defaults if you
+  switch back to it.
 - Some families have choices the LLM can't see (which model, which backend).
   Those files have a line at the top of the prompt to edit.
 

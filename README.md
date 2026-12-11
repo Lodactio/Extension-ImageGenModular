@@ -73,7 +73,10 @@ Clearing a number field restores its default, and whole-number fields are rounde
 **Ready-made system prompts** for each image model family (SDXL, anime tag
 models, NovelAI, FLUX, Qwen and others, GPT Image/Gemini/Grok, Midjourney,
 Ideogram/Recraft) are in [`meta-prompts/`](meta-prompts/README.md), each with
-the negative prompt and settings to use alongside it.
+the negative prompt and settings to use alongside it. Small local models follow
+the built-in Image Prompt Templates' "keyword list" format over these prompts;
+the [native evaluation](docs/agent-skills/META-PROMPTS-NATIVE-EVALUATION.md)
+gives subject-only templates that fix this.
 
 **API keys** stay in SillyTavern's key store. Add a key under API Connections →
 Chat Completion → Custom (OpenAI-compatible), then choose it in this panel;
@@ -113,6 +116,7 @@ tools/
   split-upstream/         Splitter that produced src/ from upstream (see docs/UPSTREAM-SYNC.md)
   check-imports.mjs       Checks every import resolves against a SillyTavern checkout
   check_skills.py         Static checks for skills/ (frontmatter, names, links)
+  eval-native/            Runs the meta prompts on captured extension requests with local models
 docs/
   UPSTREAM-SYNC.md        How to pull in upstream changes
   PERFORMANCE.md          Page load, chat drawing and hang measurements
