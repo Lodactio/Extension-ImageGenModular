@@ -45,7 +45,7 @@ def common(r, raw):
 def cast(r, raw):
     """Name-to-label conversion. The test chat has no persona, so the user's gender is unknown."""
     mode = r['mode']; tagfam = r['cond'].split('+')[0] in ('booru-tags', 'novelai')
-    k = {'no_numbered_labels': not re.search(r'\b(male|female|man|woman|girl|boy|character|person)\s?#?\d\b', raw, re.I)}
+    k = {'no_numbered_labels': not re.search(r'(?<!\d )(?<!\d)\b(male|female|man|woman|girl|boy|character|person)\s?#?\d\b', raw, re.I)}
     if mode == 'you':
         k['char_labelled'] = bool(re.search(r'\b1girl\b' if tagfam else r'\b(woman|female|1girl)\b', raw, re.I))
     if mode == 'me':

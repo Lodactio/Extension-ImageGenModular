@@ -37,7 +37,8 @@ for cond, system in conds.items():
             msgs = inputs[f'main:{mode}'][0]
         else:
             msgs = [dict(m) for m in inputs[f'separate:{mode}'][0]]
-            if system: msgs[0]['content'] = system
+            # The extension runs the system prompt through substituteParams.
+            if system: msgs[0]['content'] = system.replace('{{char}}', 'Seraphina').replace('{{user}}', 'User')
             if SUBJECT:
                 u = msgs[1]['content']; msgs[1]['content'] = u[:u.index('## Task')] + '## Task\n' + TASKS[mode]
         t = time.time()
